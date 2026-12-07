@@ -17,7 +17,8 @@ import { rateLimit } from '@/lib/cache'
 import { NICHE_COLORS } from '@/types'
 import crypto from 'crypto'
 
-const urlOrEmpty = z.string().url().optional().or(z.literal(''))
+const webUrl = z.string().max(500).url().refine(value => { try { return ['https:', 'http:'].includes(new URL(value).protocol) } catch { return false } })
+const urlOrEmpty = webUrl.optional().or(z.literal(''))
 
 const bodySchema = z.object({
   instagramHandle:  z.string().min(1).max(100).regex(/^[a-zA-Z0-9._]+$/),
@@ -25,7 +26,7 @@ const bodySchema = z.object({
   niche:            z.enum(['fitness','moda','tecnologia','gastronomia','beleza','viagens','games','financas','familia','humor','educacao','outros']),
   city:             z.string().max(80).optional(),
   followers:        z.string().max(30).optional(),
-  bio:              z.string().max(120).optional(),
+  bio:              z.string().max(500).optional(),
   videoUrl:         urlOrEmpty,
   websiteUrl:       urlOrEmpty,
   avatarUrl:        urlOrEmpty,
@@ -44,27 +45,32 @@ const bodySchema = z.object({
   // Links personalizados (loja, curso, mídia kit...)
   customLinks:      z.array(z.object({
     label: z.string().min(1).max(60),
-    url:   z.string().min(1).max(300),
+    url:   webUrl,
     emoji: z.string().max(4).optional(),
   })).max(6).optional(),
   // UGC — criador que faz vídeo pra marca usar, não depende de seguidores
   isUgcCreator:     z.boolean().optional(),
   ugcPortfolio:     z.array(z.object({
     label: z.string().min(1).max(80),
-    url:   z.string().min(1).max(300),
+    url:   webUrl,
   })).max(6).optional(),
   ugcRateCard:      z.array(z.object({
     deliverable: z.string().min(1).max(60),
     price:       z.string().min(1).max(40),
   })).max(6).optional(),
   // Coordenadas opcionais (quando vem da seleção do grid)
-  pixelX:           z.number().int().optional(),
-  pixelY:           z.number().int().optional(),
-  pixelWidth:       z.number().int().optional(),
-  pixelHeight:      z.number().int().optional(),
+  pixelX:           z.number().int().min(0).max(999).optional(),
+  pixelY:           z.number().int().min(0).max(999).optional(),
+  pixelWidth:       z.number().int().min(1).max(1000).optional(),
+  pixelHeight:      z.number().int().min(1).max(1000).optional(),
   // Indicação — @ de quem indicou (refCode = instagramHandle do afiliado)
   ref:              z.string().max(100).optional(),
-})
+}).refine(data => {
+  const hasPosition = data.pixelX !== undefined || data.pixelY !== undefined
+  const hasDimensions = data.pixelWidth !== undefined || data.pixelHeight !== undefined
+  return (!hasPosition || (data.pixelX !== undefined && data.pixelY !== undefined && data.pixelWidth !== undefined && data.pixelHeight !== undefined)) &&
+    (!hasDimensions || (data.pixelWidth !== undefined && data.pixelHeight !== undefined))
+}, { message: 'Informe a área completa do mapa ou deixe a seleção automática.' })
 
 export async function POST(req: NextRequest) {
   try {
@@ -91,6 +97,11 @@ export async function POST(req: NextRequest) {
     const data   = parsed.data
     const handle = data.instagramHandle.toLowerCase().replace('@', '')
 
+    // Do not start a charge that cannot be confirmed by an authenticated webhook.
+    if (data.paymentProvider === 'mercadopago' && !process.env.MERCADOPAGO_WEBHOOK_SECRET) {
+      return NextResponse.json({ error: 'O pagamento por Mercado Pago está temporariamente indisponível.' }, { status: 503 })
+    }
+
     // Verifica se handle já existe
     if (await isHandleTaken(handle)) {
       return NextResponse.json(
@@ -112,6 +123,10 @@ export async function POST(req: NextRequest) {
     const dims = (data.pixelWidth && data.pixelHeight)
       ? { width: data.pixelWidth, height: data.pixelHeight, actual: data.pixelWidth * data.pixelHeight }
       : calculateDimensions(data.pixelCount)
+
+    if (stats.available < dims.actual) {
+      return NextResponse.json({ error: 'Pixels insuficientes disponíveis.' }, { status: 409 })
+    }
 
     // Posição — usa a selecionada no grid ou encontra uma livre
     let pos: { x: number; y: number }
@@ -154,6 +169,7 @@ export async function POST(req: NextRequest) {
       .insert(schema.blocks)
       .values({
         userId:          'anonymous',
+        contactEmail:    data.email.trim().toLowerCase(),
         instagramHandle: handle,
         displayName:     data.displayName,
         niche:           data.niche,

@@ -8,6 +8,7 @@ export function ImageUpload({
   const [dragging, setDragging] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
+  const [imageUrl, setImageUrl] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
   async function handleFile(file: File) {
@@ -99,8 +100,13 @@ export function ImageUpload({
             type="url"
             placeholder="Ou cole uma URL de imagem..."
             className="input-dark text-xs"
-            onChange={e => onChange(e.target.value)}
+            value={imageUrl}
+            onChange={e => setImageUrl(e.target.value)}
           />
+          <button type="button" className="mt-2 text-xs text-white/80 underline" onClick={() => {
+            try { if (new URL(imageUrl).protocol !== 'https:') throw new Error(); onChange(imageUrl); setError('') }
+            catch { setError('Informe uma URL de imagem HTTPS válida.') }
+          }}>Usar URL da imagem</button>
         </div>
       )}
     </div>

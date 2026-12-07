@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { db, schema } from '@/lib/db'
-import { eq } from 'drizzle-orm'
 import { respondToProposal } from '@/lib/db/proposals'
+import { authorizedPaidBlock } from '@/lib/db/paid-access'
 
 const bodySchema = z.object({
   token:  z.string().min(1),
@@ -15,15 +14,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const parsed = bodySchema.safeParse(await req.json())
     if (!parsed.success) return NextResponse.json({ error: 'Dados inválidos.' }, { status: 400 })
 
-    const rows = await db
-      .select({ id: schema.blocks.id })
-      .from(schema.blocks)
-      .where(eq(schema.blocks.editToken, parsed.data.token))
-      .limit(1)
+    const block = await authorizedPaidBlock(parsed.data.token)
+    if (!block) return NextResponse.json({ error: 'Entre com o e-mail verificado do perfil.' }, { status: 401 })
 
-    if (!rows[0]) return NextResponse.json({ error: 'Token inválido.' }, { status: 401 })
-
-    const ok = await respondToProposal(id, rows[0].id, parsed.data.status)
+    const ok = await respondToProposal(id, block.id, parsed.data.status)
     if (!ok) return NextResponse.json({ error: 'Proposta não encontrada.' }, { status: 404 })
 
     return NextResponse.json({ ok: true })

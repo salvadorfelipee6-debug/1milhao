@@ -97,13 +97,13 @@ function WelcomeEmail({
             <Hr style={{ borderColor: '#f0f0f0', margin: '20px 0' }} />
 
             <Text style={{ fontSize: '13px', color: '#888', lineHeight: '1.7' }}>
-              <strong style={{ color: '#555' }}>💡 Dica:</strong> Adicione um vídeo de apresentação — blocos com vídeo recebem 4× mais cliques de marcas.
+              <strong style={{ color: '#555' }}>💡 Dica:</strong> Adicione um vídeo de apresentação para mostrar seu trabalho às marcas.
             </Text>
 
             <Hr style={{ borderColor: '#f0f0f0', margin: '20px 0' }} />
 
             <Text style={{ fontSize: '12px', color: '#bbb', textAlign: 'center' }}>
-              Guarde este e-mail. O link de edição é exclusivo para você.
+              Para acessar seu painel, entre com o mesmo e-mail usado na compra e confirme seu endereço.
             </Text>
           </Section>
 
@@ -178,14 +178,15 @@ export async function sendWelcomeEmail({
   editToken:       string
   blockId:         string
 }) {
-  const editUrl = `${process.env.NEXT_PUBLIC_APP_URL}/meu-painel?token=${editToken}&block=${blockId}`
+  const editUrl = `${process.env.NEXT_PUBLIC_APP_URL}/meu-painel`
 
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from:    FROM,
     to:      [to],
     subject: '✅ Seu espaço no 1 Milhão de Influencer está ativo!',
     react:   WelcomeEmail({ displayName, instagramHandle, pixelCount, niche, editUrl }),
   })
+  if (error) throw new Error(`Falha ao enviar e-mail de acesso: ${error.message}`)
 }
 
 export async function sendProposalEmail({

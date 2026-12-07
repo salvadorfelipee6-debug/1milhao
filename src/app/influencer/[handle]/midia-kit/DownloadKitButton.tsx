@@ -122,7 +122,7 @@ async function generateKitImage(data: KitData): Promise<Blob | null> {
   const statsY = avatarY + avatarSize + 210
   const stats: { label: string; value: string }[] = []
   if (data.followers) stats.push({ label: 'seguidores', value: data.followers })
-  stats.push({ label: 'pixels no mapa', value: data.pixelCount.toLocaleString('pt-BR') })
+  if (data.pixelCount > 0) stats.push({ label: 'pixels no mapa', value: data.pixelCount.toLocaleString('pt-BR') })
   if (data.ranking) stats.push({ label: `em ${data.niche.toLowerCase()}`, value: `#${data.ranking.nichePosition}` })
 
   const colW = W / stats.length

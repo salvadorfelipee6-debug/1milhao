@@ -28,7 +28,7 @@ export default async function MidiaKitPage({ params }: Props) {
   const block = await getBlockByHandle(handle)
   if (!block) notFound()
 
-  const ranking = await getBlockRanking(block.id)
+  const ranking = block.pixelCount > 0 ? await getBlockRanking(block.id) : null
   const nicheLabel = NICHE_LABELS[block.niche as keyof typeof NICHE_LABELS] ?? block.niche
   const color = block.colorHex || '#E1306C'
   const initials = (block.displayName || block.instagramHandle).slice(0, 2).toUpperCase()
@@ -37,7 +37,7 @@ export default async function MidiaKitPage({ params }: Props) {
     : null
 
   const activeSocials = SOCIAL_CONFIG
-    .filter(s => s.key === 'instagramUrl' || !!(block as any)[s.key])
+    .filter(s => s.key === 'instagramUrl' ? block.primaryPlatform === 'instagram' : !!(block as any)[s.key])
     .map(s => ({ ...s, href: s.key === 'instagramUrl' ? `https://instagram.com/${block.instagramHandle}` : (block as any)[s.key] as string }))
 
   let customLinks: CustomLink[] = []
@@ -106,10 +106,10 @@ export default async function MidiaKitPage({ params }: Props) {
                   <p className="text-[10px] uppercase tracking-wide text-white/55">seguidores</p>
                 </div>
               )}
-              <div className="rounded-xl bg-white/5 py-3 text-center">
+              {block.pixelCount > 0 && <div className="rounded-xl bg-white/5 py-3 text-center">
                 <p className="font-display text-xl text-gold">{block.pixelCount.toLocaleString('pt-BR')}</p>
                 <p className="text-[10px] uppercase tracking-wide text-white/55">pixels no mapa</p>
-              </div>
+              </div>}
               {ranking && (
                 <>
                   <div className="rounded-xl bg-white/5 py-3 text-center">

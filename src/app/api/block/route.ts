@@ -32,7 +32,9 @@ export async function GET(req: NextRequest) {
     if (!block || block.status !== 'active') {
       return NextResponse.json({ block: null })
     }
-    return NextResponse.json({ block })
+    // The lookup identifier is public; it must not grant access to edit a profile.
+    const { editToken: _editToken, userId: _userId, contactEmail: _contactEmail, ...publicBlock } = block
+    return NextResponse.json({ block: publicBlock })
   } catch (err) {
     console.error('GET /api/block:', err)
     return NextResponse.json({ block: null }, { status: 500 })

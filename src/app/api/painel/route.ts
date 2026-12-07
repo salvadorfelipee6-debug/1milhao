@@ -4,8 +4,10 @@ import { db, schema } from '@/lib/db'
 import { eq } from 'drizzle-orm'
 import { invalidateBlocksCache } from '@/lib/db/blocks'
 import { redis } from '@/lib/cache'
+import { authorizedPaidBlock } from '@/lib/db/paid-access'
 
-const urlOrEmpty = z.string().url().optional().or(z.literal(''))
+const webUrl = z.string().max(500).url().refine(value => { try { return ['https:', 'http:'].includes(new URL(value).protocol) } catch { return false } })
+const urlOrEmpty = webUrl.optional().or(z.literal(''))
 
 const bodySchema = z.object({
   token:        z.string().min(1),
@@ -27,13 +29,13 @@ const bodySchema = z.object({
   spotifyUrl:   urlOrEmpty,
   customLinks:  z.array(z.object({
     label: z.string().max(60),
-    url:   z.string().url(),
+    url:   webUrl,
     emoji: z.string().max(4).optional(),
   })).max(6).optional(),
   isUgcCreator: z.boolean().optional(),
   ugcPortfolio: z.array(z.object({
     label: z.string().min(1).max(80),
-    url:   z.string().min(1).max(300),
+    url:   webUrl,
   })).max(6).optional(),
   ugcRateCard:  z.array(z.object({
     deliverable: z.string().min(1).max(60),
@@ -52,17 +54,9 @@ export async function POST(req: NextRequest) {
     const { token, customLinks, isUgcCreator, ugcPortfolio, ugcRateCard, ...data } = parsed.data
 
     // Busca bloco pelo editToken
-    const rows = await db
-      .select({ id: schema.blocks.id })
-      .from(schema.blocks)
-      .where(eq(schema.blocks.editToken, token))
-      .limit(1)
-
-    if (!rows[0]) {
-      return NextResponse.json({ error: 'Token inválido.' }, { status: 401 })
-    }
-
-    const blockId = rows[0].id
+    const block = await authorizedPaidBlock(token)
+    if (!block) return NextResponse.json({ error: 'Entre com o e-mail verificado do perfil.' }, { status: 401 })
+    const blockId = block.id
 
     await db
       .update(schema.blocks)

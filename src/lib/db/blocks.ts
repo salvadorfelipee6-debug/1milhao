@@ -17,6 +17,12 @@ export type BlockForGrid = Pick<
   | 'isUgcCreator'
 >
 
+// Public clients must never receive bearer edit tokens or account identifiers.
+export type PublicBlock = Omit<schema.Block, 'editToken' | 'userId' | 'contactEmail'>
+function publicBlock({ editToken: _editToken, userId: _userId, contactEmail: _contactEmail, ...block }: schema.Block): PublicBlock {
+  return block
+}
+
 // Retorna todos os blocos ativos para montar a grade
 // Usa cache Redis de 5 minutos
 export async function getActiveBlocksForGrid(): Promise<BlockForGrid[]> {
@@ -52,7 +58,7 @@ export async function getActiveBlocksForGrid(): Promise<BlockForGrid[]> {
       isUgcCreator:    schema.blocks.isUgcCreator,
     })
     .from(schema.blocks)
-    .where(eq(schema.blocks.status, 'active'))
+    .where(and(eq(schema.blocks.status, 'active'), gte(schema.blocks.pixelCount, 1)))
     .orderBy(desc(schema.blocks.pixelCount))
 
   await redis.set(CACHE_KEY, blocks, { ex: CACHE_TTL })
@@ -103,7 +109,7 @@ export async function getRecentActivations(limit = 8) {
       createdAt:        schema.blocks.createdAt,
     })
     .from(schema.blocks)
-    .where(eq(schema.blocks.status, 'active'))
+    .where(and(eq(schema.blocks.status, 'active'), gte(schema.blocks.pixelCount, 1)))
     .orderBy(desc(schema.blocks.createdAt))
     .limit(limit)
 
@@ -210,12 +216,13 @@ export async function searchBlocks({
     conditions.push(
       or(
         ilike(schema.blocks.instagramHandle, `%${keyword}%`),
-        ilike(schema.blocks.displayName, `%${keyword}%`)
+        ilike(schema.blocks.displayName, `%${keyword}%`),
+        ilike(schema.blocks.bio, `%${keyword}%`)
       )!
     )
   }
 
-  return db
+  const blocks = await db
     .select()
     .from(schema.blocks)
     .where(and(...conditions))
@@ -224,6 +231,7 @@ export async function searchBlocks({
     .orderBy(ugcOnly ? desc(schema.blocks.createdAt) : desc(schema.blocks.pixelCount))
     .limit(limit)
     .offset(offset)
+  return blocks.map(publicBlock)
 }
 
 // Encontra posição livre na grade para um novo bloco
@@ -276,13 +284,15 @@ export async function findFreePosition(
 
 // Ativa um bloco após pagamento confirmado
 export async function activateBlock(blockId: string) {
-  await db
+  const activated = await db
     .update(schema.blocks)
     .set({ status: 'active', updatedAt: new Date() })
-    .where(eq(schema.blocks.id, blockId))
+    .where(and(eq(schema.blocks.id, blockId), eq(schema.blocks.status, 'pending')))
+    .returning({ id: schema.blocks.id })
 
   await invalidateBlocksCache()
   await redis.del('grid:stats')
+  return activated.length > 0
 }
 
 // Atualiza dados do perfil
@@ -307,7 +317,7 @@ export async function getTopThisMonth(limit = 5) {
   return db
     .select()
     .from(schema.blocks)
-    .where(and(eq(schema.blocks.status, 'active'), sql`${schema.blocks.createdAt} >= ${start}`))
+    .where(and(eq(schema.blocks.status, 'active'), gte(schema.blocks.pixelCount, 1), sql`${schema.blocks.createdAt} >= ${start}`))
     .orderBy(desc(schema.blocks.pixelCount))
     .limit(limit)
 }

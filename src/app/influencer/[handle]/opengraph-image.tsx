@@ -33,10 +33,7 @@ export default async function Image({ params }: { params: Promise<{ handle: stri
               fontSize: 64, fontWeight: 700, boxShadow: `0 20px 60px ${color}55`,
             }}
           >
-            {block?.avatarUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={block.avatarUrl} width={180} height={180} style={{ objectFit: 'cover' }} alt="" />
-            ) : initials}
+            {initials}
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -61,7 +58,7 @@ export default async function Image({ params }: { params: Promise<{ handle: stri
               <div style={{ display: 'flex', fontSize: 20, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: 2 }}>seguidores</div>
             </div>
           )}
-          {block && (
+          {block && block.pixelCount > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', background: 'rgba(255,255,255,0.06)', borderRadius: 20, padding: '20px 32px' }}>
               <div style={{ display: 'flex', fontSize: 40, fontWeight: 800, color: '#FFD700' }}>{block.pixelCount.toLocaleString('pt-BR')}</div>
               <div style={{ display: 'flex', fontSize: 20, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: 2 }}>pixels</div>

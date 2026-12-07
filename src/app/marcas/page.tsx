@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { searchBlocks, getGridStats } from '@/lib/db/blocks'
 import { MarcasClient } from './MarcasClient'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Para Marcas — 1 Milhão de Influencer',
-  description: 'Encontre o influencer ideal para sua campanha. Filtre por nicho, cidade, seguidores e tamanho de audiência.',
+  description: 'Encontre creators para sua campanha. Filtre perfis por nicho e cidade e conheça seu trabalho.',
 }
 
 interface PageProps {
@@ -57,15 +58,17 @@ export default async function MarcasPage({ searchParams }: PageProps) {
             IDEAL
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-white/65">
-            {stats.active.toLocaleString('pt-BR')} influencers cadastrados. Filtre por nicho, cidade e audiência. Entre em contato direto pelo WhatsApp ou Instagram.
+            {stats.active.toLocaleString('pt-BR')} perfis ativos. Filtre por nicho e cidade, conheça o trabalho e entre em contato.
           </p>
+          <p className="mt-2 text-xs text-white/55">Redes e números dos perfis são informados pelos próprios creators.</p>
+          <div className="mt-6 flex justify-center gap-3"><Link href="/marcas/painel" className="btn-gold">Criar campanha</Link><Link href="/campanhas" className="btn-ghost">Ver campanhas</Link></div>
 
           {/* Stats rápidas */}
           <div className="mx-auto mt-8 flex flex-wrap justify-center gap-6 border-t border-white/6 pt-8">
             {[
               { n: stats.active.toLocaleString('pt-BR'), l: 'influencers' },
               { n: '12',                                  l: 'nichos' },
-              { n: '100%',                                l: 'contato direto' },
+              { n: 'UGC',                                 l: 'e parcerias' },
               { n: 'grátis',                              l: 'para marcas' },
             ].map(s => (
               <div key={s.l} className="text-center">

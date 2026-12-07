@@ -41,22 +41,22 @@ export default async function InfluencerProfilePage({ params }: Props) {
     getGridStats(),
   ])
   if (!block) notFound()
-  const badges = await getBlockBadges(block.id)
+  const badges = block.pixelCount > 0 ? await getBlockBadges(block.id) : []
 
   const shareUrl   = `${process.env.NEXT_PUBLIC_APP_URL ?? ''}/influencer/${block.instagramHandle}`
-  const igUrl      = `https://instagram.com/${block.instagramHandle}`
+  const igUrl      = block.primaryPlatform === 'instagram' ? `https://instagram.com/${block.instagramHandle}` : null
   const whatsappUrl = (block as any).whatsappUrl
     ? `https://wa.me/${((block as any).whatsappUrl).replace(/\D/g, '')}`
     : null
-  const advertiseUrl = whatsappUrl || (block as any).websiteUrl || igUrl
+  const advertiseUrl = whatsappUrl || block.websiteUrl || igUrl || block.tiktokUrl || block.youtubeUrl
   const initials   = (block.displayName || block.instagramHandle).slice(0, 2).toUpperCase()
   const nicheLabel = NICHE_LABELS[block.niche as keyof typeof NICHE_LABELS] ?? block.niche
   const color      = block.colorHex || '#E1306C'
 
   // Redes ativas — Instagram sempre aparece (vem do @, não é campo salvo), as demais só quando preenchidas
   const activeSocials = SOCIAL_CONFIG
-    .filter(s => s.key === 'instagramUrl' || !!(block as any)[s.key])
-    .map(s => ({ ...s, href: s.key === 'instagramUrl' ? igUrl : (block as any)[s.key] as string }))
+    .filter(s => s.key === 'instagramUrl' ? !!igUrl : !!(block as any)[s.key])
+    .map(s => ({ ...s, href: s.key === 'instagramUrl' ? (igUrl ?? '') : (block as any)[s.key] as string }))
 
   // Links personalizados
   let customLinks: CustomLink[] = []
@@ -84,14 +84,14 @@ export default async function InfluencerProfilePage({ params }: Props) {
     name:         block.displayName,
     alternateName:`@${block.instagramHandle}`,
     description:  block.bio,
-    url:          igUrl,
-    sameAs:       [igUrl],
+    url:          shareUrl,
+    sameAs:       activeSocials.map(s => s.href),
     jobTitle:     nicheLabel,
   }
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <ProfileTracking blockId={block.id} />
 
       <main className="min-h-screen bg-dark">
@@ -119,13 +119,13 @@ export default async function InfluencerProfilePage({ params }: Props) {
                   ? <img src={block.avatarUrl} alt="" className="h-full w-full object-cover" />
                   : initials}
               </div>
-              <div
+              {block.pixelCount > 0 && <div
                 className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 text-[11px] font-bold"
                 style={{ background: '#FFD700', borderColor: '#0d0d0d', color: '#111' }}
                 title="Espaço ativo no mapa"
               >
                 ✓
-              </div>
+              </div>}
             </div>
 
             <div className="flex flex-col items-end gap-2 animate-fade-up" style={{ animationDelay: '80ms' }}>
@@ -150,6 +150,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
             <p className="mt-1 text-xs text-white/65">
               {nicheLabel}{block.city ? ` · ${block.city}` : ''}
             </p>
+            <p className="mt-1 text-xs text-white/55">Informações e redes declaradas pelo creator.</p>
             {isUgc && (
               <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-violet-300">
                 🎬 Criador UGC
@@ -170,14 +171,14 @@ export default async function InfluencerProfilePage({ params }: Props) {
                 <p className="text-[10px] uppercase tracking-wide text-white/55">seguidores</p>
               </div>
             )}
-            <div className="rounded-xl py-2.5 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
+            {block.pixelCount > 0 && <div className="rounded-xl py-2.5 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
               <p className="text-sm font-bold" style={{ color: '#FFD700' }}>{block.pixelCount.toLocaleString('pt-BR')}</p>
               <p className="text-[10px] uppercase tracking-wide text-white/55">pixels</p>
-            </div>
-            <div className="rounded-xl py-2.5 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
+            </div>}
+            {block.pixelCount > 0 && <div className="rounded-xl py-2.5 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
               <p className="text-sm font-bold text-white/70">{block.pixelWidth}×{block.pixelHeight}</p>
               <p className="text-[10px] uppercase tracking-wide text-white/55">tamanho</p>
-            </div>
+            </div>}
           </div>
 
           {/* Bio */}
@@ -244,7 +245,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
 
           {/* BOTÃO DE SEGUIR — destaque máximo: quem chega por um link de bio é */}
           {/* seguidor na imensa maioria das vezes, não marca. Anunciar vem depois. */}
-          <a
+          {igUrl && <a
             href={igUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -254,7 +255,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
           >
             <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             Seguir @{block.instagramHandle}
-          </a>
+          </a>}
 
           {/* Para marcas — secundário: Anunciar + Briefing */}
           <div className="mb-3">
@@ -264,7 +265,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
               <span className="h-px flex-1 bg-white/10" />
             </p>
             <div className="grid grid-cols-2 gap-2">
-              <a
+              {advertiseUrl && <a
                 href={advertiseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -274,7 +275,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                 {whatsappUrl ? 'WhatsApp' : 'Anunciar'}
-              </a>
+              </a>}
               <SendBriefingButton
                 blockId={block.id}
                 instagramHandle={block.instagramHandle}
@@ -314,6 +315,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
           </div>
 
           {/* Links personalizados */}
+          {block.websiteUrl && <a href={block.websiteUrl} target="_blank" rel="noopener noreferrer" className="mb-3 flex w-full items-center justify-center rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-white">Acessar meu site</a>}
           {customLinks.length > 0 && (
             <div className="mb-3 space-y-2">
               <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50">
@@ -340,7 +342,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
           )}
 
           {/* Card do mapa */}
-          <Link
+          {block.pixelCount > 0 && <Link
             href={`/?highlight=${block.instagramHandle}`}
             className="mb-6 mt-1 flex items-center gap-3 rounded-xl px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-gold/30"
             style={{ background: 'rgba(255,215,0,0.06)', border: '0.5px solid rgba(255,215,0,0.2)' }}
@@ -356,7 +358,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
               <p className="text-[10px] text-white/55">1 Milhão de Influencer · ver meu bloco →</p>
             </div>
             <span className="text-white/40">→</span>
-          </Link>
+          </Link>}
 
           {/* Mídia kit */}
           <Link
@@ -384,8 +386,8 @@ export default async function InfluencerProfilePage({ params }: Props) {
             </p>
             <p className="mt-2 text-[10px] text-white/40">
               Quer uma Vitrine 1M como essa?{' '}
-              <Link href="/comprar" className="underline hover:text-white/65">
-                Garanta seu espaço →
+              <Link href="/meu-perfil" className="underline hover:text-white/65">
+                Crie seu perfil gratuito →
               </Link>
             </p>
           </div>

@@ -26,7 +26,7 @@ export default function TermosPage() {
     },
     {
       title: '5. Privacidade e dados',
-      content: `Coletamos apenas os dados necessários para operar o serviço: nome, @ do Instagram, e-mail, e informações do perfil público. Não vendemos dados a terceiros. O e-mail é usado exclusivamente para envio do link de edição e comunicações sobre o serviço. Você pode solicitar a exclusão dos seus dados a qualquer momento pelo e-mail de contato.`,
+      content: `Para operar o serviço, tratamos informações fornecidas no cadastro, no perfil, nas campanhas e nas conversas. A medição opcional de aquisição registra etapas de navegação e canal de origem quando você a autoriza. A preferência pode ser alterada na página de privacidade. O rascunho do perfil pode ficar salvo no navegador e fotos enviadas são armazenadas para disponibilização no perfil.`,
     },
     {
       title: '6. Disponibilidade do serviço',
@@ -38,7 +38,7 @@ export default function TermosPage() {
     },
     {
       title: '8. Limitação de responsabilidade',
-      content: `O 1 Milhão de Influencer não se responsabiliza por parcerias, negócios ou acordos realizados entre influencers e marcas através da plataforma. Somos uma plataforma de visibilidade, não uma agência de marketing ou intermediador de contratos.`,
+      content: `O serviço de mapa e perfis oferece visibilidade e contato entre creators e marcas. Na comunidade, a equipe também organiza inscrições, listas, convites e revisões de conteúdo. As condições de cada parceria devem ser informadas na oportunidade antes do aceite. Sistemas de venda, atribuição e pagamento seguem o responsável indicado no briefing.`,
     },
     {
       title: '9. Foro e legislação',
@@ -82,6 +82,7 @@ export default function TermosPage() {
         </div>
 
         {/* Seções */}
+        <div className="mb-10 rounded-2xl border border-white/20 p-5 text-sm leading-relaxed text-white/70"><p>A participação gratuita na rede de creators também segue as <Link className="text-gold underline" href="/comunidade/regras">regras da comunidade</Link>. Consulte suas escolhas na <Link className="text-gold underline" href="/privacidade">página de privacidade</Link>.</p></div>
         <div className="space-y-8">
           {sections.map(s => (
             <div key={s.title} className="border-t border-white/5 pt-8">

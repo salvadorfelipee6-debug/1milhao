@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     const { blockId, companyName, segment, contactName, contactEmail, contactWhatsapp, ...briefing } = parsed.data
 
     const block = await getBlockById(blockId)
-    if (!block) return NextResponse.json({ error: 'Influencer não encontrado.' }, { status: 404 })
+    if (!block || block.status !== 'active') return NextResponse.json({ error: 'Influencer não encontrado.' }, { status: 404 })
 
     const brand = await getOrCreateBrandByEmail({ companyName, segment, contactName, contactEmail, contactWhatsapp })
     const proposal = await createProposal({ brandId: brand.id, blockId, ...briefing })

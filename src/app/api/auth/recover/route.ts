@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getBlockByHandle } from '@/lib/db/blocks'
-import { blockContactEmail } from '@/lib/payments'
 import { sendWelcomeEmail } from '@/lib/email'
 import { rateLimit } from '@/lib/cache'
 
@@ -28,9 +27,9 @@ export async function POST(req: NextRequest) {
     const handle = parsed.data.instagramHandle.toLowerCase().replace('@', '').trim()
     const block  = await getBlockByHandle(handle)
 
-    if (block?.editToken) {
+    if (block?.editToken && block.contactEmail) {
       await sendWelcomeEmail({
-        to:              blockContactEmail(block.instagramHandle),
+        to:              block.contactEmail,
         displayName:     block.displayName,
         instagramHandle: block.instagramHandle,
         pixelCount:      block.pixelCount,

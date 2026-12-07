@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import Ably from 'ably'
 import type { GridBlock } from '@/types'
 import { NICHE_LABELS } from '@/types'
 
@@ -295,58 +294,33 @@ export function SuccessClient() {
   const sessionId = searchParams.get('session_id')       // Stripe
   const blockId   = searchParams.get('block_id')         // fallback manual
 
-  // Conecta Ably e aguarda o bloco ser ativado
+  // Consulta apenas o bloco desta compra; eventos públicos não comprovam o pagamento.
   useEffect(() => {
-    let ably: Ably.Realtime | null = null
-
-    async function connect() {
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let attempts = 0
+    const id = blockId ?? sessionId
+    async function check() {
+      if (!id) { setStatus('timeout'); return }
       try {
-        ably = new Ably.Realtime({ authUrl: '/api/ably-token' })
-        const channel = ably.channels.get('1milhao:grid')
-
-        channel.subscribe('block-activated', (msg) => {
-          const b = msg.data as GridBlock
-          // Se veio session_id, aceita qualquer bloco recém-ativado
-          // (o webhook pode demorar alguns segundos)
-          setBlock(b)
+        const res = await fetch(`/api/block?id=${encodeURIComponent(id)}`, { cache: 'no-store' })
+        const data = await res.json()
+        if (cancelled) return
+        if (res.ok && data.block) {
+          setBlock(data.block)
           setStatus('confirmed')
           setShowConfetti(true)
-          setTimeout(() => setShowConfetti(false), 4000)
-        })
-      } catch {
-        // silencia erro de conexão
-      }
-    }
-
-    connect()
-
-    // Timeout de 30s — se não receber via Ably, busca na API
-    const timeout = setTimeout(async () => {
-      if (status === 'waiting') {
-        // Tenta buscar pelo session_id ou block_id
-        const id = blockId ?? sessionId
-        if (id) {
-          try {
-            const res  = await fetch(`/api/block?id=${id}`)
-            const data = await res.json()
-            if (data.block) {
-              setBlock(data.block)
-              setStatus('confirmed')
-              setShowConfetti(true)
-              setTimeout(() => setShowConfetti(false), 4000)
-              return
-            }
-          } catch { /* silencia */ }
+          return
         }
-        setStatus('timeout')
-      }
-    }, 30_000)
-
-    return () => {
-      clearTimeout(timeout)
-      ably?.close()
+      } catch { /* tenta novamente */ }
+      if (cancelled) return
+      attempts += 1
+      if (attempts >= 12) setStatus('timeout')
+      else timer = setTimeout(check, 2500)
     }
-  }, [])
+    void check()
+    return () => { cancelled = true; if (timer) clearTimeout(timer) }
+  }, [blockId, sessionId])
 
   const shareUrl = block
     ? `${process.env.NEXT_PUBLIC_APP_URL ?? ''}/?highlight=${block.instagramHandle}`
@@ -563,7 +537,7 @@ export function SuccessClient() {
               <Link href={`/influencer/${block.instagramHandle}`} className="btn-ghost py-3 text-sm">
                 Ver minha página de link-in-bio
               </Link>
-              <Link href={block.editToken ? `/meu-painel?token=${block.editToken}` : '/meu-painel'} className="btn-ghost py-3 text-sm">
+              <Link href="/login" className="btn-ghost py-3 text-sm">
                 Ir para meu painel
               </Link>
             </div>
@@ -581,13 +555,11 @@ export function SuccessClient() {
             <div>
               <h1 className="font-display text-4xl text-white">QUASE LÁ</h1>
               <p className="mt-3 text-sm leading-relaxed text-white/70">
-                Seu pagamento foi recebido mas a confirmação está demorando um pouco mais que o esperado.
-                Isso é normal — seu bloco aparecerá no mapa em breve.
+                Ainda não conseguimos confirmar o pagamento. Aguarde alguns instantes e verifique novamente.
               </p>
             </div>
             <div className="rounded-2xl border border-white/8 bg-dark-2 p-5 text-sm text-white/65 space-y-2">
-              <p>✅ Pagamento recebido</p>
-              <p>⏳ Bloco sendo ativado...</p>
+              <p>⏳ Aguardando confirmação do pagamento</p>
               <p className="text-[11px] text-white/50 mt-3">
                 Você receberá um e-mail assim que seu espaço estiver ativo no mapa.
               </p>

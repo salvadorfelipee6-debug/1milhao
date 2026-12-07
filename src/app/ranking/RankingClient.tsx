@@ -4,9 +4,9 @@ import { useState, useMemo } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { NICHE_LABELS } from '@/types'
-import type { schema } from '@/lib/db'
+import type { PublicBlock } from '@/lib/db/blocks'
 
-type Block = schema.Block
+type Block = PublicBlock
 
 const NICHE_COLORS: Record<string, string> = {
   fitness:     '#FF6B35',

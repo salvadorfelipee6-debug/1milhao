@@ -1,0 +1,2 @@
+'use client'
+export default function CommunityError({ reset }: { reset:()=>void }) { return <div className="network-app"><main className="network-content"><div className="network-heading"><h1>Não conseguimos abrir esta área.</h1><p>Houve uma falha ao carregar os dados. Tente novamente em instantes.</p></div><button className="network-button" onClick={reset}>Tentar novamente</button></main></div> }

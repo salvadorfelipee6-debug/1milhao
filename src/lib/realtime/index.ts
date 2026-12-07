@@ -22,7 +22,7 @@ const GRID_CHANNEL = '1milhao:grid'
 // Publica quando um novo bloco é ativado
 // Todos os browsers conectados recebem e renderizam o novo bloco
 export async function publishBlockActivated(
-  block: BlockForGrid & { id: string; editToken?: string | null }
+  block: BlockForGrid & { id: string }
 ) {
   const client  = getServerClient()
   const channel = client.channels.get(GRID_CHANNEL)
@@ -39,7 +39,6 @@ export async function publishBlockActivated(
     pixelWidth:      block.pixelWidth,
     pixelHeight:     block.pixelHeight,
     pixelCount:      block.pixelCount,
-    editToken:       block.editToken ?? null,
   })
 }
 

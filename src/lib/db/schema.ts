@@ -62,9 +62,11 @@ export const blocks = pgTable(
   {
     id:               uuid('id').primaryKey().defaultRandom(),
     userId:           varchar('user_id', { length: 255 }).notNull(),
+    contactEmail:     varchar('contact_email', { length: 254 }),
 
     // Dados do influencer
     instagramHandle:  varchar('instagram_handle', { length: 100 }).notNull(),
+    primaryPlatform:  varchar('primary_platform', { length: 20 }).notNull().default('instagram'),
     displayName:      varchar('display_name', { length: 150 }).notNull(),
     niche:            nicheEnum('niche').notNull().default('outros'),
     city:             varchar('city', { length: 80 }),
@@ -156,6 +158,14 @@ export const analytics = pgTable(
   })
 )
 
+// Eventos de aquisição: apenas etapa, canal e data, sem identificador do visitante.
+export const funnelEvents = pgTable('funnel_events', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  eventType: varchar('event_type', { length: 40 }).notNull(),
+  source: varchar('source', { length: 20 }).notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, t => ({ dateIdx: index('funnel_events_date_idx').on(t.createdAt) }))
+
 // ─── Tabela: affiliates ───────────────────────────────────
 export const affiliates = pgTable(
   'affiliates',
@@ -231,6 +241,76 @@ export const favorites = pgTable(
     uniqueFav: uniqueIndex('favorites_unique').on(t.brandId, t.blockId),
   })
 )
+
+export const campaigns = pgTable('campaigns', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  brandId: uuid('brand_id').notNull().references(() => brands.id, { onDelete: 'cascade' }),
+  title: varchar('title', { length: 120 }).notNull(),
+  description: text('description').notNull(),
+  deliverables: text('deliverables').notNull(),
+  usageRights: text('usage_rights').notNull(),
+  compensationType: varchar('compensation_type', { length: 20 }).notNull(),
+  compensation: varchar('compensation', { length: 100 }).notNull(),
+  platforms: varchar('platforms', { length: 200 }).notNull(),
+  deadline: varchar('deadline', { length: 10 }).notNull(),
+  status: varchar('status', { length: 20 }).notNull().default('open'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, t => ({ brandIdx: index('campaigns_brand_idx').on(t.brandId), statusIdx: index('campaigns_status_idx').on(t.status) }))
+
+export const campaignApplications = pgTable('campaign_applications', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  campaignId: uuid('campaign_id').notNull().references(() => campaigns.id, { onDelete: 'cascade' }),
+  blockId: uuid('block_id').notNull().references(() => blocks.id, { onDelete: 'cascade' }),
+  message: text('message').notNull(),
+  status: varchar('status', { length: 20 }).notNull().default('submitted'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, t => ({ uniqueApplication: uniqueIndex('campaign_application_unique').on(t.campaignId, t.blockId), campaignIdx: index('campaign_applications_campaign_idx').on(t.campaignId) }))
+
+export const campaignMessages = pgTable('campaign_messages', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  applicationId: uuid('application_id').notNull().references(() => campaignApplications.id, { onDelete: 'cascade' }),
+  senderId: varchar('sender_id', { length: 255 }).notNull(),
+  senderRole: varchar('sender_role', { length: 20 }).notNull(),
+  body: text('body').notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, t => ({ applicationIdx: index('campaign_messages_application_idx').on(t.applicationId, t.createdAt) }))
+
+export const campaignReports = pgTable('campaign_reports', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  campaignId: uuid('campaign_id').notNull().references(() => campaigns.id, { onDelete: 'cascade' }),
+  reporterId: varchar('reporter_id', { length: 255 }).notNull(),
+  reason: varchar('reason', { length: 30 }).notNull(),
+  details: text('details').notNull(),
+  status: varchar('status', { length: 20 }).notNull().default('open'),
+  reviewedBy: varchar('reviewed_by', { length: 255 }),
+  resolution: varchar('resolution', { length: 20 }),
+  reviewedAt: timestamp('reviewed_at'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, t => ({ reporterUnique: uniqueIndex('campaign_reports_reporter_unique').on(t.campaignId, t.reporterId), statusIdx: index('campaign_reports_status_idx').on(t.status) }))
+
+export const campaignDeliverables = pgTable('campaign_deliverables', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  applicationId: uuid('application_id').notNull().references(() => campaignApplications.id, { onDelete: 'cascade' }),
+  title: varchar('title', { length: 120 }).notNull(),
+  url: text('url').notNull(),
+  notes: text('notes').notNull(),
+  status: varchar('status', { length: 20 }).notNull().default('submitted'),
+  reviewNotes: text('review_notes'),
+  reviewedAt: timestamp('reviewed_at'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, t => ({ applicationIdx: index('campaign_deliverables_application_idx').on(t.applicationId, t.createdAt) }))
+
+export const contentPlans = pgTable('content_plans', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: varchar('user_id', { length: 255 }).notNull(),
+  title: varchar('title', { length: 120 }).notNull(),
+  caption: text('caption').notNull(),
+  platforms: varchar('platforms', { length: 250 }).notNull(),
+  mediaUrl: text('media_url'),
+  plannedDate: varchar('planned_date', { length: 10 }),
+  status: varchar('status', { length: 20 }).notNull().default('draft'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, t => ({ userIdx: index('content_plans_user_idx').on(t.userId, t.createdAt) }))
 
 // ─── Relations ────────────────────────────────────────────
 export const blocksRelations = relations(blocks, ({ many, one }) => ({

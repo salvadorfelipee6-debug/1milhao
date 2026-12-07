@@ -8,6 +8,7 @@ import { ImageUpload } from './ImageUpload'
 import { CityAutocomplete } from './CityAutocomplete'
 import { PositionPicker } from './PositionPicker'
 import { ProfileStrength } from './ProfileStrength'
+import { trackFunnel } from '@/lib/analytics/client'
 
 const MIN_PIXELS  = 1
 const MAX_PIXELS  = 1000000
@@ -218,6 +219,30 @@ export function RegisterForm({ stats }: RegisterFormProps) {
     ugcParam ? [{ deliverable: '', price: '' }] : []
   )
 
+  useEffect(() => {
+    if (searchParams.get('origem') !== 'criador') return
+    try {
+      const draft = JSON.parse(localStorage.getItem('1m-creator-draft-v1') || '{}')
+      const read = (key: string) => typeof draft[key] === 'string' ? draft[key] : ''
+      let linkedInstagram = ''
+      try {
+        const url = new URL(read('instagramUrl'))
+        const parts = url.pathname.split('/').filter(Boolean)
+        const handle = parts[0]
+        if (url.protocol === 'https:' && (url.hostname === 'instagram.com' || url.hostname === 'www.instagram.com') && parts.length === 1 && handle && /^[a-zA-Z0-9._]{1,30}$/.test(handle)) linkedInstagram = handle
+      } catch { /* Link opcional ou inválido: peça o @ normalmente. */ }
+      setForm(current => ({ ...current,
+        instagramHandle: read('primaryPlatform') === 'instagram' ? read('handle') : linkedInstagram,
+        displayName: read('displayName'), niche: (read('niche') || '') as Niche | '', city: read('city'),
+        followers: read('followers'), bio: read('bio'), avatarUrl: read('avatarUrl'),
+        websiteUrl: read('websiteUrl'), youtubeUrl: read('youtubeUrl'), tiktokUrl: read('tiktokUrl'),
+      }))
+      setIsUgc(read('isUgcCreator') === 'yes')
+      if (read('portfolioUrl')) setUgcPortfolio([{ label: 'Meu portfólio', url: read('portfolioUrl') }])
+      setCustomLinks([0, 1].map(i => ({ label: read(`linkLabel${i}`), url: read(`linkUrl${i}`), emoji: '🔗' })).filter(link => link.label && link.url))
+    } catch { /* O checkout continua disponível sem rascunho. */ }
+  }, [searchParams])
+
   function addPortfolioItem() {
     if (ugcPortfolio.length >= 6) return
     setUgcPortfolio(prev => [...prev, { label: '', url: '' }])
@@ -301,6 +326,7 @@ export function RegisterForm({ stats }: RegisterFormProps) {
   // ─── Submit ──────────────────────────────────────────────
   async function handleSubmit() {
     setError('')
+    trackFunnel('checkout_start')
     setLoading(true)
     try {
       const res = await fetch('/api/payment', {
@@ -708,11 +734,11 @@ export function RegisterForm({ stats }: RegisterFormProps) {
               <div>
                 <label className="mb-1 block text-[10px] font-semibold text-white/70">
                   Bio curta
-                  <span className="ml-1.5 font-normal opacity-50">({form.bio.length}/120)</span>
+                  <span className="ml-1.5 font-normal opacity-50">({form.bio.length}/500)</span>
                 </label>
                 <textarea value={form.bio} onChange={e => setField('bio', e.target.value)}
                   placeholder="Aparece no popup quando clicam no seu bloco..."
-                  className="input-dark resize-none" rows={2} maxLength={120} />
+                  className="input-dark resize-none" rows={2} maxLength={500} />
               </div>
 
               <ImageUpload value={form.avatarUrl} onChange={v => setField('avatarUrl', v)} onUploadingChange={setAvatarUploading} />

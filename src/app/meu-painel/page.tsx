@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { db, schema } from '@/lib/db'
-import { eq } from 'drizzle-orm'
-import { notFound } from 'next/navigation'
+import { and, eq, gte, inArray } from 'drizzle-orm'
+import { notFound, redirect } from 'next/navigation'
+import Link from 'next/link'
+import { verifiedIdentity } from '@/lib/campaigns/identity'
 import { PainelClient } from './PainelClient'
 import { getBlockStats } from '@/lib/db/analytics'
 import { getProposalsForBlock, markProposalsRead } from '@/lib/db/proposals'
@@ -19,33 +21,33 @@ interface PageProps {
 }
 
 export default async function MeuPainelPage({ searchParams }: PageProps) {
-  const { token } = await searchParams
-
-  if (!token) {
+  const { token: requestedToken } = await searchParams
+  const identity = await verifiedIdentity()
+  if (!identity) redirect('/entrar?redirect_url=%2Fmeu-painel')
+  const rows = identity.emails.length ? await db.select().from(schema.blocks).where(and(
+    eq(schema.blocks.status, 'active'), gte(schema.blocks.pixelCount, 1), inArray(schema.blocks.contactEmail, identity.emails),
+  )) : []
+  const block = requestedToken ? rows.find(row => row.editToken === requestedToken) : rows[0]
+  if (requestedToken && !block) notFound()
+  if (!block || !block.editToken) {
     return (
       <main className="min-h-screen bg-dark flex items-center justify-center px-4">
         <div className="max-w-sm w-full text-center space-y-4">
           <div className="text-4xl">🔐</div>
           <h1 className="font-display text-3xl text-white">ACESSO NEGADO</h1>
           <p className="text-sm text-white/65">
-            Você precisa do link de edição enviado para o seu e-mail após a compra.
+            Não encontramos um espaço ativo associado ao e-mail verificado desta conta.
           </p>
           <p className="text-xs text-white/45">
-            Não encontrou o e-mail? Verifique sua caixa de spam ou entre em contato.
+            Entre com o e-mail informado na compra. Você também pode criar um perfil gratuito.
           </p>
+          <Link href="/meu-perfil" className="btn-gold">Ir para meu perfil</Link>
         </div>
       </main>
     )
   }
 
-  const rows = await db
-    .select()
-    .from(schema.blocks)
-    .where(eq(schema.blocks.editToken, token))
-    .limit(1)
-
-  const block = rows[0]
-  if (!block) notFound()
+  const token = block.editToken
 
   let customLinks: CustomLink[] = []
   try {
@@ -74,6 +76,7 @@ export default async function MeuPainelPage({ searchParams }: PageProps) {
   return (
     <main className="min-h-screen bg-dark px-4 py-12">
       <div className="mx-auto max-w-2xl">
+        {rows.length > 1 && <div className="mb-5 flex flex-wrap gap-2">{rows.map(row => row.editToken && <Link key={row.id} href={`/meu-painel?token=${encodeURIComponent(row.editToken)}`} className="btn-ghost">@{row.instagramHandle}</Link>)}</div>}
         <div className="mb-8 text-center">
           <p className="badge-gold mb-3 inline-flex">
             <span className="mr-2">⚙️</span>

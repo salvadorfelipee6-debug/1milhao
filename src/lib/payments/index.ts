@@ -2,11 +2,12 @@ import 'server-only'
 import Stripe from 'stripe'
 import { MercadoPagoConfig, Preference } from 'mercadopago'
 import { db, schema } from '../db'
-import { eq } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import { activateBlock } from '../db/blocks'
 import { publishBlockActivated } from '../realtime'
 import { sendWelcomeEmail } from '../email'
 import { PIXEL_PRICE } from '@/types'
+import { paymentMatches } from './verification'
 
 // ─── Clientes ─────────────────────────────────────────────
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
@@ -58,7 +59,7 @@ export async function createStripeCheckout({
       },
     }],
     metadata:    { blockId, pixelCount: pixelCount.toString(), instagramHandle },
-    success_url: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/sucesso?session_id={CHECKOUT_SESSION_ID}`,
+    success_url: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/sucesso?block_id=${blockId}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url:  `${process.env.NEXT_PUBLIC_APP_URL}/comprar?cancelado=1`,
     expires_at:  Math.floor(Date.now() / 1000) + 30 * 60,
   })
@@ -86,8 +87,11 @@ export async function handleStripeWebhook(payload: string, signature: string) {
   if (event.type === 'checkout.session.completed') {
     const session = event.data.object as Stripe.Checkout.Session
     if (session.payment_status !== 'paid') return
-    const { blockId, instagramHandle } = session.metadata!
-    await confirmPayment({ blockId: blockId!, externalId: session.id, instagramHandle: instagramHandle! })
+    const blockId = session.metadata?.blockId
+    if (!blockId) throw new Error('Pagamento Stripe sem referência do perfil.')
+    const [record] = await db.select().from(schema.payments).where(and(eq(schema.payments.blockId, blockId), eq(schema.payments.provider, 'stripe'), eq(schema.payments.externalId, session.id))).limit(1)
+    if (!record || !paymentMatches(record.amountBrl, session.amount_total == null ? null : session.amount_total / 100, session.currency)) throw new Error('Pagamento Stripe não corresponde ao pedido.')
+    await confirmPayment(record.id, blockId)
   }
 }
 
@@ -112,7 +116,7 @@ export async function createMercadoPagoPreference({
       }],
       payer:        { email },
       back_urls: {
-        success: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/sucesso`,
+        success: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/sucesso?block_id=${blockId}`,
         failure: `${process.env.NEXT_PUBLIC_APP_URL}/comprar?cancelado=1`,
         pending: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/pendente`,
       },
@@ -141,45 +145,39 @@ export async function handleMercadoPagoWebhook(body: { type: string; data: { id:
   const res     = await fetch(`https://api.mercadopago.com/v1/payments/${body.data.id}`, {
     headers: { Authorization: `Bearer ${process.env.MERCADOPAGO_ACCESS_TOKEN}` },
   })
+  if (!res.ok) throw new Error('Não foi possível consultar o pagamento no Mercado Pago.')
   const payment = await res.json()
   if (payment.status !== 'approved') return
 
   const blockId = payment.external_reference as string
-  const block   = await db.query.blocks.findFirst({ where: (b, { eq }) => eq(b.id, blockId) })
-  if (!block) return
-
-  await confirmPayment({ blockId, externalId: body.data.id, instagramHandle: block.instagramHandle })
+  if (typeof blockId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(blockId)) throw new Error('Pagamento sem referência válida.')
+  // externalId on our record is the preference ID, not the payment ID.
+  const [record] = await db.select().from(schema.payments).where(and(eq(schema.payments.blockId, blockId), eq(schema.payments.provider, 'mercadopago'))).limit(1)
+  if (!record || !paymentMatches(record.amountBrl, payment.transaction_amount, payment.currency_id)) throw new Error('Pagamento Mercado Pago não corresponde ao pedido.')
+  await confirmPayment(record.id, blockId)
 }
 
-// TODO(pendência conhecida): o e-mail real do comprador não é persistido hoje
-// (ver CLAUDE.md). Enquanto isso não for corrigido, todo envio de link de
-// acesso cai nesse placeholder — centralizado aqui para só existir 1 lugar
-// para trocar quando a persistência do e-mail real for implementada.
-export function blockContactEmail(instagramHandle: string) {
-  return `${instagramHandle}@placeholder.com`
-}
-
-async function confirmPayment({ blockId, externalId, instagramHandle }: {
-  blockId: string; externalId: string; instagramHandle: string
-}) {
+async function confirmPayment(paymentId: string, blockId: string) {
+  const [payment] = await db.select({ status: schema.payments.status }).from(schema.payments).where(eq(schema.payments.id, paymentId)).limit(1)
+  if (!payment || (payment.status !== 'pending' && payment.status !== 'paid')) throw new Error('Pagamento não está disponível para ativação.')
   await db.update(schema.payments)
     .set({ status: 'paid', paidAt: new Date() })
-    .where(eq(schema.payments.externalId, externalId))
+    .where(and(eq(schema.payments.id, paymentId), eq(schema.payments.status, 'pending')))
 
-  await activateBlock(blockId)
+  const activated = await activateBlock(blockId)
 
   const block = await db.query.blocks.findFirst({ where: (b, { eq }) => eq(b.id, blockId) })
-  if (!block) return
+  if (!block || block.status !== 'active') return
 
-  await publishBlockActivated(block)
+  if (activated) await publishBlockActivated(block)
 
-  await sendWelcomeEmail({
-    to:              block.editToken ? blockContactEmail(block.instagramHandle) : '',
+  if (block.contactEmail && block.editToken) await sendWelcomeEmail({
+    to:              block.contactEmail,
     displayName:     block.displayName,
     instagramHandle: block.instagramHandle,
     pixelCount:      block.pixelCount,
     niche:           block.niche,
-    editToken:       block.editToken ?? '',
+    editToken:       block.editToken,
     blockId:         block.id,
   })
 }

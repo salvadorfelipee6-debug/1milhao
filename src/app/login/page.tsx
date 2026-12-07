@@ -1,11 +1,6 @@
-import type { Metadata } from 'next'
-import { LoginClient } from './LoginClient'
+import { redirect } from 'next/navigation'
 
-export const metadata: Metadata = {
-  title: 'Login anunciante — 1 Milhão de Influencer',
-  description: 'Acesse o painel para editar seu bloco no mapa.',
-}
-
+// Older links keep working; the panel now authenticates with the verified e-mail.
 export default function LoginPage() {
-  return <LoginClient />
+  redirect('/meu-painel')
 }

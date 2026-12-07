@@ -22,7 +22,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
   const city    = params.city    || ''
 
   const [blocks, stats, topThisMonth] = await Promise.all([
-    searchBlocks({ niche: niche || undefined, keyword: keyword || undefined, city: city || undefined, limit: 100 }),
+    searchBlocks({ niche: niche || undefined, keyword: keyword || undefined, city: city || undefined, minPixels: 1, limit: 100 }),
     getGridStats(),
     getTopThisMonth(),
   ])
@@ -45,7 +45,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
           </p>
         </div>
 
-        <TopThisMonth blocks={topThisMonth as any} />
+        <TopThisMonth blocks={topThisMonth.map(({ editToken: _editToken, userId: _userId, contactEmail: _contactEmail, ...block }) => block)} />
 
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white/5" />}>
           <RankingClient blocks={blocks} initialNiche={niche} initialKeyword={keyword} initialCity={city} />

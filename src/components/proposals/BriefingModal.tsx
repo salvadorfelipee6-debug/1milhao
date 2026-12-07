@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { trackFunnel } from '@/lib/analytics/client'
 
 interface Props {
   blockId:         string
@@ -48,6 +49,7 @@ export function BriefingModal({ blockId, instagramHandle, onClose }: Props) {
       })
       const data = await res.json()
       if (!res.ok) { setError(data.error ?? 'Erro ao enviar.'); return }
+      trackFunnel('briefing_sent')
       setStep('sent')
     } catch {
       setError('Erro de conexão.')

@@ -3,6 +3,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import { Inter, Bebas_Neue } from 'next/font/google'
 import './globals.css'
 import { MobileNav } from '@/components/ui/MobileNav'
+import { Measurement } from '@/components/analytics/Measurement'
 
 const bebasNeue = Bebas_Neue({
   weight:   '400',
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body className="bg-dark text-white antialiased">
           <MobileNav />
           {children}
+          <Measurement />
         </body>
       </html>
     </ClerkProvider>

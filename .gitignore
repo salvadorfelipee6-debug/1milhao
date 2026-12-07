@@ -34,3 +34,9 @@ next-env.d.ts
 
 # claude code (config local, não do time)
 .claude/
+
+# local QA sessions and screenshots
+.impeccable/qa/
+.impeccable/review/
+.impeccable/questions/
+__pycache__/
