@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 const links = [
   { label: 'Criar perfil gratuito', href: '/criar' },
@@ -24,6 +25,9 @@ const links = [
 
 export function MobileNav() {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+
+  if (pathname === '/') return null
 
   return (
     <>

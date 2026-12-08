@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useCallback, useState } from 'react'
+import type { ReactNode } from 'react'
 import type { GridBlock, GridStats } from '@/types'
 import { BlockPopup } from '../popup/BlockPopup'
 import { NICHE_COLORS, NICHE_LABELS, PIXEL_PRICE } from '@/types'
@@ -10,6 +11,7 @@ interface PixelGridProps {
   initialBlocks: GridBlock[]
   stats:         GridStats
   highlight?:    string   // @ do influencer a destacar
+  instructionIcon?: ReactNode
 }
 
 const GRID_COLS   = 1000
@@ -23,7 +25,7 @@ interface RichTooltip {
   emptyCell?: { gx: number; gy: number }
 }
 
-export function PixelGrid({ initialBlocks, stats, highlight }: PixelGridProps) {
+export function PixelGrid({ initialBlocks, stats, highlight, instructionIcon }: PixelGridProps) {
   const canvasRef    = useRef<HTMLCanvasElement>(null)
   const outerRef     = useRef<HTMLDivElement>(null)
   const scrollRef    = useRef<HTMLDivElement>(null)
@@ -568,7 +570,7 @@ export function PixelGrid({ initialBlocks, stats, highlight }: PixelGridProps) {
       {/* Instrução + filtros */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <p className="text-xs text-white/55">
-          👆 Clique num bloco para ver o perfil ·{' '}
+          {instructionIcon ?? '👆'} Clique num bloco para ver o perfil ·{' '}
           <span className="text-gold/80">Arraste numa área livre para reservar</span>{' '}
           · Use o zoom <span className="text-white/80">+</span> para escolher até 1 pixel
         </p>

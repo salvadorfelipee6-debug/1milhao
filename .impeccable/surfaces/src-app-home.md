@@ -2,15 +2,29 @@
 version: 1
 slug: "src-app-home"
 primary_target: "src/app/page.tsx"
-related_targets: ["src/app/exemplos/inicio/page.tsx"]
+related_targets: ["src/components/home", "src/components/ui/MobileNav.tsx"]
 ---
 
-# Homepage restoration
+# Homepage — a creator network in motion
 
-Mode: Persuade.
+Mode: Persuade. The owner now requests a complete homepage redesign, replacing the restoration brief. Keep internal routes, the saved cream/lime example, actual map data and product terms intact. Community enrollment is the provisional primary action; an optional question was sent while research continued.
 
-The owner requested the previous homepage only, while keeping the new cream/lime homepage as an example. Restore `src/app/page.tsx` exactly from `e415d60`, using the existing dark/gold components unchanged. Preserve the newer page at `/exemplos/inicio` with noindex metadata. Its content and visual treatment remain intact.
+## Direction contract
 
-Scope is limited to these two entry pages. The community, admin, enrollment, database, shared styles and navigation remain unchanged. The prior homepage is the pinned visual authority; do not redesign inherited components or change their behavior during this restoration.
+THESIS: A creator contact sheet becomes a network. Large photography and spatial composition replace the old emoji feature tiles and glowing pricing funnel.
 
-Verify both entry pages at desktop and mobile sizes, working primary links and map anchors, and a public community smoke check. Build and typecheck must pass. Keep the saved example outside the sitemap.
+OWN-WORLD: Cool white reading ground, cobalt fields, ink type and the incumbent yellow mark. Archivo's broad bold forms, small Inter reading copy, rounded photographic frames and precise outlined controls. People carry the imagery; stock photography never represents registered members or testimonials.
+
+STORY: Understand the free community, see the preparation/profile/partnership paths, explore the real pixel map, then join or find creators as a brand. No guaranteed campaigns, earnings or invented audience counts.
+
+FIRST VIEWPORT: An oversized two-line title sits above a fan of four photographic frames at staggered heights. The offer and enrollment action occupy the title's side column; the image band bleeds across the content grid. A portrait embedded in the headline links the type to the photographic network. On mobile, the same sequence stacks with a compact overlapping image band.
+
+FORM: Code-led, working interactive homepage. Seven grounded directions were considered: creator magazine, collaboration festival, contact sheet, cultural circuit, studio session, record-label roster and short-video montage. The direction roll assigned candidate seven. SEED REFERENCE: seed: none (unavailable). The installed launcher emits raw keys only and does not implement public-reference validation; the reproduced output is retained locally at `.impeccable/review/redesign/seed-launcher.txt`, never shipped or committed. Chosen montage borrows the contact sheet's clarity. The user's ongoing instruction delegates execution through completion. The signature is a photographic fan gathering into alignment on scroll, plus pointer tilt; the community paths use an accessible tabbed stage. Real map remains a working selection canvas. No image comp is treated as approved.
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+
+## Reference decisions
+
+Reviewed 21st.dev's scroll-animation collection, React Bits Tilted Card/Scroll Stack and official GSAP React guidance. The Instagram reel could not be opened; no claim of watching it is made. GSAP coordinates motion with matchMedia, cleanup and reduced-motion fallback. References inform behavior, rather than being pasted as disconnected visual styles.
+
+Catalog challengers were declined on audience identification and product clarity: indoor weather obscures the offer; streetwear quotation grammar labels a costume rather than creator workflow; acetate manual miscasts a community as documentation; desert sign program suggests lodging; laboratory counter makes metrics lead a human community; monochrome data field removes its human photography. Their discipline raises the montage respectively through committed color, unambiguous labels, clear navigation, legible actions, honest numbers and one coherent motion system.

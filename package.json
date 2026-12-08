@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^6.0.0",
+    "@gsap/react": "^2.1.2",
     "@neondatabase/serverless": "^0.10.0",
     "@react-email/components": "^0.0.27",
     "@upstash/ratelimit": "^2.0.0",
@@ -25,6 +26,7 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.38.0",
     "framer-motion": "^12.42.2",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.25.0",
     "mercadopago": "^2.0.0",
     "next": "^16.2.6",
