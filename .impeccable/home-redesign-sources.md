@@ -7,6 +7,10 @@ Research date: 2026-12-08. Research is implemented as an original homepage, not 
 - https://reactbits.dev/components/scroll-stack — scroll sequencing reference.
 - https://gsap.com/resources/React/ — scoped animation setup and cleanup.
 - https://www.instagram.com/reel/Dd35bp-q_Cv/ — inaccessible via research tool; not watched.
+- https://21st.dev/@manuarora700/components/container-scroll-animation — 3D scroll rotation/scale reference; the linked official Aceternity source was inspected. Adapted in GSAP on photography, keeping the interactive map geometry stable.
+- https://ui.aceternity.com/components/container-scroll-animation — official implementation examined (scroll progress drives rotation, scale and translation); no component or additional motion dependency copied into the repository.
+- https://21st.dev/@shaban/components/zoom-parallax — different-speed photographic zoom reference; adapted as bounded image parallax inside the existing photo frames.
+- https://21st.dev/@skyleen77/components/scroll-progress — evaluated; an extra progress control was unnecessary for exploring the map.
 
 Editorial photography from Pexels, downloaded locally at 900px; not presented as platform members, endorsements or campaign results:
 

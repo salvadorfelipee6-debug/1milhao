@@ -15,7 +15,7 @@ THESIS: A creator contact sheet becomes a network. Large photography and spatial
 
 OWN-WORLD: Cool white reading ground, cobalt fields, ink type and the incumbent yellow mark. Archivo's broad bold forms, small Inter reading copy, rounded photographic frames and precise outlined controls. People carry the imagery; stock photography never represents registered members or testimonials.
 
-STORY: Understand the free community, see the preparation/profile/partnership paths, explore the real pixel map, then join or find creators as a brand. No guaranteed campaigns, earnings or invented audience counts.
+STORY: Choose an entry path, explore the real pixel map as the second section and main attraction, then see the community and preparation/profile/partnership paths or find creators as a brand. The map spans the viewport with no sales sidebar; pricing and real availability sit below it. Its entire square remains visible through ordinary page scrolling, without cropping the million-pixel grid into a narrow internal viewport. No guaranteed campaigns, earnings or invented audience counts.
 
 FIRST VIEWPORT: An oversized two-line title and side-column introduction lead into three equally weighted entry actions: join the community, build a link page or choose map space. The first two explicitly state free access; map space states R$ 0,99 per pixel. The photo fan bleeds across the content grid below. A portrait embedded in the headline links type to photography. On mobile, all three actions stack before the compact overlapping image band.
 
@@ -26,5 +26,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Reference decisions
 
 Reviewed 21st.dev's scroll-animation collection, React Bits Tilted Card/Scroll Stack and official GSAP React guidance. The Instagram reel could not be opened; no claim of watching it is made. GSAP coordinates motion with matchMedia, cleanup and reduced-motion fallback. References inform behavior, rather than being pasted as disconnected visual styles.
+
+The owner subsequently made the map the homepage's main attraction and requested further 21st.dev scroll effects. The photographic band now unfolds in perspective with restrained image parallax, informed by Container Scroll Animation (Manu Arora) and Zoom Parallax (Shaban). A scroll-linked edge mask opens the map to full width. The canvas itself is never rotated, scaled or pinned by authored scroll motion, preserving pointer geometry and native zoom/selection. No smooth-scroll interception or new dependency is introduced. The focal sequence is the transition from the photographic creator montage to the real shared map; later sections retain their existing behavior. Reduced motion keeps the map fully open and photography static.
 
 Catalog challengers were declined on audience identification and product clarity: indoor weather obscures the offer; streetwear quotation grammar labels a costume rather than creator workflow; acetate manual miscasts a community as documentation; desert sign program suggests lodging; laboratory counter makes metrics lead a human community; monochrome data field removes its human photography. Their discipline raises the montage respectively through committed color, unambiguous labels, clear navigation, legible actions, honest numbers and one coherent motion system.

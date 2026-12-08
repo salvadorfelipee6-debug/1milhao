@@ -87,24 +87,24 @@
 .pathPhoto img { width: 100%; height: 100%; max-height: 450px; object-fit: cover; object-position: center 35%; }
 .pathPhoto > span { position: absolute; bottom: 22px; left: 22px; right: 22px; max-width: 24ch; background: white; color: var(--home-ink); padding: 17px 20px; border-radius: 9px; font-size: 18px; font-family: var(--font-archivo), sans-serif; font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
 .communityFoot { border-top: 1px solid #6d82e7; min-height: 73px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 11px; color: #dce2ff; }
-.mapSection { background: #fff; padding: 105px max(4.5%, calc((100% - 1400px) / 2)); scroll-margin-top: 25px; }
-.mapHeading { display: flex; justify-content: space-between; gap: 40px; align-items: flex-end; margin-bottom: 50px; }
+.mapSection { background: #fff; padding: 70px 0 0; scroll-margin-top: 25px; }
+.mapHeading { display: flex; justify-content: space-between; gap: 40px; align-items: flex-end; margin-bottom: 40px; padding: 0 max(4.5%, calc((100% - 1400px) / 2)); }
 .mapHeading h2 { font-size: clamp(34px, 3.8vw, 56px); line-height: 1.12; }
 .mapHeading h2 span { color: var(--home-blue); }
 .mapHeading p { margin-top: 20px; max-width: 54ch; font-size: 14px; line-height: 1.8; color: #586071; }
 .textLink { display: inline-flex; align-items: center; gap: 25px; font-size: 12px; border-bottom: 1px solid currentColor; padding: 9px 0; flex-shrink: 0; }
-.mapLayout { display: grid; grid-template-columns: .65fr 1.35fr; gap: 7%; align-items: center; }
-.mapStory { padding-bottom: 15px; }
-.pixelMark { display: grid; grid-template-columns: repeat(5, 11px); gap: 3px; margin-bottom: 30px; }
-.pixelMark span { width: 11px; height: 11px; background: #eef0f9; }
-.pixelMark .pixelOn { background: var(--home-blue); }
-.mapStory h3 { font-size: 30px; line-height: 1.2; }
-.mapStory > p { font-size: 13px; line-height: 1.8; color: #586071; max-width: 35ch; margin: 20px 0 25px; }
-.mapStory > .mapFine { margin-top: 18px; font-size: 11px; line-height: 1.65; max-width: 37ch; }
-.mapFigures { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #e0e3eb; max-width: 300px; font-size: 11px; color: #5d6576; font-variant-numeric: tabular-nums; }
+.mapReveal { position: relative; width: 100%; }
+.mapMask { position: absolute; top: 0; bottom: 0; width: 4.5%; background: #fff; pointer-events: none; z-index: 2; visibility: hidden; }
+.mapMaskLeft { left: 0; }
+.mapMaskRight { right: 0; }
+.mapStory { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 40px; padding: 36px max(4.5%, calc((100% - 1400px) / 2)) 45px; }
+.mapStory h3 { font-size: 24px; line-height: 1.2; }
+.mapStory p { font-size: 13px; line-height: 1.8; color: #586071; max-width: 65ch; margin: 15px 0 0; }
+.mapStory .mapFine { margin-top: 12px; font-size: 11px; line-height: 1.65; }
+.mapFigures { display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: #5d6576; font-variant-numeric: tabular-nums; }
 .mapFigures strong { font-weight: 650; color: var(--home-ink); }
-.mapCanvas { position: relative; background: #10121a; padding: 18px; border-radius: 16px; color: #fff; min-width: 0; scroll-margin-top: 24px; color-scheme: dark; }
-.emptyMapNote { position: absolute; pointer-events: none; top: 47%; left: 12%; right: 12%; text-align: center; color: #bfc8dc; }
+.mapCanvas { position: relative; background: #10121a; padding: 24px max(16px, 2vw); color: #fff; min-width: 0; scroll-margin-top: 24px; color-scheme: dark; }
+.emptyMapNote { position: absolute; pointer-events: none; top: clamp(190px, 27vw, 400px); left: 12%; right: 12%; text-align: center; color: #bfc8dc; }
 .emptyMapNote h4 { font-family: var(--font-archivo), sans-serif; font-size: clamp(16px, 1.6vw, 25px); line-height: 1.3; letter-spacing: -.025em; font-weight: 550; margin-bottom: 13px; }
 .emptyMapNote p { font-size: 12px; line-height: 1.75; }
 .emptyMapNote > span:last-child { display: block; font-size: 10px; margin-top: 20px; color: #a8b3cd; }
@@ -166,7 +166,7 @@
   .roundLink { width: 75px; height: 75px; font-size: 9px; bottom: 2px; }
   .statement { gap: 40px; }
   .pathPanel { gap: 5%; }
-  .mapLayout { gap: 4%; grid-template-columns: .7fr 1.3fr; }
+  .mapStory { gap: 25px; }
 }
 @media (max-width: 800px) {
   .header { min-height: 88px; padding: 18px 5%; }
@@ -199,13 +199,9 @@
   .pathCopy ul { font-size: 10px; }
   .pathPhoto { min-height: 390px; }
   .pathPhoto > span { font-size: 16px; left: 14px; right: 14px; bottom: 14px; padding: 13px; }
-  .mapLayout { grid-template-columns: 1fr; gap: 35px; }
-  .mapStory { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start; }
-  .pixelMark { display: none; }
-  .mapStory h3 { font-size: 27px; }
-  .mapStory > p { margin-top: 0; }
-  .mapStory > .action { justify-self: start; }
-  .mapFigures { grid-column: 1 / -1; max-width: none; margin-top: 20px; }
+  .mapStory { grid-template-columns: 1fr auto; gap: 24px; }
+  .mapStory > div:first-child { grid-column: 1 / -1; }
+  .mapStory > .action { justify-self: end; }
   .mapHeading { align-items: start; gap: 25px; }
   .mapHeading h2 { font-size: 37px; }
   .textLink { margin-top: 10px; font-size: 10px; gap: 10px; }
@@ -261,18 +257,18 @@
   .pathPhoto img { height: 100%; object-position: center 35%; }
   .pathPhoto > span { font-size: 16px; max-width: 25ch; }
   .communityFoot { align-items: start; flex-direction: column; justify-content: center; gap: 4px; min-height: 77px; font-size: 10px; }
-  .mapSection { padding: 58px 6%; }
-  .mapHeading { display: block; margin-bottom: 32px; }
+  .mapSection { padding: 50px 0 0; }
+  .mapHeading { display: block; margin-bottom: 28px; padding: 0 6%; }
   .mapHeading h2 { font-size: 34px; }
   .mapHeading p { font-size: 13px; margin-top: 18px; }
   .textLink { font-size: 12px; margin-top: 20px; }
-  .mapStory { display: block; }
-  .mapStory h3 { font-size: 28px; }
-  .mapStory > p { font-size: 13px; max-width: 38ch; margin: 18px 0 23px; }
-  .mapStory > .mapFine { font-size: 11px; margin-top: 17px; }
-  .mapFigures { margin-top: 18px; }
-  .mapLayout { gap: 16px; }
-  .mapCanvas { padding: 13px; border-radius: 12px; }
+  .mapStory { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 30px 6% 40px; }
+  .mapStory h3 { font-size: 25px; }
+  .mapStory p { font-size: 13px; max-width: 38ch; }
+  .mapStory .mapFine { font-size: 11px; }
+  .mapFigures { font-size: 11px; }
+  .mapCanvas { padding: 18px 10px; }
+  .emptyMapNote { top: 42%; }
   .mapToolbar { font-size: 9px; gap: 6px; }
   .mapToolbar a { gap: 3px; font-size: 8px; }
   .brands { grid-template-columns: 1fr; padding: 55px 6%; gap: 18px; }

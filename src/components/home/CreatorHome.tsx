@@ -44,7 +44,7 @@ const photos = [
   { file: 'food', label: 'Histórias para contar.', alt: 'Produção de conteúdo de gastronomia com um celular' },
 ]
 
-const navigation = [['A comunidade', '#comunidade'], ['O mapa', '#mapa'], ['Para marcas', '#marcas'], ['Campanhas', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
+const navigation = [['O mapa', '#mapa'], ['A comunidade', '#comunidade'], ['Para marcas', '#marcas'], ['Campanhas', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
 
 const questions = [
   ['Preciso ter muitos seguidores para participar?', 'Não. A comunidade recebe quem está começando e quem já tem uma audiência. Em trabalhos UGC, seu portfólio e sua capacidade de produzir conteúdo podem ser mais relevantes que o número de seguidores. Cada oportunidade informa seus critérios.'],
@@ -73,12 +73,28 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
       const title = root.current?.querySelectorAll('[data-title-line]')
       if (title) gsap.from(title, { y: 35, duration: 1.25, stagger: 0.1, ease: 'expo.out', clearProps: 'transform' })
       const frames = gsap.utils.toArray<HTMLElement>('[data-photo-frame]', root.current)
+      // 21st.dev Container Scroll / Zoom Parallax, adapted to the existing GSAP stack.
+      // Spatial effects stay on photography; the interactive map keeps stable geometry.
+      gsap.fromTo('[data-photo-band]', { rotationX: 12, scale: 0.96, transformPerspective: 1200 }, {
+        rotationX: 0, scale: 1, ease: 'none',
+        scrollTrigger: { trigger: '[data-photo-band]', start: 'top 78%', end: 'bottom 35%', scrub: 0.7 },
+      })
       frames.forEach((frame, i) => {
         gsap.from(frame, { y: 36 + i * 8, duration: 1.4, delay: 0.12 + i * 0.06, ease: 'expo.out' })
         gsap.to(frame, {
           rotation: 0, yPercent: i % 2 ? -8 : 5, ease: 'none',
           scrollTrigger: { trigger: '[data-photo-band]', start: 'top 48%', end: 'bottom top', scrub: 0.7 },
         })
+        const photo = frame.querySelector('img')
+        if (photo) gsap.fromTo(photo, { scale: 1.12, yPercent: -3 }, {
+          scale: 1.04, yPercent: 3, ease: 'none',
+          scrollTrigger: { trigger: '[data-photo-band]', start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+        })
+      })
+      // Only the decorative edge masks are clipped, so mobile fixed selection stays free.
+      gsap.fromTo('[data-map-mask]', { clipPath: 'inset(0 0% 0 0%)', autoAlpha: 1 }, {
+        clipPath: (_, target) => (target as HTMLElement).dataset.mapMask === 'left' ? 'inset(0 100% 0 0%)' : 'inset(0 0% 0 100%)', ease: 'none',
+        scrollTrigger: { trigger: '#mapa', start: 'top 95%', end: 'top 25%', scrub: 0.5 },
       })
       gsap.fromTo('[data-statement-word]', { color: '#bac6ff' }, {
         color: '#ffffff', stagger: 0.2, ease: 'none',
@@ -123,7 +139,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <header className={styles.header}>
       <Link href="/" className={styles.logo} aria-label="1 Milhão de Influencer, início"><span className={styles.logoMark}>1M<span /></span><span>milhão de<br /><strong>influencer.</strong></span></Link>
       <nav className={styles.desktopNav} aria-label="Navegação principal">
-        <a href="#comunidade">A comunidade</a><a href="#mapa">O mapa</a><a href="#marcas">Para marcas</a>
+        <a href="#mapa">O mapa</a><a href="#comunidade">A comunidade</a><a href="#marcas">Para marcas</a>
       </nav>
       <div className={styles.headerActions}><Link href="/entrar" className={styles.login}>Entrar</Link><Link href="/criar" className={styles.headerCta}>Criar meu perfil <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <button className={styles.menuButton} type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-controls="home-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false) }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
@@ -150,7 +166,20 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
         </figure>)}
         <a href="#comunidade" className={styles.roundLink} aria-label="Conhecer os caminhos da comunidade"><span>Vem fazer<br />parte.</span><ArrowDown size={23} aria-hidden="true" /></a>
       </div>
-      <div className={styles.heroBottom}><p>CREATORS, IDEIAS E MARCAS. NO MESMO LUGAR.</p><a href="#comunidade">Conheça a 1M <ArrowDown size={15} aria-hidden="true" /></a></div>
+      <div className={styles.heroBottom}><p>CREATORS, IDEIAS E MARCAS. NO MESMO LUGAR.</p><a href="#mapa">Explore o mapa <ArrowDown size={15} aria-hidden="true" /></a></div>
+    </section>
+
+    <section id="mapa" className={styles.mapSection} aria-labelledby="mapa-titulo">
+      <div className={styles.mapHeading}><div><h2 id="mapa-titulo">Um milhão de pixels.<br /><span>O seu lugar no mapa.</span></h2><p>Cada bloco leva a um perfil. Explore quem já chegou ou escolha um espaço para apresentar seu trabalho.</p></div><Link href="/descobrir" className={styles.textLink}>Descobrir creators <ArrowUpRight size={20} aria-hidden="true" /></Link></div>
+      <div className={styles.mapReveal} data-map-reveal>
+        <span className={`${styles.mapMask} ${styles.mapMaskLeft}`} data-map-mask="left" aria-hidden="true" /><span className={`${styles.mapMask} ${styles.mapMaskRight}`} data-map-mask="right" aria-hidden="true" />
+        <div id="grade" className={styles.mapCanvas}><div className={styles.mapToolbar}><span><span /> O mapa da 1M</span><a href="/comprar">Ocupar um espaço <ArrowUpRight size={14} aria-hidden="true" /></a></div><PixelGrid initialBlocks={blocks} stats={stats} highlight={highlight} instructionIcon={<MousePointer2 size={13} className={styles.mapInstructionIcon} aria-hidden="true" />} />{stats.active === 0 && <div className={styles.emptyMapNote}><span className={styles.emptyPixels} aria-hidden="true"><i /><i /><i /><i /></span><h4>O mapa está começando.</h4><p>Seu trabalho pode ocupar<br />um dos primeiros espaços.</p><span>Toque e arraste para escolher sua área.</span></div>}</div>
+      </div>
+      <div id="precos" className={styles.mapStory}>
+        <div><h3>Uma pequena parte de algo muito maior.</h3><p>O perfil é gratuito. O espaço no mapa é uma escolha à parte: R$ 0,99 por pixel, em pagamento único.</p><p className={styles.mapFine}>O tamanho do bloco representa a área escolhida, não o tamanho da audiência.</p></div>
+        <div className={styles.mapFigures}><span><strong>{stats.available.toLocaleString('pt-BR')}</strong> pixels disponíveis</span>{stats.active > 0 && <span><strong>{stats.active.toLocaleString('pt-BR')}</strong> perfis no mapa</span>}</div>
+        <Action href="/comprar">Escolher meu espaço</Action>
+      </div>
     </section>
 
     <section id="comunidade" className={styles.community}>
@@ -161,14 +190,6 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
         <div className={styles.pathPhoto}><Image src={`/images/home/${path.image}.jpg`} alt={path.alt} width={900} height={900} sizes="(max-width: 700px) 100vw, 50vw" /><span>{path.imageText}</span></div>
       </div>
       <div className={styles.communityFoot}><span>Começando agora ou criando há anos.</span><span>O espaço é seu também.</span></div>
-    </section>
-
-    <section id="mapa" className={styles.mapSection}>
-      <div className={styles.mapHeading}><div><h2>Um milhão de pixels.<br /><span>O seu lugar no mapa.</span></h2><p>Cada bloco leva a um perfil. Explore quem já chegou ou escolha um espaço para apresentar seu trabalho.</p></div><Link href="/descobrir" className={styles.textLink}>Descobrir creators <ArrowUpRight size={20} aria-hidden="true" /></Link></div>
-      <div className={styles.mapLayout}>
-        <div id="precos" className={styles.mapStory}><div className={styles.pixelMark} aria-hidden="true">{Array.from({ length: 25 }, (_, index) => <span key={index} className={[0, 1, 3, 4, 5, 6, 8, 9, 10, 12, 14, 15, 19, 20, 24].includes(index) ? styles.pixelOn : ''} />)}</div><h3>Uma pequena parte<br />de algo muito maior.</h3><p>O perfil é gratuito. O espaço no mapa é uma escolha à parte: R$ 0,99 por pixel, em pagamento único.</p><Action href="/comprar">Escolher meu espaço</Action><p className={styles.mapFine}>O tamanho do bloco representa a área escolhida, não o tamanho da audiência.</p><div className={styles.mapFigures}><span><strong>{stats.available.toLocaleString('pt-BR')}</strong> pixels disponíveis</span>{stats.active > 0 && <span><strong>{stats.active.toLocaleString('pt-BR')}</strong> perfis no mapa</span>}</div></div>
-        <div id="grade" className={styles.mapCanvas}><div className={styles.mapToolbar}><span><span /> O mapa da 1M</span><a href="/comprar">Ocupar um espaço <ArrowUpRight size={14} aria-hidden="true" /></a></div><PixelGrid initialBlocks={blocks} stats={stats} highlight={highlight} instructionIcon={<MousePointer2 size={13} className={styles.mapInstructionIcon} aria-hidden="true" />} />{stats.active === 0 && <div className={styles.emptyMapNote}><span className={styles.emptyPixels} aria-hidden="true"><i /><i /><i /><i /></span><h4>O mapa está começando.</h4><p>Seu trabalho pode ocupar<br />um dos primeiros espaços.</p><span>Toque e arraste para escolher sua área.</span></div>}</div>
-      </div>
     </section>
 
     <section id="marcas" className={styles.brands} aria-label="Para marcas"><div className={styles.brandIntro}><h2>A próxima boa ideia<br />tem alguém<br /><span>para criar.</span></h2></div><div className={styles.brandCopy}><p>Encontre creators por nicho e cidade, conheça portfólios e publique um briefing. Do conteúdo UGC à campanha com uma comunidade, a conversa começa com o trabalho certo.</p><div className={styles.brandLinks}><Link href="/marcas">Encontrar creators <ArrowUpRight size={23} aria-hidden="true" /></Link><Link href="/marcas/painel">Publicar uma campanha <ArrowUpRight size={23} aria-hidden="true" /></Link></div><span>Os dados dos perfis são informados pelos próprios creators.</span></div></section>

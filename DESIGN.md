@@ -119,7 +119,7 @@ This system applies only to `/`, implemented by `src/components/home/CreatorHome
 - People and substantial photographic frames carry the identity.
 - Broad Archivo headings pair with compact Inter reading copy.
 - Committed color fields, thin rules and precise controls establish hierarchy.
-- One photographic scroll/tilt sequence respects reduced-motion preferences.
+- Coordinated photographic scroll/tilt and a decorative map reveal respect reduced-motion preferences.
 - Homepage-local scope preserves existing operational surfaces.
 
 ## Colors
@@ -155,7 +155,7 @@ Broad, assertive display forms meet compact reading text. Headings use balanced 
 
 - **Display:** the hero role, capped at 96px. At 1150px and below: 7.1vw; at 800px: `clamp(52px, 9vw, 72px)`; at 540px: `clamp(41px, 10.8vw, 58px)` with line-height 1.08.
 - **Headline:** community statement; other section-heading clamp bounds range from 34–62px according to content.
-- **Title:** community tab-panel heading; the map story uses 30px / 1.2.
+- **Title:** community tab-panel heading; the compact map story uses 24px / 1.2, increasing to 25px on phones.
 - **Body:** recurring 14px / 1.8 copy. Hero introduction uses 15px / 1.65; supporting text ranges from 12–14px. Observed compact measures are roughly 30–54ch, with FAQ answers up to 65ch.
 - **Label / Navigation:** action text uses the label role; desktop navigation has its own lighter role. Header outline text is 12px at weight 600. Supplementary notes use 9–11px without replacing the main offer.
 
@@ -165,9 +165,9 @@ Broad, assertive display forms meet compact reading text. Headings use balanced 
 
 Header and hero share a centered maximum width (1540px) and desktop side padding (4.5%). Lower fields use `max(4.5%, calc((100% - 1400px) / 2))` side padding. Most section entries use the generous section-spacing token; brand and footer use 90px and 70px entries. Gaps recur around 8px, 12px, 20px and 24px, with percent gaps and larger compositional values retained where observed.
 
-Desktop pairs the flexible hero title with a 300px introduction column. A full-width strip of three equally weighted primary actions follows the title/introduction row before the four-photo band and its narrow note column. Community uses three tabs over two equal copy/photo columns. Map uses a 0.65fr / 1.35fr split, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
+Desktop pairs the flexible hero title with a 300px introduction column. A full-width strip of three equally weighted primary actions follows the title/introduction row before the four-photo band and its narrow note column. The map is the second section, immediately after the hero: its dark field spans the viewport without a sidebar, while the complete square canvas remains available through ordinary page scrolling. Compact pricing, real availability and an action sit below it. Header navigation and the hero-bottom link lead to this map section. Community uses three tabs over two equal copy/photo columns, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
 
-Responsive thresholds are 1150px, 800px and 540px, plus a 1600px wide-photo adjustment. At 800px the menu replaces desktop navigation, the hero stacks and the map becomes one column. At 540px the three hero actions stack before photography; community, brands and FAQ also stack; lower side padding is usually 6%, with section entry around 54–58px. The compact photo band intentionally extends beyond the text grid; text and controls remain contained. Photo captions hide at this smallest size. Section anchor margins are 25px; the map wrapper uses 24px.
+Responsive thresholds are 1150px, 800px and 540px, plus a 1600px wide-photo adjustment. At 800px the menu replaces desktop navigation and the hero stacks; the below-map story spans a row above its availability and action. At 540px the three hero actions stack before photography; the map story, community, brands and FAQ also stack. The map field stays full width at every breakpoint; lower text padding is usually 6%, with section entry around 50–58px. The compact photo band intentionally extends beyond the text grid; text and controls remain contained. Photo captions hide at this smallest size. Section anchor margins are 25px; the map wrapper uses 24px.
 
 ## Elevation & Depth
 
@@ -178,7 +178,9 @@ Flat fields and fine rules provide most structure. Depth belongs to photography 
 
 **The Soft Depth Rule.** Use soft, offset depth for photographic frames and the mobile menu. Ordinary sections, tabs and FAQ rows are organized with flat color and fine rules.
 
-The photographic band uses 1200px perspective, 900px frame perspective and initial rotations of -7, 4, -5 and 7 degrees. Scoped GSAP aligns frames to zero on scroll (scrub 0.7). Fine pointers alone receive bounded tilt (approximately ±6 degrees) with 0.6s `power3.out` recovery. Already-visible title/frame entrances use `expo.out`; the community statement reads from a cobalt tint into white. Reduced-motion preferences disable authored GSAP behavior, CSS animation and transitions.
+The photographic band uses 1200px perspective and unfolds from 12 degrees on the X axis and 0.96 scale to a level, full-size composition (scrub 0.7). Frames retain 900px perspective and initial rotations of -7, 4, -5 and 7 degrees, aligning to zero on scroll with alternating vertical offsets. Cropped images move from -3% to 3% vertically while scaling from 1.12 to 1.04. Fine pointers alone receive bounded tilt (approximately ±6 degrees) with 0.6s `power3.out` recovery. Already-visible title/frame entrances use `expo.out`; the community statement reads from a cobalt tint into white. These coordinated GSAP adaptations follow the 21st.dev Container Scroll Animation and Zoom Parallax references recorded in `.impeccable/home-redesign-sources.md`.
+
+The map reveal clips only two decorative white edge masks (4.5% wide, scrub 0.5). The canvas and its containing geometry stay untransformed and unclipped by authored scroll motion, preserving pointer coordinates and the mobile fixed selection panel. Reduced-motion preferences disable authored GSAP behavior, CSS animation and transitions; the decorative masks remain hidden and the map stays fully open.
 
 ## Shapes
 
@@ -212,7 +214,7 @@ Native `details`/`summary` rows have fine separators, an 84px desktop minimum he
 
 ### Embedded Pixel Map
 
-The homepage adds a dark wrapper, toolbar and truthful empty state around shared `PixelGrid`. Real records, canvas selection, filters, zoom, purchase controls and profile popups retain legacy implementation. The homepage supplies a Lucide pointer for its instruction. Its internal dark/pink/gold chips and controls do not define homepage-wide primitives. No new homepage input or chip system is synthesized in the sidecar.
+The homepage adds a full-width dark wrapper, toolbar and truthful empty state around shared `PixelGrid`, followed by compact pricing, real availability and an action. Real records, canvas selection, filters, zoom, purchase controls and profile popups retain legacy implementation. The homepage supplies a Lucide pointer for its instruction. Its internal dark/pink/gold chips and controls do not define homepage-wide primitives. No new homepage input or chip system is synthesized in the sidecar.
 
 ## Do's and Don'ts
 
