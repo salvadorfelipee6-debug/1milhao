@@ -7,7 +7,7 @@ related_targets: ["src/components/home", "src/components/ui/MobileNav.tsx"]
 
 # Homepage — a creator network in motion
 
-Mode: Persuade. The owner now requests a complete homepage redesign, replacing the restoration brief. Keep internal routes, the saved cream/lime example, actual map data and product terms intact. Community enrollment is the provisional primary action; an optional question was sent while research continued.
+Mode: Persuade. The owner requested a complete homepage redesign, replacing the restoration brief, then confirmed all three entry actions should be primary: community enrollment, a free link page and paid map space. Keep internal routes, the saved cream/lime example, actual map data and product terms intact.
 
 ## Direction contract
 
@@ -17,7 +17,7 @@ OWN-WORLD: Cool white reading ground, cobalt fields, ink type and the incumbent 
 
 STORY: Understand the free community, see the preparation/profile/partnership paths, explore the real pixel map, then join or find creators as a brand. No guaranteed campaigns, earnings or invented audience counts.
 
-FIRST VIEWPORT: An oversized two-line title sits above a fan of four photographic frames at staggered heights. The offer and enrollment action occupy the title's side column; the image band bleeds across the content grid. A portrait embedded in the headline links the type to the photographic network. On mobile, the same sequence stacks with a compact overlapping image band.
+FIRST VIEWPORT: An oversized two-line title and side-column introduction lead into three equally weighted entry actions: join the community, build a link page or choose map space. The first two explicitly state free access; map space states R$ 0,99 per pixel. The photo fan bleeds across the content grid below. A portrait embedded in the headline links type to photography. On mobile, all three actions stack before the compact overlapping image band.
 
 FORM: Code-led, working interactive homepage. Seven grounded directions were considered: creator magazine, collaboration festival, contact sheet, cultural circuit, studio session, record-label roster and short-video montage. The direction roll assigned candidate seven. SEED REFERENCE: seed: none (unavailable). The installed launcher emits raw keys only and does not implement public-reference validation; the reproduced output is retained locally at `.impeccable/review/redesign/seed-launcher.txt`, never shipped or committed. Chosen montage borrows the contact sheet's clarity. The user's ongoing instruction delegates execution through completion. The signature is a photographic fan gathering into alignment on scroll, plus pointer tilt; the community paths use an accessible tabbed stage. Real map remains a working selection canvas. No image comp is treated as approved.
 

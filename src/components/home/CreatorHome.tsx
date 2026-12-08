@@ -136,8 +136,13 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <section id="conteudo" className={styles.hero}>
       <div className={styles.heroTop}>
         <h1><span data-title-line>Você cria<span className={styles.titlePortrait}><Image src="/images/home/style.jpg" alt="" width={100} height={100} priority sizes="100px" /></span></span><span data-title-line>A gente <em>conecta.</em></span></h1>
-        <div className={styles.heroIntro}><p>Um lugar para mostrar seu trabalho, encontrar sua turma e abrir conversas com marcas.</p><Action href="/comunidade/participar">Entrar na comunidade</Action><span className={styles.freeNote}><span /> Gratuita. Do primeiro post ao próximo projeto.</span></div>
+        <div className={styles.heroIntro}><p>Um lugar para mostrar seu trabalho, encontrar sua turma e abrir conversas com marcas.</p></div>
       </div>
+      <nav className={styles.heroChoices} aria-label="Escolha por onde começar">
+        <Action href="/comunidade/participar"><span className={styles.choiceCopy}>Entrar na comunidade<small>Inscrição grátis</small></span></Action>
+        <Action href="/criar"><span className={styles.choiceCopy}>Criar página de links<small>Página gratuita</small></span></Action>
+        <Action href="/comprar"><span className={styles.choiceCopy}>Escolher espaço no mapa<small>R$ 0,99/pixel</small></span></Action>
+      </nav>
       <div className={styles.photoBand} data-photo-band>
         <div className={styles.bandNote}><span>O próximo encontro<br />pode mudar sua história.</span><ArrowDown size={28} strokeWidth={1.3} aria-hidden="true" /></div>
         {photos.map((photo, index) => <figure className={`${styles.photoFrame} ${styles[`frame${index}`]}`} key={photo.file} data-photo-frame>

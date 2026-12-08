@@ -165,9 +165,9 @@ Broad, assertive display forms meet compact reading text. Headings use balanced 
 
 Header and hero share a centered maximum width (1540px) and desktop side padding (4.5%). Lower fields use `max(4.5%, calc((100% - 1400px) / 2))` side padding. Most section entries use the generous section-spacing token; brand and footer use 90px and 70px entries. Gaps recur around 8px, 12px, 20px and 24px, with percent gaps and larger compositional values retained where observed.
 
-Desktop pairs the flexible hero title with a 300px offer column, then a four-photo band with a narrow note column. Community uses three tabs over two equal copy/photo columns. Map uses a 0.65fr / 1.35fr split, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
+Desktop pairs the flexible hero title with a 300px introduction column. A full-width strip of three equally weighted primary actions follows the title/introduction row before the four-photo band and its narrow note column. Community uses three tabs over two equal copy/photo columns. Map uses a 0.65fr / 1.35fr split, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
 
-Responsive thresholds are 1150px, 800px and 540px, plus a 1600px wide-photo adjustment. At 800px the menu replaces desktop navigation, the hero stacks and the map becomes one column. At 540px community, brands and FAQ stack; lower side padding is usually 6%, with section entry around 54–58px. The compact photo band intentionally extends beyond the text grid; text and controls remain contained. Photo captions hide at this smallest size. Section anchor margins are 25px; the map wrapper uses 24px.
+Responsive thresholds are 1150px, 800px and 540px, plus a 1600px wide-photo adjustment. At 800px the menu replaces desktop navigation, the hero stacks and the map becomes one column. At 540px the three hero actions stack before photography; community, brands and FAQ also stack; lower side padding is usually 6%, with section entry around 54–58px. The compact photo band intentionally extends beyond the text grid; text and controls remain contained. Photo captions hide at this smallest size. Section anchor margins are 25px; the map wrapper uses 24px.
 
 ## Elevation & Depth
 
