@@ -40,3 +40,6 @@ next-env.d.ts
 .impeccable/review/
 .impeccable/questions/
 __pycache__/
+
+# operational workbooks may contain private CRM and results after filling
+outputs/

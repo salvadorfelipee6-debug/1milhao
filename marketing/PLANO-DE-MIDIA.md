@@ -1,135 +1,115 @@
-# Plano de aquisição — 1M Influencer
+# Distribuição, marketing e vendas — 1M Influencer
 
-Versão de lançamento, 20/11/2026. Objetivo: atrair criadores e marcas para uma rede útil, medir ativação e só então ampliar investimento. O perfil é gratuito; o espaço no mapa é opcional e pago. Não anunciar resultados, parcerias ou campanhas que ainda não existam.
+Plano operacional de 9/12/2026. Substitui o [plano de novembro, preservado como histórico](arquivo/PLANO-DE-MIDIA-2026-11-20.md). Os valores e metas daquele exemplo não constituem orçamento aprovado. Nenhuma campanha, conta social ou abordagem comercial foi ativada por este documento.
 
-Direção de comunicação atualizada em 9/12/2026: [posicionamento e voz da 1M](COMUNICACAO-E-POSICIONAMENTO.md). Categoria: plataforma para criadores de conteúdo e marcas. Toda nova peça usa situação concreta, benefício, demonstração e próximo passo, com gatilhos ligados à entrega real. Para produção imediata, usar os [roteiros revisados](lancamento/CONTEUDOS.md); os exemplos anteriores deste plano continuam como material de apoio.
+## Posicionamento que orienta a operação
 
-## Oferta e jornadas
+**Somos uma plataforma para criadores de conteúdo e marcas.** Ajudamos você a começar a criar, reunir seu trabalho numa página e se preparar para conversar com marcas. Para empresas, organizamos a descoberta de perfis e a preparação de uma parceria com briefing e condições claras. A base está em formação.
 
-| Público | Problema | Oferta inicial | Destino | Conversão principal |
+Mensagem de entrada: **“Seu próximo trabalho começa com o que você consegue mostrar.”** Complemento: “Prepare seu conteúdo, monte sua página grátis e conheça a comunidade 1M.” Demonstração real do produto sustenta a promessa. Não anunciar contratação, renda, seguidores ou resultados garantidos.
+
+Iniciantes precisam de um primeiro exemplo; quem já produz precisa apresentar seu trabalho; marcas precisam avaliar adequação, disponibilidade e condições. Cada peça fala com um desses públicos e indica um destino. A home mantém os três caminhos aprovados e o mapa como segundo bloco em largura total.
+
+O [guia de voz](COMUNICACAO-E-POSICIONAMENTO.md) é a referência: abertura que desperta interesse, situação reconhecível, explicação prática, demonstração e ação. Usar curiosidade, identificação, progresso e pertencimento ligados à entrega. Urgência, escassez e prova social precisam ser reais.
+
+## Como aquisição e receita se conectam
+
+Conteúdo útil → ferramenta ou página gratuita → trabalho compartilhável → inscrição voluntária na comunidade → avaliação e disponibilidade → conversa com uma marca → proposta com escopo → entrega contratada → caso autorizado e nova proposta.
+
+Esse é um caminho possível, sem obrigação de percorrer todas as etapas. Participar da comunidade não exige comprar pixels. Usar ferramentas não exige inscrição. Empresas podem iniciar uma conversa antes de haver um projeto contratável; nesse caso, registrar interesse e preparar o briefing sem prometer casting disponível.
+
+Receita a preparar em duas frentes:
+
+- **Mapa opcional:** a partir de 1 pixel por R$ 0,99, pagamento único e permanente, sem mensalidade ou renovação, conforme termos. Venda só depois da validação do checkout, atendimento e condições registradas no lançamento.
+- **Serviço para marcas:** curadoria e coordenação de um projeto com criadores, orçamento conforme produção, direitos, gestão e custos reais. O preço é calculado por escopo, não por promessa de retorno.
+
+Afiliados dependem de regras de cada programa: responsável pelo pagamento, elegibilidade, atribuição, prazo e condições. Não há remuneração global definida nem repasse automático. Revenda de IA não integra a oferta atual; as ferramentas disponíveis são gratuitas e locais.
+
+## Canais em ordem de prioridade
+
+| Prioridade / canal | Função e público | Execução inicial | Destino | O que observar |
 | --- | --- | --- | --- | --- |
-| Criador iniciante e UGC | Tem conteúdo, mas não tem uma apresentação organizada | Monte grátis uma página com redes e portfólio | `/criar` | Perfil publicado |
-| Criador estabelecido | Precisa reunir canais e apresentar trabalho | Página com TikTok, Instagram, portfólio e links | `/criar` | Perfil publicado e compartilhado |
-| Marca e agência | Precisa encontrar perfis e iniciar conversas | Descubra criadores e conheça seu trabalho | `/marcas` | Conversa qualificada iniciada |
-| Criador interessado no mapa | Quer também aparecer no mapa de pixels | Escolha um espaço no mapa a partir de R$ 0,99/pixel | `/comprar` | Pagamento confirmado |
+| 1 · Instagram | Demonstrar valor para creators | Reels, Stories com demonstração e fixados de apresentação | Ferramentas, página ou comunidade, conforme a peça | Respostas, cliques disponíveis e publicações registradas por origem |
+| 1 · TikTok | Descoberta por situações práticas | Versão nativa dos mesmos vídeos, com fala direta e exemplo visível | Ferramentas ou página | Retenção disponível na conta e chegada ao site |
+| 1 · Parcerias | Distribuir por confiança | Demonstração para educadores, escolas e comunidades compatíveis; convite voluntário | Ferramentas ou comunidade | Parceiros que aceitaram, ações executadas e inscrições reais |
+| 1 · Conversas com marcas | Validar demanda e escopo | Pesquisa de empresas, contato contextual em canal adequado, diagnóstico e proposta | `/marcas` e reunião combinada | Briefings qualificados, propostas e contratos reais |
+| 2 · YouTube Shorts | Reaproveitar demonstrações | Até duas adaptações por semana, dentro da capacidade | Link do perfil ou vídeo relacionado | Visitas ao canal e ao destino disponível |
+| 2 · YouTube tutorial | Responder uma dúvida completa | Um tutorial no primeiro mês, feito com produto real | `/criar` ou `/ferramentas` | Pesquisa, visualização e uso do destino |
+| 2 · LinkedIn | Explicar a oferta para marcas | Um texto por semana: briefing, avaliação ou processo | `/marcas` | Conversas qualificadas |
+| 2 · Busca / SEO | Capturar dúvidas com intenção | Melhorar conteúdo existente; validar propriedade no Search Console quando houver acesso | `/dicas`, `/ugc`, `/vitrine` | Impressões e cliques quando a medição existir |
+| Depois · E-mail / WhatsApp | Atendimento e continuidade | Preparar respostas; operar quando conta, responsável e permissão existirem | Próxima ação acordada | Atendimento e resolução; não disparos em massa |
+| Depois · Mídia paga | Ampliar algo que já funciona | Uma oferta por teste, duas aberturas, mesma audiência e limite de gasto definido antes | Destino testado | Custo por evento registrado e qualidade da demanda |
 
-Fluxo creator: conteúdo/anúncio → `/criar` → preencher e pré-visualizar → criar conta/verificar e-mail → publicar → compartilhar página → descobrir campanhas. Alternativamente, antes da publicação, o criador pode ir ao mapa e o formulário aproveita parte dos dados. O checkout do mapa exige @ do Instagram e usa cadastro separado; um perfil gratuito já publicado não pode receber pixels automaticamente, e seu endereço não pode ser reutilizado como um segundo cadastro. Não anunciar essa transição como upgrade pronto.
+**Cadência é hipótese de capacidade, não regra de algoritmo:** produzir até quatro vídeos originais por semana e adaptar para Instagram e TikTok. Shorts reaproveita até dois desses vídeos. Stories e LinkedIn partem dos mesmos exemplos. Se não houver capacidade de produzir e responder, reduzir para dois originais; não sacrificar atendimento. Não abrir todos os canais com produção independente.
 
-Fluxo marca: conteúdo/abordagem individual → `/marcas` → filtros e perfis → proposta com briefing → conversa. Trate a primeira conversa como conversão, não como contrato ou venda garantida.
+Antes de dizer “link na bio” no TikTok, conferir se a conta tem campo de site habilitado. Recursos variam conforme o tipo de conta; a [documentação oficial](https://support.tiktok.com/en/using-tiktok/growing-your-audience/switching-to-a-creator-or-business-account) diferencia contas pessoais e comerciais. Sem link disponível, usar CTA de visita ao perfil e uma instrução compatível com o que a pessoa consegue fazer.
 
-TikTok é um link público informado pela pessoa: não há login TikTok, coleta automática de métricas nem publicação por API. Quando a bio da conta permitir um link clicável, a pessoa poderá colocar o endereço da página ali. Evite alegar parceria, certificação ou integração oficial.
+No YouTube Shorts, URLs nas descrições e comentários não são clicáveis. Usar link do perfil ou vídeo relacionado configurado; verificar o recurso na conta. Em vídeos longos, links externos dependem dos recursos habilitados. Fonte: [YouTube — compartilhamento de links](https://support.google.com/youtube/answer/13748639?hl=pt-BR).
 
-## Canais e execução
+Busca exige conteúdo útil e acesso à medição; não prometer posição nem resultado em cinco dias. O [guia oficial de SEO do Google](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=pt-br) explica que mudanças podem levar semanas ou meses para aparecer. Horários de postagem e formatos serão comparados com dados da própria conta, sem inventar um horário universal.
 
-| Canal | Papel | Execução inicial | Frequência | Medida prioritária |
+## Funis e critérios de passagem
+
+| Caminho | Entrada / primeira tela | Demonstração e objeção principal | Campos / preço | Próxima ação e medição |
 | --- | --- | --- | --- | --- |
-| TikTok orgânico | Descoberta | Vídeos de 20–45 s com demonstração real, dicas UGC e bastidores; CTA para página no perfil | 4 vídeos/semana | Visitas qualificadas e perfis publicados |
-| Instagram Reels | Descoberta | Reaproveitar vídeos, editar capa e legenda para Instagram; mostrar editor | 4/semana | Perfis publicados por origem |
-| Instagram Stories | Ativação | Bastidores, enquete, demonstração e sticker com link | 3 blocos/semana | Cliques no sticker e publicação |
-| Carrossel Instagram/LinkedIn | Educação | Exemplos de portfólio, briefing e apresentação; CTA correspondente ao público | 2/semana | Salvamentos e visitas |
-| YouTube Shorts | Descoberta | Versão vertical dos vídeos; link na descrição quando disponível | 3/semana | Visitas qualificadas |
-| YouTube pesquisa | Intenção | Tutoriais de criar mídia kit e portfólio UGC e demonstração | 2/mês | Visitas orgânicas e ativação |
-| SEO / conteúdo | Intenção duradoura | Páginas úteis sobre link na bio, portfólio UGC e briefing; exemplos próprios | 1 artigo/semana | Cliques orgânicos e ativação |
-| Comunidades | Confiança | Participação útil em grupos de criadores, fóruns e comunidades, respeitando regras | 2 participações/semana | Conversas qualificadas |
-| Parcerias | Distribuição | Contatar escolas de criação, comunidades e agências com demonstração individual | 10 contatos personalizados/semana | Reuniões e perfis publicados |
-| Indicação | Crescimento | Convidar pessoas a compartilhar suas páginas; sem prometer comissão ainda não definida | Contínuo | Novos perfis por origem de indicação |
-| Meta Ads | Teste pago | Separar criadores e marcas; 2 públicos e 3 criativos por campanha | Diário durante teste | Custo por perfil publicado ou conversa |
-| TikTok Ads | Teste pago | Criativos verticais nativos e demonstração; destino `/criar` | Diário durante teste | Custo por perfil publicado |
-| Google Search | Intenção | Testar buscas específicas, como “criar portfólio ugc” e “página de links para criadores” | Diário com teto | Custo por perfil publicado |
-| LinkedIn orgânico e outbound | Marcas | Posts educativos e contatos individuais com pesquisa prévia | 2 posts e 10 contatos/semana | Conversas qualificadas |
-| E-mail opt-in | Retenção | Só com base autorizada e ferramenta configurada: boas-vindas e lembrete de perfil | Sequência de 3 mensagens | Perfil publicado e descadastros |
-| WhatsApp | Relacionamento | Apenas contato solicitado ou previamente autorizado; sem disparo em massa | Sob demanda | Respostas úteis |
-| PR e podcasts | Credibilidade | Pauta sobre construção de portfólio de creators e desafios de marcas | 5 abordagens/mês | Menções e visitas qualificadas |
+| Começar a criar | Vídeo de uma dúvida → `/ferramentas` | Ideia organizada e roteiro; “não sei o que gravar” | Sem conta, grátis; rascunhos neste navegador | Salvar/exportar o trabalho; conclusão da ferramenta ainda não tem evento de funil |
+| Apresentar trabalho | Demonstração → `/criar` | Prévia real da página; “preciso comprar pixels?” | Nome, endereço, apresentação e links; conta na publicação; página grátis | Publicar e compartilhar; `builder_start` e `profile_published` |
+| Comunidade | Explicação clara → `/comunidade/participar` | Regras e etapas; “quantos seguidores preciso?” | 18+, conta com e-mail verificado, análise, sem mínimo de seguidores; grátis | Inscrição administrativa recebida e análise por pessoa responsável |
+| Marca | Processo ou conversa → `/marcas` | Perfis reais quando houver; briefing e seleção; “há pessoas disponíveis?” | Objetivo, produto, formato, prazo, orçamento e responsável | Briefing, diagnóstico, proposta e decisão; envio não é contrato |
+| Mapa | Demonstração do espaço → `/comprar` | Seleção real, tamanho e condições permanentes | Quantidade, posição, perfil, contato e pagamento; R$ 0,99/pixel | Pagamento confirmado pelo sistema, só após liberação comercial |
 
-Nenhuma mensagem é enviada automaticamente por este plano. Não comprar listas nem enviar mensagens não solicitadas em massa. Ajustar bases legais, consentimento e políticas das plataformas antes de instalar pixels publicitários e disparar comunicações.
+Não existe upgrade automático de página gratuita já publicada para pixels. O checkout não pode reutilizar o mesmo endereço como segundo perfil. A comunicação do mapa deve explicar o caminho atual, sem vender uma migração que ainda não existe.
 
-## Investimento e experimento de 30 dias
+A prova inicial é a demonstração do produto. Casos, depoimentos, logotipos e resultados só entram depois de reais, verificáveis e autorizados. Nunca usar portfólio de demonstração como pessoa contratável.
 
-Orçamento exemplo, não previsão: R$ 3.000 em mídia por 30 dias, com teto de R$ 100/dia. Distribuição inicial: R$ 1.200 Meta, R$ 1.050 TikTok e R$ 750 Google Search. Se o orçamento for menor, testar primeiro um canal e 2–3 criativos, mantendo verba suficiente para comparar; não dividir em campanhas sem volume. Custos de produção e ferramentas são adicionais.
+## Primeira oferta para uma marca
 
-- Dias 1–3: verificar publicação, conta, upload, URLs, termos e cobrança; configurar medição e UTMs; preparar 3 anúncios e perfis sociais; publicar as primeiras peças.
-- Dias 4–10: iniciar testes com teto diário; publicar 4 vídeos curtos, 2 carrosséis e Stories; fazer 10 contatos personalizados de parceria e 10 de marcas.
-- Dias 11–17: identificar quedas no funil e comentários; corrigir a maior fricção; trocar o criativo com menor retenção somente após reunir amostra comparável; produzir um tutorial.
-- Dias 18–24: duplicar o melhor conceito com duas aberturas novas; testar pesquisa de intenção; entrevistar 5 criadores e 3 marcas que consentirem.
-- Dias 25–30: comparar custo por perfil publicado, qualidade e custo por conversa; manter ou pausar conforme caixa e conversão real; planejar a próxima rodada.
+Hipótese de piloto: **três criadores, um vídeo por criador e uma rodada de ajustes dentro do briefing aprovado**. A quantidade é editável e só vira oferta quando houver perfis adequados, disponibilidade, orçamento, logística e direitos aceitos. Pode ser conteúdo para a marca usar ou publicação no perfil do criador; definir cada modalidade e cobrar o uso correspondente.
 
-Hipóteses de decisão, não metas garantidas: observar pelo menos 100 visitas qualificadas por variante antes de concluir algo sobre sua conversão; comparar no mesmo período e em públicos semelhantes. Se o custo por perfil publicado for alto, ver onde está a queda antes de aumentar o orçamento. Com venda mínima de R$ 0,99 por pixel, aquisição paga de uma compra mínima tende a não se pagar com essa única transação: calcular receita líquida por cliente após taxas e custos, retenção e outras receitas reais antes de definir CAC máximo. Não usar ROAS baseado em expectativa de compra futura não comprovada.
+Vender o trabalho de organizar e executar: entender o produto, selecionar, alinhar, acompanhar e entregar. Não vender previsibilidade de vendas ou audiência. O [manual comercial](VENDAS-E-PARCERIAS.md) contém diagnóstico, proposta, custo, follow-up e passagem para produção.
 
-## Medição necessária antes de escalar
+## Medição possível hoje
 
-Padronizar `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term`, por exemplo `/tiktok?utm_source=tiktok&utm_medium=organic&utm_campaign=lancamento_creator&utm_content=video01`. Após autorização de medição, o produto registra apenas a origem ampla (`utm_source` normalizado) e etapas selecionadas, sem os demais parâmetros. O painel `/administracao/aquisicao` depende da migração `0008_funnel_events.sql` e do administrador configurado. A migração foi aplicada e validada no banco configurado neste ambiente; `ADMIN_CLERK_USER_IDS` ainda precisa ser configurado no ambiente em que se queira abrir o painel. Esses eventos não são pessoas únicas nem cobrem quem recusou medição.
+O site registra, com consentimento opcional, eventos agregados: `landing_view`, `builder_view`, `builder_start`, `account_start`, `profile_published`, `checkout_view`, `checkout_start`, `brand_view` e `briefing_sent`. **São eventos, não usuários únicos.** Repetições, navegação e ausência de consentimento limitam a leitura. Uma divisão entre eventos é uma razão operacional; não demonstra uma coorte de pessoas nem causalidade.
 
-Etapas instrumentadas, condicionadas à autorização: `landing_view`, `builder_view`, `builder_start`, `account_start`, `profile_published`, `checkout_view`, `checkout_start`, `brand_view` e `briefing_sent`. A medição envia somente etapa e canal amplo; o servidor adiciona a data. Ainda não mede compartilhamento, buscas nem pagamento confirmado. Para medir pagamento, será necessário um evento de servidor deduplicado e coerente com a escolha de privacidade. Não usar e-mail, URL pessoal ou texto de briefing como propriedade de analytics.
+Origens aceitas: `instagram`, `tiktok`, `google`, `facebook`, `youtube`, `linkedin`, `direct` e `other`. Parceiros e WhatsApp usam `other`. O site não persiste campanha, mídia, criativo ou parceiro individual. Os links completos da planilha organizam a operação, mas não criam atribuição que o produto ainda não implementa. Não anunciar ROAS por criativo ou parceiro a partir desses dados.
 
-Planilha semanal: data | canal/campanha/criativo | gasto | visitas | início do editor | publicação | compartilhamento | início do checkout | pagamentos confirmados | receita líquida | briefings enviados. Cálculos: ativação = publicados/visitas; custo por perfil = gasto/publicados; taxa de compra = pagamentos/publicados; custo por briefing = gasto/briefings; receita líquida = receita confirmada menos taxas e reembolsos. Mostrar zero e dados insuficientes corretamente, sem inventar números.
+Medir também fora do funil, com registros reais: inscrições analisadas, perfis disponíveis, reuniões, briefings qualificados, propostas, aceite, recebimentos e entregas. Métricas sociais são consultadas manualmente na própria conta. Não há sincronização com redes nem publicação automática.
 
-## Pacote de criativos prontos
+Na planilha, vazio significa desconhecido; zero significa que foi conferido e não houve ocorrência. Gastos divididos por `profile_published` são **custo por publicação registrada**, não CAC. Proposta não é receita; aceite não é recebimento. Nunca somar custo de pessoal duas vezes nem comparar períodos diferentes.
 
-- `pecas/story-tiktok.png`: anúncio vertical para Stories e anúncios. Associar o link `/criar` na plataforma de publicação.
-- `pecas/feed-marcas.png`: anúncio de feed para marcas, com destino `/marcas`.
-- `pecas/foto-criadora.png`: fotografia conceitual gerada por IA, para ilustração de campanha. Não apresentar a modelo como cliente real ou como depoimento.
-- `pecas/feed-tiktok.svg`, `pecas/feed-ugc.svg`, `pecas/feed-marcas.svg`: peças vetoriais editáveis para feed; exportar para PNG/JPEG no editor ou na plataforma antes de subir se necessário. Não contêm depoimentos, estatísticas ou promessas inventadas.
-- Scripts abaixo prontos para gravação. Vídeos precisam ser gravados, editados, legendados e publicados por uma pessoa ou equipe; a imagem gerada não é um vídeo ou depoimento.
+## Condições para começar e ampliar
 
-Texto principal anúncio 1: “Seu TikTok, seus trabalhos e seus links podem morar no mesmo lugar. Monte sua página, veja a prévia e publique grátis. Espaço no mapa é opcional.” Título: “Crie sua página grátis”. CTA: “Saiba mais”. Destino: `/criar`.
+Antes de aquisição pública: resolver as condições de segurança e autenticação de produção em [LANCAMENTO.md](../LANCAMENTO.md), definir atendimento e conferir os destinos no celular. Comunidade precisa de administrador e capacidade de análise; a identidade do administrador permanece pendente por escolha do proprietário. Venda do mapa exige também pagamento e retorno de compra validados. Domínio próprio ajuda a marca, mas não substitui essas etapas e não é obrigatório para revisar o material.
 
-Texto principal anúncio 2: “Seu portfólio pode começar antes da sua primeira parceria. Reúna exemplos de conteúdo e apresente seu trabalho em uma página gratuita.” Título: “Comece seu portfólio UGC”. Destino: `/criar`.
+Não há orçamento de mídia aprovado. A planilha fica sem gasto presumido. Quando a operação estiver apta, escolher um único objetivo, definir valor máximo, duração e responsável antes de ativar qualquer campanha. Interromper se o destino, cadastro ou atendimento falhar. Avaliar qualidade das inscrições e conversas antes de aumentar investimento; não aplicar benchmarks genéricos como resultado esperado da 1M.
 
-Texto principal anúncio 3: “Sua marca procura creators? Explore perfis por nicho e cidade e inicie uma conversa com quem combina com o briefing.” Título: “Encontre creators”. Destino: `/marcas`.
+## Primeiros 30 dias de operação
 
-## Hooks originais para teste
+D1 é o primeiro dia com a operação apta, definido na planilha. As datas não foram inventadas. O [calendário de 30 dias](operacao/CALENDARIO-30-DIAS.csv) distribui produção, demonstração, vendas e revisão. Oito dias têm flexibilidade para dúvidas reais e ajuste de capacidade.
 
-Referência de estrutura: curiosidade, consequência concreta, história simples e demonstração rápida; os roteiros abaixo são originais e não se passam pelo Fernando Miranda. Não usar voz, imagem ou endosso dele.
+| Período | Foco | Entrega verificável |
+| --- | --- | --- |
+| D1–7 | Demonstrar página e ferramentas, testar clareza e atendimento | Conteúdos publicados pela equipe, links conferidos, dúvidas registradas e primeiro diagnóstico se houver resposta |
+| D8–14 | Explicar comunidade e validar parcerias | Inscrições reais analisadas, parceiro que aceitou uma ação e briefing de marca quando existir |
+| D15–21 | Qualificar oferta e preparar produção | Disponibilidade conferida e proposta baseada em custos; produzir apenas com aceite e condições definidos |
+| D22–30 | Avaliar demanda, melhorar e decidir continuidade | Dados conferidos, gargalos priorizados e caso autorizado se um piloto realmente foi concluído |
 
-1. “Seu TikTok pode estar perdendo uma oportunidade toda vez que alguém pede seu portfólio.”
-2. “O problema não é só criar conteúdo. É fazer uma marca entender o que você sabe criar.”
-3. “Quem está começando em UGC precisa de uma coisa antes de pedir uma parceria.”
-4. “Seu melhor vídeo não deveria ficar escondido no meio de dezenas de links.”
-5. “Você consegue mostrar TikTok, portfólio e contato sem mandar um link de cada vez.”
-6. “Tem uma pergunta que toda marca faz antes de contratar um criador: onde eu vejo seu trabalho?”
-7. “Um perfil pequeno pode apresentar um trabalho grande. Comece mostrando o que você cria.”
-8. “Sua marca está escolhendo creator apenas por número de seguidores?”
-9. “Antes de buscar creators, transforme seu pedido em um briefing que faça sentido.”
-10. “Você não precisa esperar sua primeira parceria para organizar seu portfólio.”
-11. “O link da bio pode ser a porta de entrada para conhecer seu trabalho inteiro.”
-12. “E se a sua próxima conversa com uma marca começasse com uma página pronta?”
+Metas de processo iniciais: revisar todos os destinos antes de publicar, registrar próxima ação em cada conversa ativa e revisar resultados uma vez por semana. A equipe define volume comercial conforme capacidade. Meta de vendas, conversão ou retorno só será fixada depois de uma linha de base real.
 
-## Roteiros verticais — legendas e gravação
+Revisão semanal: atenção sem visita pede revisão do CTA e acesso ao link; chegada sem início pede revisão da promessa ou do editor; inscrições sem análise pedem capacidade operacional; conversas sem briefing pedem qualificação; propostas sem decisão pedem entender escopo, orçamento, disponibilidade e objeções. Registrar o aprendizado e mudar uma variável relevante por teste.
 
-**V01 — iniciante, 25 s.** 0–3 s: câmera frontal, hook 3 na tela. 3–10 s: “Você precisa mostrar o que consegue criar, mesmo antes do primeiro contrato.” 10–20 s: gravação real da tela preenchendo nome, TikTok e link de portfólio no `/criar`; corte para prévia. 20–25 s: “Monte sua página grátis. O link está no perfil.” Legenda: “UGC começa com exemplos do seu trabalho. Crie a sua página e compartilhe quando estiver pronta. #UGC #CreatorBrasil #CriadorDeConteudo”.
+## Pesquisa que sustenta as escolhas
 
-**V02 — TikTok, 20 s.** 0–3 s: hook 5. 3–12 s: mostrar uma pessoa alternando entre links e depois a página reunida. 12–17 s: “Adicione o endereço do seu TikTok e seus outros canais.” 17–20 s: “Teste a prévia grátis.” Legenda: “Seus canais em uma página. Link no perfil.” Não mostrar botão fictício de conexão ou métricas verificadas.
+Revisão das páginas públicas em 9/12/2026: a [MVM Creators](https://mvmcreators.com.br/) combina educação, comunidade e soluções para marcas; a [Turbo Partners](https://www.turbopartners.com.br/) apresenta serviços integrados de conteúdo, mídia e operação; a [The Creator Academy](https://thecreatoracademy.com.br/) apresenta etapas de briefing, seleção e aprovação. A síntese da 1M é uma decisão própria: entrada prática para creators e venda de projeto com execução clara para marcas. Não adotamos alegações de faturamento, preços ou resultados dessas empresas como nossos.
 
-**V03 — marca, 30 s.** 0–3 s: hook 8. 3–12 s: “Um bom match começa pelo conteúdo, pelo público e pelo briefing.” 12–23 s: demonstrar pesquisa real em `/marcas` e abertura de um perfil, usando dados autorizados. 23–30 s: “Conheça creators e inicie uma conversa.” Legenda: “Mais contexto para encontrar o criador certo para o seu projeto.”
+As pesquisas anteriores estão em [relatório de negócios](pesquisa-influenciadores/RELATORIO-2026-12-07.md), [transcrições públicas e limites](pesquisa-influenciadores/VIDEOS-2026-12-07.md) e [referência de comunicação Fernando/Staage](pesquisa-influenciadores/COMUNICACAO-FERNANDO-STAAGE-2026-12-09.md). Não representam acesso a todo conteúdo privado ou a todos os vídeos das empresas.
 
-**V04 — mapa, 25 s.** 0–3 s: “E se seu trabalho tivesse um lugar em um mapa de creators?” 3–15 s: mostrar o mapa real e a escolha de espaço. 15–22 s: “O perfil é gratuito. O espaço no mapa é opcional e custa a partir de R$ 0,99 por pixel.” 22–25 s: “Explore e escolha se faz sentido para você.” Só veicular depois de validar pagamento e disponibilidade.
+## Materiais de execução
 
-Captação: formato 9:16, áudio claro, legenda que não cubra botões da plataforma, abertura sem vinheta, cortes a cada mudança de ideia e demonstração da interface verdadeira. Usar imagem e música com direito de uso. Gravar variações de hooks 1/2/3 mantendo o restante igual para comparação.
+- [Vendas, propostas, parcerias e mensagens](VENDAS-E-PARCERIAS.md).
+- [Campanhas e novas peças prontas](operacao/CAMPANHAS.md), complementando os [oito roteiros](lancamento/CONTEUDOS.md) e as [artes existentes](lancamento/artes.html).
+- [Contas, bios e publicação](operacao/CONTAS-E-PUBLICACAO.md).
+- [Calendário de 30 dias](operacao/CALENDARIO-30-DIAS.csv) e [instruções da planilha](operacao/LEIA-ME.md).
 
-## Outbound — mensagens individuais
-
-**Criador:** “Oi, [nome]! Vi seu conteúdo sobre [observação específica]. Estamos construindo uma página gratuita para reunir redes e portfólio de creators. Posso te enviar o link para testar e me dizer se algo ficou confuso?” Se aceitar: enviar `/criar`; não prometer cachê ou parceria.
-
-**Marca:** “Oi, [nome]! Vi [campanha/produto específico] da [marca]. Estamos construindo uma rede para conhecer creators e organizar o primeiro contato. Faz sentido eu enviar uma demonstração curta de como buscar perfis por nicho?” Se aceitar: enviar `/marcas` e perguntar objetivo, público e formato.
-
-**Comunidade/parceiro:** “Oi, [nome]! Acompanho [comunidade] e gostei de [detalhe]. Criamos uma página gratuita para creators organizarem canais e portfólio. Podemos oferecer um tutorial útil para seus participantes, sem custo, e ouvir o feedback deles?”
-
-Follow-up único após 5–7 dias: “Oi, [nome]! Retomando minha mensagem sobre [assunto]. Se não for prioridade, sem problema; não volto a incomodar.” Respeitar recusa e regras da plataforma.
-
-## Calendário de quatro semanas
-
-| Semana | Segunda | Terça | Quarta | Quinta | Sexta |
-| --- | --- | --- | --- | --- | --- |
-| 1 | V01 + 3 Stories | Carrossel: 5 elementos de portfólio | V02 | Tutorial de página | V03 + 3 Stories |
-| 2 | Hook 1 + demonstração | Carrossel: UGC sem cliente | Hook 6 + prévia | Artigo: portfólio UGC | Hook 8 + briefing |
-| 3 | V01 com abertura 7 | Tutorial de links | Hook 4 + prévia | Carrossel para marcas | V02 com abertura 11 |
-| 4 | Hook 10 + exemplos | Artigo: link na bio | V03 com abertura 9 | Bastidores e perguntas | Resultados reais e aprendizados, se disponíveis |
-
-Em cada publicação: uma ideia, um CTA e link com UTM. Não divulgar métricas de pessoas reais sem autorização. Produzir versões em tamanho adequado para cada canal e disponibilizar texto alternativo acessível.
-
-## Referências e limites
-
-- [Canal de Fernando Miranda](https://www.youtube.com/channel/UCv8h0PwLXjZCSskzf7zOjqQ) e [análise da estrutura narrativa](https://vinidaud.substack.com/p/como-fernando-miranda-atingiu-1-milhao): referências para testar histórias e aberturas, sem copiar roteiros.
-- [TikTok Content Posting API](https://developers.tiktok.com/docs/en/content-posting-api-get-started): publicação por API requer aprovação e autorização do usuário; não está implementada no produto.
-- [MVM Creators](https://mvmcreators.com.br/): referência de mercado brasileiro de creators e marcas.
-- A Skill Nexus solicitada não estava disponível no catálogo nem foi encontrada nos diretórios de skills/plugins acessíveis. As peças foram produzidas com ferramentas de imagem e princípios de design disponíveis, sem alegar uso dessa skill.
+Preparados: estratégia, copy, calendário, links, processo comercial e planilha. Exigem execução humana: configurar contas e responsáveis, gravar, publicar, responder, analisar inscrições, conversar com marcas e contratar. Os impedimentos de produção continuam registrados no lançamento; preparar materiais não significa ativar campanhas.

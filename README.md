@@ -4,7 +4,9 @@ Página gratuita, ferramentas de criação, comunidade de creators e mapa com es
 
 **Lançamento:** veja [LANCAMENTO.md](LANCAMENTO.md) para entregas, impedimentos reais e verificação. O produto está publicado; pagamento, e-mail de produção, identidade de atendimento e credenciais ainda exigem as etapas registradas ali.
 
-**Comunicação:** [posicionamento e voz](marketing/COMUNICACAO-E-POSICIONAMENTO.md), [pesquisa Fernando Miranda/Staage](marketing/pesquisa-influenciadores/COMUNICACAO-FERNANDO-STAAGE-2026-12-09.md), [conteúdos prontos](marketing/lancamento/CONTEUDOS.md), [calendário](marketing/lancamento/CALENDARIO.csv), [artes](marketing/lancamento/artes.html) e [operação](marketing/lancamento/OPERACAO.md).
+**Comunicação:** [posicionamento e voz](marketing/COMUNICACAO-E-POSICIONAMENTO.md), [pesquisa Fernando Miranda/Staage](marketing/pesquisa-influenciadores/COMUNICACAO-FERNANDO-STAAGE-2026-12-09.md), [conteúdos prontos](marketing/lancamento/CONTEUDOS.md) e [artes](marketing/lancamento/artes.html).
+
+**Distribuição e vendas:** [plano central](marketing/PLANO-DE-MIDIA.md), [manual comercial e parcerias](marketing/VENDAS-E-PARCERIAS.md), [campanhas](marketing/operacao/CAMPANHAS.md), [calendário de 30 dias](marketing/operacao/CALENDARIO-30-DIAS.csv), [contas e publicação](marketing/operacao/CONTAS-E-PUBLICACAO.md) e [planilha de operação](marketing/operacao/LEIA-ME.md). Materiais preparados; contas, mensagens e campanhas não foram ativadas. O calendário anterior de 14 dias permanece como referência histórica.
 
 ## Stack
 

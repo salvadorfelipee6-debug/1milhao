@@ -1,5 +1,7 @@
 # Operação inicial da 1M
 
+Atualização de 9/12/2026: este documento mantém a rotina do produto e atendimento. A operação de aquisição e vendas passa a seguir o [plano vigente](../PLANO-DE-MIDIA.md), o [manual comercial](../VENDAS-E-PARCERIAS.md) e o [calendário de 30 dias](../operacao/CALENDARIO-30-DIAS.csv). Os textos e a planilha estão preparados; nenhuma conta, mensagem ou campanha foi ativada.
+
 Categoria: **plataforma para criadores de conteúdo e marcas**. Proposta: ajudar você a começar a criar conteúdo, reunir seu trabalho em uma página e se preparar para conversar com marcas. A comunidade organiza apresentações e convites quando houver uma oportunidade compatível. Página, ferramentas e comunidade gratuitas; compra de espaço permanente no mapa é opcional.
 
 Nas apresentações e no atendimento, seguir o [guia de comunicação](../COMUNICACAO-E-POSICIONAMENTO.md). A linguagem comercial usa interesse, exemplo e próximo passo; as condições de uma parceria precisam permanecer completas e compreensíveis.

@@ -156,4 +156,4 @@ Nenhuma variante foi declarada vencedora. Comparar por ação útil no site, com
 
 Identificar o público, a situação de abertura, o benefício, a prova disponível e o próximo passo. Conferir se as condições do produto estão corretas. Ler em voz alta e cortar tudo que depende de uma explicação do redator para fazer sentido.
 
-Os [roteiros de lançamento](lancamento/CONTEUDOS.md) aplicam esse padrão. O [calendário](lancamento/CALENDARIO.csv) mantém os dias flexíveis para dúvidas reais. Não há publicação automática de conteúdo ou envio de mensagens nesta entrega.
+Os [roteiros de lançamento](lancamento/CONTEUDOS.md) e as [novas campanhas](operacao/CAMPANHAS.md) aplicam esse padrão. O [calendário operacional de 30 dias](operacao/CALENDARIO-30-DIAS.csv) mantém oito dias flexíveis para dúvidas reais e capacidade; a sequência anterior de 14 dias permanece como referência histórica. Distribuição e vendas seguem o [plano vigente](PLANO-DE-MIDIA.md) e o [manual comercial](VENDAS-E-PARCERIAS.md). Não há publicação automática de conteúdo ou envio de mensagens nesta entrega.

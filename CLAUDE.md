@@ -5,6 +5,8 @@ Comunicação com o usuário e toda a copy do site: **português brasileiro**.
 
 Para copy e conteúdos, ler primeiro `.agents/product-marketing.md` e `marketing/COMUNICACAO-E-POSICIONAMENTO.md`. O proprietário pediu voz dinâmica com gatilhos, inspirada na estrutura de textos de Fernando Miranda e Staage: atenção, explicação, demonstração e ação. Usar linguagem original da 1M e condições reais do produto. A marca é **1M Influencer**, plataforma para criadores de conteúdo e marcas.
 
+Para distribuição e vendas, a referência vigente é `marketing/PLANO-DE-MIDIA.md` (9/12/2026), com manual em `marketing/VENDAS-E-PARCERIAS.md` e calendário de 30 dias em `marketing/operacao/`. O plano de novembro está arquivado e seu orçamento ilustrativo não foi aprovado. Materiais e planilha estão preparados; não houve publicação, abordagem, contratação ou ativação de mídia. O funil guarda eventos e origem ampla, sem atribuição de criativo/parceiro.
+
 ## Estado atual — dezembro de 2026
 
 Consulte primeiro `PRODUCT.md`, `DESIGN.md` e `LANCAMENTO.md`. Os trechos datados de julho abaixo são histórico, não uma descrição atual de testes, identidade ou bugs. Em 9/12 o proprietário autorizou concluir o lançamento e atuar na operação de conteúdo. A revisão de pagamento foi incluída nessa autorização; não está mais limitada à antiga fase visual. A configuração do administrador continua pendente por decisão explícita do proprietário.

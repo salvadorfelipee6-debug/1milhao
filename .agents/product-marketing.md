@@ -50,3 +50,13 @@ Uma peça escolhe um público, uma situação e um destino: `/ferramentas`, `/cr
 Guia completo: `marketing/COMUNICACAO-E-POSICIONAMENTO.md`.
 Pesquisa com fontes e limites: `marketing/pesquisa-influenciadores/COMUNICACAO-FERNANDO-STAAGE-2026-12-09.md`.
 Aplicação em roteiros: `marketing/lancamento/CONTEUDOS.md`.
+
+## Distribuição e vendas
+
+Plano vigente: `marketing/PLANO-DE-MIDIA.md`, revisão de 9/12/2026. Prioridades: Instagram e TikTok com demonstrações, parcerias compatíveis e conversas consultivas com marcas. Até quatro vídeos originais por semana, adaptados; reduzir para dois se a capacidade não sustentar atendimento. YouTube, LinkedIn e busca apoiam a distribuição. Mídia paga e disparos aguardam contas, operação e orçamento; o exemplo antigo de R$ 3.000 não é autorização de gasto.
+
+Oferta comercial inicial: projeto de conteúdo com escopo e disponibilidade confirmados. Três criadores × um vídeo é hipótese editável de cotação, sem reserva nem preço fixo. Ferramentas, página e comunidade continuam gratuitas; o mapa é opcional e aguarda a liberação comercial. Manual: `marketing/VENDAS-E-PARCERIAS.md`.
+
+Calendário operacional atual: `marketing/operacao/CALENDARIO-30-DIAS.csv`, com D1 relativo e oito dias flexíveis. Campanhas e instruções: `marketing/operacao/`. Planilha gerada em `outputs/1m-distribuicao-20261209/Operacao-1M.xlsx`; cópias preenchidas ficam fora do Git.
+
+O funil atual guarda eventos e origem ampla, não usuários únicos, campanha, criativo ou parceiro. UTMs completas organizam links sem implementar essa atribuição. Diferenciar publicação registrada de cliente adquirido e proposta de receita recebida. Não afirmar que os materiais já foram publicados, enviados ou convertidos em vendas.

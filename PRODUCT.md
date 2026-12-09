@@ -17,6 +17,8 @@ O proprietário pediu linguagem dinâmica, interesse e gatilhos, com Fernando Mi
 
 Ler `.agents/product-marketing.md` antes de criar comunicação. O guia aplicável é `marketing/COMUNICACAO-E-POSICIONAMENTO.md`; a pesquisa com fontes está em `marketing/pesquisa-influenciadores/COMUNICACAO-FERNANDO-STAAGE-2026-12-09.md`.
 
+Distribuição e vendas seguem `marketing/PLANO-DE-MIDIA.md`, atualizado em 9/12/2026: demonstração para creators, parcerias e venda consultiva de projetos para marcas. `marketing/VENDAS-E-PARCERIAS.md` contém escopo, diagnóstico, proposta e mensagens; `marketing/operacao/` contém campanhas, configuração de contas e calendário de 30 dias. A planilha de operação separa custos, oportunidades e resultados reais. Preparação não significa campanhas ativadas, perfis contratados ou orçamento aprovado. O piloto de três criadores × um vídeo é hipótese para cotação, dependente de disponibilidade e condições.
+
 ## Pessoas
 - Criadores iniciantes precisam mostrar seu trabalho e encontrar caminhos para parcerias, inclusive sem grande audiência.
 - Influenciadores estabelecidos precisam apresentar sua presença e receber briefings de marcas.

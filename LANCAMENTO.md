@@ -15,7 +15,8 @@ O produto está publicado em https://1milhao-sigma.vercel.app. A interface pront
 | Marcas | Diretório, filtros, perfil, briefing, campanhas, candidaturas e acompanhamento das entregas |
 | Pixels | Seleção de área e tamanho, cálculo a R$ 0,99/pixel e integração de checkout/webhooks; depende da configuração e validação descritas abaixo |
 | Aquisição | Eventos opcionais com consentimento, painel administrativo, robots e sitemap com páginas e perfis públicos ativos |
-| Comunicação | [Pacote editorial](marketing/lancamento/CONTEUDOS.md), [calendário](marketing/lancamento/CALENDARIO.csv), [operação comercial](marketing/lancamento/OPERACAO.md) e artes exportadas em `marketing/lancamento/artes/` |
+| Comunicação | [Pacote editorial](marketing/lancamento/CONTEUDOS.md), [novas campanhas](marketing/operacao/CAMPANHAS.md), [calendário de 30 dias](marketing/operacao/CALENDARIO-30-DIAS.csv) e artes exportadas em `marketing/lancamento/artes/` |
+| Distribuição e vendas | [Plano vigente](marketing/PLANO-DE-MIDIA.md), [manual comercial/parcerias](marketing/VENDAS-E-PARCERIAS.md), [contas e publicação](marketing/operacao/CONTAS-E-PUBLICACAO.md) e [planilha de custos, vendas e resultados](marketing/operacao/LEIA-ME.md); nenhum envio ou gasto ativado |
 
 ## Impedimentos reais
 
