@@ -1,12 +1,16 @@
 # 1 Milhão de Influencer
 
-O mapa permanente dos influencers do Brasil. 1.000.000 de pixels, cada um um perfil.
+Página gratuita, ferramentas de criação, comunidade de creators e mapa com espaços opcionais em pagamento único. Um bloco pode reunir vários pixels; um pixel não significa um usuário cadastrado.
+
+**Lançamento:** veja [LANCAMENTO.md](LANCAMENTO.md) para entregas, impedimentos reais e verificação. O produto está publicado; pagamento, e-mail de produção, identidade de atendimento e credenciais ainda exigem as etapas registradas ali.
+
+**Comunicação:** [conteúdos prontos](marketing/lancamento/CONTEUDOS.md), [calendário](marketing/lancamento/CALENDARIO.csv), [artes](marketing/lancamento/artes.html) e [operação](marketing/lancamento/OPERACAO.md).
 
 ## Stack
 
 | Camada | Tecnologia |
 |--------|-----------|
-| Framework | Next.js 15 (App Router + Turbopack) |
+| Framework | Next.js 16 (App Router + Turbopack) |
 | Linguagem | TypeScript 5 |
 | Estilo | Tailwind CSS |
 | Banco | PostgreSQL via Neon (serverless) |
@@ -17,7 +21,7 @@ O mapa permanente dos influencers do Brasil. 1.000.000 de pixels, cada um um per
 | Pagamento Global | Stripe |
 | Tempo real | Ably (WebSocket) |
 | E-mail | Resend + React Email |
-| Storage | Cloudflare R2 |
+| Storage | Vercel Blob |
 | Deploy | Vercel |
 
 ## Configuração local
@@ -25,7 +29,7 @@ O mapa permanente dos influencers do Brasil. 1.000.000 de pixels, cada um um per
 ### 1. Clone e instale
 
 ```bash
-git clone https://github.com/seuusuario/1milhao.git
+git clone https://github.com/salvadorfelipee6-debug/1milhao.git
 cd 1milhao
 npm install
 ```
@@ -37,7 +41,7 @@ cp .env.example .env.local
 # Edite .env.local com suas chaves
 ```
 
-Serviços necessários (todos têm plano gratuito):
+Serviços utilizados (planos, limites e custos devem ser conferidos nas respectivas contas):
 
 - **Neon** — banco Postgres: [neon.tech](https://neon.tech)
 - **Clerk** — autenticação: [clerk.com](https://clerk.com)
@@ -49,6 +53,8 @@ Serviços necessários (todos têm plano gratuito):
 - **Vercel Blob** — storage: conecte em Vercel dashboard → projeto → Storage
 
 ### 3. Crie as tabelas no banco
+
+Em banco novo de desenvolvimento, crie o schema e aplique também as migrações SQL em `migrations/`, conforme os scripts `apply-*-migration.mjs`. Para o checkout, rode `node scripts/apply-checkout-migration.mjs`. Em banco existente/produção, use migrações revisadas; não execute `db:push` para aceitar remoção de constraints ou dados. A exclusão de áreas sobrepostas é SQL nativo e precisa ser preservada.
 
 ```bash
 npm run db:push
@@ -131,9 +137,12 @@ src/
 npm run dev          # Servidor de desenvolvimento (Turbopack)
 npm run build        # Build de produção
 npm run typecheck    # Verificação de tipos TypeScript
+npm test             # Testes de validação e regras do produto
+npm run check:launch # Auditoria sem alterações; código 1 se há bloqueios
+npm run test:checkout # Integridade do checkout em transações revertidas
 npm run db:push      # Envia schema para o banco (sem migrations)
 npm run db:studio    # Interface visual do banco (Drizzle Studio)
-npm run db:migrate   # Gera e aplica migrations
+npm run db:migrate   # Aplica migrations geradas pelo Drizzle; veja também migrations/ e scripts/
 ```
 
 ## Variáveis de ambiente obrigatórias

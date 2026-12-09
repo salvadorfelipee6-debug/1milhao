@@ -1,0 +1,24 @@
+﻿dia;canal;formato;peca;pilar;destino;condicao;medida
+D1;Instagram;Reel;R01 Uma página para mostrar seu trabalho;Produto;https://1milhao-sigma.vercel.app/criar?utm_source=instagram;Cadastro de produção e segurança aprovados;Perfis publicados por origem
+D1;TikTok;Reel;R01 Uma página para mostrar seu trabalho;Produto;https://1milhao-sigma.vercel.app/criar?utm_source=tiktok;Cadastro de produção e segurança aprovados;Perfis publicados por origem
+D1;Instagram;Stories;Arte pagina-story e demonstração do editor;Produto;https://1milhao-sigma.vercel.app/criar?utm_source=instagram;Cadastro aprovado e link manual;Cliques e publicações
+D2;Instagram;Reel;R02 Seu primeiro vídeo pode ser simples;Educação;https://1milhao-sigma.vercel.app/ferramentas?utm_source=instagram;Ferramentas verificadas no celular;Salvamentos e visitas
+D2;TikTok;Reel;R02 Seu primeiro vídeo pode ser simples;Educação;https://1milhao-sigma.vercel.app/ferramentas?utm_source=tiktok;Ferramentas verificadas no celular;Salvamentos e visitas
+D3;Instagram;Feed e Stories;Arte comunidade e perguntas frequentes;Comunidade;https://1milhao-sigma.vercel.app/comunidade?utm_source=instagram;Administrador e atendimento operando;Inscrições válidas
+D4;Instagram;Reel;R03 Três jeitos de começar um vídeo;Educação;https://1milhao-sigma.vercel.app/ferramentas?utm_source=instagram;Demonstração real;Salvamentos e visitas
+D4;TikTok;Reel;R03 Três jeitos de começar um vídeo;Educação;https://1milhao-sigma.vercel.app/ferramentas?utm_source=tiktok;Demonstração real;Salvamentos e visitas
+D5;Instagram;Stories;Reserva para responder a principal dúvida recebida;Escuta;Definir conforme a dúvida;Não inventar pergunta recebida;Respostas úteis
+D6;Instagram;Reel;R04 Como se apresentar para uma marca;Mercado;https://1milhao-sigma.vercel.app/ferramentas?utm_source=instagram;Mensagem como exemplo sem envio automático;Visitas e perguntas
+D6;TikTok;Reel;R04 Como se apresentar para uma marca;Mercado;https://1milhao-sigma.vercel.app/ferramentas?utm_source=tiktok;Mensagem como exemplo sem envio automático;Visitas e perguntas
+D7;Instagram;Stories;Bastidor da equipe e revisão das dúvidas;Comunidade;https://1milhao-sigma.vercel.app/comunidade?utm_source=instagram;Mostrar somente operação real sem dados privados;Dúvidas respondidas
+D8;Instagram;Reel;R05 O que é a comunidade 1M;Comunidade;https://1milhao-sigma.vercel.app/comunidade?utm_source=instagram;Análise de inscrições operando;Inscrições válidas
+D8;TikTok;Reel;R05 O que é a comunidade 1M;Comunidade;https://1milhao-sigma.vercel.app/comunidade?utm_source=tiktok;Análise de inscrições operando;Inscrições válidas
+D9;Instagram;Feed;Arte ferramentas e demonstração curta;Produto;https://1milhao-sigma.vercel.app/ferramentas?utm_source=instagram;Ferramentas verificadas;Visitas qualificadas
+D10;Instagram;Reel;R06 Antes de aceitar uma parceria;Mercado;https://1milhao-sigma.vercel.app/comunidade/regras?utm_source=instagram;Sem aconselhamento jurídico individual;Salvamentos e perguntas
+D10;TikTok;Reel;R06 Antes de aceitar uma parceria;Mercado;https://1milhao-sigma.vercel.app/comunidade/regras?utm_source=tiktok;Sem aconselhamento jurídico individual;Salvamentos e perguntas
+D11;Instagram;Stories;Reserva para feedback voluntário;Escuta;Definir com consentimento;Sem testemunho inventado e com autorização;Objeção esclarecida
+D12;Instagram;Reel;R07 Melhorou ou só pareceu melhor;Educação;https://1milhao-sigma.vercel.app/ferramentas?utm_source=instagram;Números explicitamente ilustrativos;Visitas e uso observado
+D12;TikTok;Reel;R07 Melhorou ou só pareceu melhor;Educação;https://1milhao-sigma.vercel.app/ferramentas?utm_source=tiktok;Números explicitamente ilustrativos;Visitas e uso observado
+D13;Instagram;Feed e Stories;Arte marcas e demonstração do diretório;Mercado;https://1milhao-sigma.vercel.app/marcas?utm_source=instagram;Não exibir lista vazia como base pronta de contratados;Briefings completos
+D14;Instagram;Reel;Reserva para repetir a dúvida mais útil em outro exemplo;Escuta;Definir conforme necessidade;R08 pixels somente se vendas aprovadas;Ação adequada ao conteúdo
+D14;TikTok;Reel;Reserva para repetir a dúvida mais útil em outro exemplo;Escuta;Definir conforme necessidade;R08 pixels somente se vendas aprovadas;Ação adequada ao conteúdo

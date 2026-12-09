@@ -133,6 +133,7 @@ export const payments = pgTable(
     amountBrl:       decimal('amount_brl', { precision: 10, scale: 2 }).notNull(),
     status:          paymentStatusEnum('status').notNull().default('pending'),
     paidAt:          timestamp('paid_at'),
+    welcomeEmailSentAt: timestamp('welcome_email_sent_at'),
     createdAt:       timestamp('created_at').notNull().defaultNow(),
   },
   (t) => ({

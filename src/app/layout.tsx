@@ -28,7 +28,13 @@ export const metadata: Metadata = {
     template: '%s | 1 Milhão de Influencer',
     default:  '1 Milhão de Influencer — O mapa permanente dos influencers do Brasil',
   },
-  description: '1.000.000 de pixels. Cada pixel, um influencer.',
+  description: 'Crie sua página grátis, prepare seus conteúdos e participe da comunidade de creators. No mapa 1M, o espaço é opcional: pagamento único, sem mensalidade.',
+  openGraph: {
+    type: 'website', locale: 'pt_BR', siteName: '1 Milhão de Influencer',
+    title: '1 Milhão de Influencer — você cria, a gente conecta',
+    description: 'Página gratuita, ferramentas para criar conteúdo e uma comunidade para aproximar creators e marcas.',
+  },
+  twitter: { card: 'summary', title: '1 Milhão de Influencer — você cria, a gente conecta', description: 'Crie sua página grátis e participe da comunidade de creators.' },
 }
 
 export const viewport: Viewport = {

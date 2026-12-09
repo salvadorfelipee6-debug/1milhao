@@ -10,14 +10,15 @@ import { PIXEL_PRICE } from '@/types'
 import { paymentMatches } from './verification'
 
 // ─── Clientes ─────────────────────────────────────────────
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2025-02-24.acacia',
-  typescript: true,
-})
+let stripeClient: Stripe | undefined
+function getStripe() {
+  if (!process.env.STRIPE_SECRET_KEY) throw new Error('Stripe não configurado.')
+  return stripeClient ??= new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: '2025-02-24.acacia', typescript: true,
+  })
+}
 
-const mp = new MercadoPagoConfig({
-  accessToken: process.env.MERCADOPAGO_ACCESS_TOKEN!,
-})
+export class InvalidPaymentWebhookError extends Error {}
 
 // ─── Preço por pixel ──────────────────────────────────────
 export const PIXEL_PRICE_BRL = PIXEL_PRICE
@@ -43,7 +44,7 @@ export async function createStripeCheckout({
 }) {
   const price = calculatePrice(pixelCount)
 
-  const session = await stripe.checkout.sessions.create({
+  const session = await getStripe().checkout.sessions.create({
     mode:                 'payment',
     payment_method_types: ['card'],
     customer_email:       email,
@@ -62,7 +63,7 @@ export async function createStripeCheckout({
     success_url: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/sucesso?block_id=${blockId}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url:  `${process.env.NEXT_PUBLIC_APP_URL}/comprar?cancelado=1`,
     expires_at:  Math.floor(Date.now() / 1000) + 30 * 60,
-  })
+  }, { idempotencyKey: `pixel-checkout/${blockId}` })
 
   await db.insert(schema.payments).values({
     blockId,
@@ -79,9 +80,9 @@ export async function createStripeCheckout({
 export async function handleStripeWebhook(payload: string, signature: string) {
   let event: Stripe.Event
   try {
-    event = stripe.webhooks.constructEvent(payload, signature, process.env.STRIPE_WEBHOOK_SECRET!)
+    event = getStripe().webhooks.constructEvent(payload, signature, process.env.STRIPE_WEBHOOK_SECRET!)
   } catch {
-    throw new Error('Webhook Stripe inválido')
+    throw new InvalidPaymentWebhookError('Webhook Stripe inválido')
   }
 
   if (event.type === 'checkout.session.completed') {
@@ -102,7 +103,8 @@ export async function createMercadoPagoPreference({
   blockId: string; pixelCount: number; email: string; instagramHandle: string
 }) {
   const price  = calculatePrice(pixelCount)
-  const client = new Preference(mp)
+  if (!process.env.MERCADOPAGO_ACCESS_TOKEN) throw new Error('Mercado Pago não configurado.')
+  const client = new Preference(new MercadoPagoConfig({ accessToken: process.env.MERCADOPAGO_ACCESS_TOKEN }))
 
   const preference = await client.create({
     body: {
@@ -118,7 +120,7 @@ export async function createMercadoPagoPreference({
       back_urls: {
         success: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/sucesso?block_id=${blockId}`,
         failure: `${process.env.NEXT_PUBLIC_APP_URL}/comprar?cancelado=1`,
-        pending: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/pendente`,
+        pending: `${process.env.NEXT_PUBLIC_APP_URL}/comprar/sucesso?block_id=${blockId}`,
       },
       auto_return:          'approved',
       external_reference:   blockId,
@@ -158,7 +160,7 @@ export async function handleMercadoPagoWebhook(body: { type: string; data: { id:
 }
 
 async function confirmPayment(paymentId: string, blockId: string) {
-  const [payment] = await db.select({ status: schema.payments.status }).from(schema.payments).where(eq(schema.payments.id, paymentId)).limit(1)
+  const [payment] = await db.select({ status: schema.payments.status, welcomeEmailSentAt: schema.payments.welcomeEmailSentAt }).from(schema.payments).where(eq(schema.payments.id, paymentId)).limit(1)
   if (!payment || (payment.status !== 'pending' && payment.status !== 'paid')) throw new Error('Pagamento não está disponível para ativação.')
   await db.update(schema.payments)
     .set({ status: 'paid', paidAt: new Date() })
@@ -169,15 +171,21 @@ async function confirmPayment(paymentId: string, blockId: string) {
   const block = await db.query.blocks.findFirst({ where: (b, { eq }) => eq(b.id, blockId) })
   if (!block || block.status !== 'active') return
 
-  if (activated) await publishBlockActivated(block)
+  // Realtime is supplemental; a provider webhook must not fail after payment
+  // activation merely because the map notification service is unavailable.
+  if (activated) await publishBlockActivated(block).catch(() => console.error('Falha ao publicar atualização do mapa.'))
 
-  if (block.contactEmail && block.editToken) await sendWelcomeEmail({
-    to:              block.contactEmail,
-    displayName:     block.displayName,
-    instagramHandle: block.instagramHandle,
-    pixelCount:      block.pixelCount,
-    niche:           block.niche,
-    editToken:       block.editToken,
-    blockId:         block.id,
-  })
+  if (!payment.welcomeEmailSentAt && block.contactEmail && block.editToken) {
+    await sendWelcomeEmail({
+      to:              block.contactEmail,
+      displayName:     block.displayName,
+      instagramHandle: block.instagramHandle,
+      pixelCount:      block.pixelCount,
+      niche:           block.niche,
+      editToken:       block.editToken,
+      blockId:         block.id,
+      idempotencyKey:  `payment-welcome/${paymentId}`,
+    })
+    await db.update(schema.payments).set({ welcomeEmailSentAt: new Date() }).where(eq(schema.payments.id, paymentId))
+  }
 }

@@ -16,6 +16,7 @@ import { getAffiliateByRefCode, incrementAffiliateSignups } from '@/lib/db/affil
 import { rateLimit } from '@/lib/cache'
 import { NICHE_COLORS } from '@/types'
 import crypto from 'crypto'
+import { paymentConfigurationIssues, reservationConflict } from '@/lib/payments/configuration'
 
 const webUrl = z.string().max(500).url().refine(value => { try { return ['https:', 'http:'].includes(new URL(value).protocol) } catch { return false } })
 const urlOrEmpty = webUrl.optional().or(z.literal(''))
@@ -98,8 +99,8 @@ export async function POST(req: NextRequest) {
     const handle = data.instagramHandle.toLowerCase().replace('@', '')
 
     // Do not start a charge that cannot be confirmed by an authenticated webhook.
-    if (data.paymentProvider === 'mercadopago' && !process.env.MERCADOPAGO_WEBHOOK_SECRET) {
-      return NextResponse.json({ error: 'O pagamento por Mercado Pago está temporariamente indisponível.' }, { status: 503 })
+    if (paymentConfigurationIssues(data.paymentProvider).length) {
+      return NextResponse.json({ error: 'A compra de pixels está temporariamente indisponível. Sua página gratuita continua disponível em /criar.' }, { status: 503 })
     }
 
     // Verifica se handle já existe
@@ -232,6 +233,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ preferenceId, initPoint, blockId: block.id })
     }
   } catch (err) {
+    const conflict = reservationConflict(err)
+    if (conflict) return NextResponse.json({ error: conflict === 'area'
+      ? 'Essa área acabou de ser reservada. Escolha outro espaço e tente novamente.'
+      : 'Este endereço de perfil já está cadastrado.' }, { status: 409 })
     console.error('POST /api/payment:', err)
     return NextResponse.json({ error: 'Erro interno do servidor.' }, { status: 500 })
   }

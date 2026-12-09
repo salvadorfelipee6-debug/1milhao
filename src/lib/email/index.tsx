@@ -6,7 +6,10 @@ import {
 } from '@react-email/components'
 import * as React from 'react'
 
-const resend = new Resend(process.env.RESEND_API_KEY!)
+function getResend() {
+  if (!process.env.RESEND_API_KEY) throw new Error('Serviço de e-mail não configurado.')
+  return new Resend(process.env.RESEND_API_KEY)
+}
 const FROM   = process.env.RESEND_FROM_EMAIL!
 
 // ─── Template: Boas-vindas ────────────────────────────────
@@ -169,6 +172,7 @@ export async function sendWelcomeEmail({
   niche,
   editToken,
   blockId,
+  idempotencyKey,
 }: {
   to:              string
   displayName:     string
@@ -177,15 +181,16 @@ export async function sendWelcomeEmail({
   niche:           string
   editToken:       string
   blockId:         string
+  idempotencyKey?: string
 }) {
   const editUrl = `${process.env.NEXT_PUBLIC_APP_URL}/meu-painel`
 
-  const { error } = await resend.emails.send({
+  const { error } = await getResend().emails.send({
     from:    FROM,
     to:      [to],
     subject: '✅ Seu espaço no 1 Milhão de Influencer está ativo!',
     react:   WelcomeEmail({ displayName, instagramHandle, pixelCount, niche, editUrl }),
-  })
+  }, idempotencyKey ? { idempotencyKey } : undefined)
   if (error) throw new Error(`Falha ao enviar e-mail de acesso: ${error.message}`)
 }
 
@@ -206,12 +211,13 @@ export async function sendProposalEmail({
   message:        string
   contactEmail:   string
 }) {
-  await resend.emails.send({
+  const { error } = await getResend().emails.send({
     from:    FROM,
     to:      [to],
     subject: `💼 ${brandName} quer trabalhar com você — 1 Milhão de Influencer`,
     react:   ProposalEmail({ influencerName, brandName, campaignType, budget, message, contactEmail }),
   })
+  if (error) throw new Error(`Falha ao enviar proposta: ${error.message}`)
 }
 
 export async function sendAdminNewSaleEmail({
@@ -228,7 +234,7 @@ export async function sendAdminNewSaleEmail({
   soldTotal:       number
 }) {
   const pct = ((soldTotal / 1_000_000) * 100).toFixed(1)
-  await resend.emails.send({
+  const { error } = await getResend().emails.send({
     from:    FROM,
     to:      [process.env.RESEND_FROM_EMAIL!],
     subject: `🏆 Nova venda! @${instagramHandle} · R$ ${amountBrl.toFixed(2)}`,
@@ -242,4 +248,5 @@ R$ ${amountBrl.toFixed(2)}
 Grade: ${soldTotal.toLocaleString('pt-BR')} / 1.000.000 pixels (${pct}%)
     `.trim(),
   })
+  if (error) throw new Error(`Falha ao enviar aviso de venda: ${error.message}`)
 }

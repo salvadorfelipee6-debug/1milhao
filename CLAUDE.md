@@ -3,6 +3,12 @@
 Mapa permanente dos influencers do Brasil: 1.000.000 de pixels, cada bloco é um perfil.
 Comunicação com o usuário e toda a copy do site: **português brasileiro**.
 
+## Estado atual — dezembro de 2026
+
+Consulte primeiro `PRODUCT.md`, `DESIGN.md` e `LANCAMENTO.md`. Os trechos datados de julho abaixo são histórico, não uma descrição atual de testes, identidade ou bugs. Em 9/12 o proprietário autorizou concluir o lançamento e atuar na operação de conteúdo. A revisão de pagamento foi incluída nessa autorização; não está mais limitada à antiga fase visual. A configuração do administrador continua pendente por decisão explícita do proprietário.
+
+Já existem testes (`npm test`). O e-mail do comprador é persistido, o webhook MP valida assinatura e correlaciona o pedido corretamente. A migração `0011_checkout_integrity.sql` impede sobreposição concorrente em qualquer seleção do mapa. Não reaplicar essas correções como se faltassem. Credenciais recusadas nas consultas locais, Clerk de desenvolvimento, revisão comercial/atendimento e rotação anteriormente adiada ainda constam em `LANCAMENTO.md`. Não anunciar vendas liberadas sem validar esses itens no ambiente publicado.
+
 ## Visão do produto (o que guia toda decisão)
 
 - Plataforma para **quem está começando E quem já é grande** aparecer mais. O pequeno compra 1 pixel, o grande compra milhares — todos ganham visibilidade real (mapa, ranking, portal de marcas, link-in-bio).
