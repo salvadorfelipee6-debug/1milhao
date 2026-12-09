@@ -29,7 +29,7 @@ export function ShareButton({ url, blockId }: { url: string; blockId: string }) 
     <button
       onClick={copy}
       className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all active:scale-95"
-      style={{ background: 'rgba(255,255,255,0.06)', border: '0.5px solid rgba(255,255,255,0.14)', color: 'rgba(255,255,255,0.75)' }}
+      style={{ background: '#ffffff', border: '1px solid #d5dbea', color: '#161b26' }}
     >
       {copied ? (
         <>✓ copiado</>

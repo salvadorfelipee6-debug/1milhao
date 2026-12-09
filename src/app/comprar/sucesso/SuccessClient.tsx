@@ -360,12 +360,10 @@ export function SuccessClient() {
     : ''
 
   return (
-    <main className="relative min-h-screen bg-dark px-4 py-16 overflow-hidden">
+    <main className="relative min-h-screen bg-paper px-4 py-16 overflow-hidden">
 
       {/* Glow de fundo */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-gold/6 blur-[120px]" />
-      </div>
+
 
       {showConfetti && <Confetti />}
 
@@ -374,14 +372,14 @@ export function SuccessClient() {
         {/* ── Aguardando confirmação ── */}
         {status === 'waiting' && (
           <div className="space-y-6">
-            <div className="mx-auto h-16 w-16 animate-spin rounded-full border-2 border-white/10 border-t-gold" />
+            <div className="mx-auto h-16 w-16 animate-spin rounded-full border-2 border-line border-t-gold" />
             <div>
-              <h1 className="font-display text-4xl text-white">PROCESSANDO</h1>
-              <p className="mt-2 text-sm text-white/65">
+              <h1 className="font-display text-4xl text-ink">PROCESSANDO</h1>
+              <p className="mt-2 text-sm text-muted">
                 Confirmando seu pagamento e acendendo seu bloco no mapa...
               </p>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-dark-2 p-4 text-sm text-white/55">
+            <div className="rounded-2xl border border-line bg-white p-4 text-sm text-muted">
               <p>Isso costuma levar menos de 10 segundos.</p>
               <p className="mt-1">Não feche essa página.</p>
             </div>
@@ -393,33 +391,33 @@ export function SuccessClient() {
           <div className="space-y-8">
 
             {/* Badge */}
-            <div className="badge-gold inline-flex">
+            <div className="app-availability inline-flex">
               <span className="mr-2">✨</span>
               Bloco ativado no mapa!
             </div>
 
             {/* Título */}
             <div>
-              <h1 className="font-display text-6xl leading-none tracking-wide text-white md:text-8xl">
+              <h1 className="font-display text-6xl leading-none tracking-normal text-ink md:text-8xl">
                 SEU<br />
-                <span className="text-gold">ESPAÇO</span><br />
+                <span className="text-cobalt">ESPAÇO</span><br />
                 É SEU!
               </h1>
-              <p className="mt-4 text-sm text-white/65">
+              <p className="mt-4 text-sm text-muted">
                 Permanente. Vitalício. Para sempre no mapa.
               </p>
             </div>
 
             {/* Canvas animado */}
-            <div className="mx-auto w-56 overflow-hidden rounded-2xl border border-gold/20 shadow-[0_0_60px_rgba(255,215,0,0.15)]">
+            <div className="mx-auto w-56 overflow-hidden rounded-2xl border border-cobalt/20 shadow-[0_0_60px_rgba(255,215,0,0.15)]">
               <BlockLitCanvas block={block} />
             </div>
 
             {/* Info do bloco */}
-            <div className="rounded-2xl border border-white/8 bg-dark-2 p-5 text-left space-y-3">
+            <div className="rounded-2xl border border-line bg-white p-5 text-left space-y-3">
               <div className="flex items-center gap-3">
                 <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white overflow-hidden"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-ink overflow-hidden"
                   style={{ background: block.colorHex || '#E1306C' }}
                 >
                   {block.avatarUrl
@@ -427,50 +425,50 @@ export function SuccessClient() {
                     : block.instagramHandle.slice(0, 2).toUpperCase()}
                 </div>
                 <div>
-                  <p className="font-bold text-white">@{block.instagramHandle}</p>
-                  <p className="text-xs text-white/65">
+                  <p className="font-bold text-ink">@{block.instagramHandle}</p>
+                  <p className="text-xs text-muted">
                     {nicheLabel}
                     {block.city ? ` · ${block.city}` : ''}
                   </p>
                 </div>
                 <div className="ml-auto text-right">
-                  <p className="font-display text-lg text-gold">
+                  <p className="font-display text-lg text-cobalt">
                     {block.pixelCount.toLocaleString('pt-BR')}
                   </p>
-                  <p className="text-[10px] text-white/55">pixels</p>
+                  <p className="text-xs text-muted">pixels</p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 text-center border-t border-white/5 pt-3">
+              <div className="grid grid-cols-3 gap-2 text-center border-t border-line pt-3">
                 <div>
-                  <p className="text-sm font-bold text-white">{block.pixelWidth}×{block.pixelHeight}</p>
-                  <p className="text-[10px] text-white/55">tamanho</p>
+                  <p className="text-sm font-bold text-ink">{block.pixelWidth}×{block.pixelHeight}</p>
+                  <p className="text-xs text-muted">tamanho</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-ink">
                     {block.pixelX},{block.pixelY}
                   </p>
-                  <p className="text-[10px] text-white/55">posição</p>
+                  <p className="text-xs text-muted">posição</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-gold">∞</p>
-                  <p className="text-[10px] text-white/55">vitalício</p>
+                  <p className="text-sm font-bold text-cobalt">∞</p>
+                  <p className="text-xs text-muted">vitalício</p>
                 </div>
               </div>
             </div>
 
             {/* Destaque link-in-bio */}
-            <div className="rounded-2xl border border-gold/20 bg-gold/5 p-4 text-left">
-              <p className="text-sm font-bold text-gold mb-1">✨ Sua página profissional está pronta!</p>
-              <p className="text-xs leading-relaxed text-white/70">
-                Use <span className="text-white/80 font-semibold">1milhao.com.br/influencer/{block.instagramHandle}</span>{' '}
+            <div className="rounded-2xl border border-cobalt/20 bg-cobalt/5 p-4 text-left">
+              <p className="text-sm font-bold text-cobalt mb-1">✨ Sua página profissional está pronta!</p>
+              <p className="text-xs leading-relaxed text-muted">
+                Use <span className="text-ink font-semibold">1milhao.com.br/influencer/{block.instagramHandle}</span>{' '}
                 como link na bio do Instagram. Substitua o Linktree agora mesmo.
               </p>
             </div>
 
             {/* Compartilhar */}
             <div className="space-y-3">
-              <p className="text-xs text-white/55 uppercase tracking-widest">
+              <p className="text-xs text-muted uppercase tracking-normal">
                 Compartilhe seu espaço
               </p>
 
@@ -478,23 +476,23 @@ export function SuccessClient() {
               <button
                 onClick={shareStory}
                 disabled={generating}
-                className="btn-gold w-full py-3.5 text-sm disabled:opacity-50"
+                className="btn-primary w-full py-3.5 text-sm disabled:opacity-50"
               >
                 {generating ? 'Gerando arte...' : '📲 Postar no Stories — arte pronta'}
               </button>
-              <p className="text-[11px] text-white/50">
+              <p className="text-[11px] text-muted">
                 Baixe a imagem com seu bloco e poste marcando a gente. Seus seguidores encontram você no mapa pelo link.
               </p>
 
-              <div className="flex overflow-hidden rounded-xl border border-white/10 bg-dark-2">
+              <div className="flex overflow-hidden rounded-xl border border-line bg-white">
                 <input
                   readOnly
                   value={shareUrl}
-                  className="flex-1 bg-transparent px-3 py-2.5 text-xs text-white/70 outline-none"
+                  className="flex-1 bg-transparent px-3 py-2.5 text-xs text-muted outline-none"
                 />
                 <button
                   onClick={copyShare}
-                  className="border-l border-white/10 px-4 text-xs font-semibold text-white/60 hover:text-white transition-colors"
+                  className="border-l border-line px-4 text-xs font-semibold text-muted hover:text-ink transition-colors"
                 >
                   {copied ? '✓ copiado' : 'copiar'}
                 </button>
@@ -506,7 +504,7 @@ export function SuccessClient() {
                   href={`https://instagram.com/${block.instagramHandle}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-dark-2 px-4 py-2.5 text-xs font-semibold text-white/60 hover:border-pink/30 hover:text-white transition-all"
+                  className="flex items-center gap-1.5 rounded-xl border border-line bg-white px-4 py-2.5 text-xs font-semibold text-muted hover:border-cobalt/30 hover:text-ink transition-all"
                 >
                   📸 Meu Instagram
                 </a>
@@ -514,7 +512,7 @@ export function SuccessClient() {
                   href={`https://twitter.com/intent/tweet?text=Garanti%20meu%20espa%C3%A7o%20permanente%20no%20mapa%20dos%201%20milh%C3%A3o%20de%20influencers!%20%F0%9F%8E%AF&url=${encodeURIComponent(shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-dark-2 px-4 py-2.5 text-xs font-semibold text-white/60 hover:border-white/20 hover:text-white transition-all"
+                  className="flex items-center gap-1.5 rounded-xl border border-line bg-white px-4 py-2.5 text-xs font-semibold text-muted hover:border-line hover:text-ink transition-all"
                 >
                   𝕏 Twitter
                 </a>
@@ -522,7 +520,7 @@ export function SuccessClient() {
                   href={`https://wa.me/?text=Garanti%20meu%20espa%C3%A7o%20permanente%20no%20mapa%20dos%201%20milh%C3%A3o%20de%20influencers!%20${encodeURIComponent(shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-dark-2 px-4 py-2.5 text-xs font-semibold text-white/60 hover:border-green-500/30 hover:text-white transition-all"
+                  className="flex items-center gap-1.5 rounded-xl border border-line bg-white px-4 py-2.5 text-xs font-semibold text-muted hover:border-green-500/30 hover:text-ink transition-all"
                 >
                   💬 WhatsApp
                 </a>
@@ -531,18 +529,18 @@ export function SuccessClient() {
 
             {/* CTAs */}
             <div className="flex flex-col gap-3">
-              <Link href="/" className="btn-gold py-4 text-base">
+              <Link href="/" className="btn-primary py-4 text-base">
                 Ver meu bloco no mapa ao vivo →
               </Link>
-              <Link href={`/influencer/${block.instagramHandle}`} className="btn-ghost py-3 text-sm">
+              <Link href={`/influencer/${block.instagramHandle}`} className="btn-secondary py-3 text-sm">
                 Ver minha página de link-in-bio
               </Link>
-              <Link href="/login" className="btn-ghost py-3 text-sm">
+              <Link href="/login" className="btn-secondary py-3 text-sm">
                 Ir para meu painel
               </Link>
             </div>
 
-            <p className="text-xs text-white/45">
+            <p className="text-xs text-muted">
               Você receberá um e-mail com o link para editar seu bloco a qualquer momento.
             </p>
           </div>
@@ -553,24 +551,24 @@ export function SuccessClient() {
           <div className="space-y-6">
             <div className="text-4xl">⏳</div>
             <div>
-              <h1 className="font-display text-4xl text-white">QUASE LÁ</h1>
-              <p className="mt-3 text-sm leading-relaxed text-white/70">
+              <h1 className="font-display text-4xl text-ink">QUASE LÁ</h1>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 Ainda não conseguimos confirmar o pagamento. Aguarde alguns instantes e verifique novamente.
               </p>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-dark-2 p-5 text-sm text-white/65 space-y-2">
+            <div className="rounded-2xl border border-line bg-white p-5 text-sm text-muted space-y-2">
               <p>⏳ Aguardando confirmação do pagamento</p>
-              <p className="text-[11px] text-white/50 mt-3">
+              <p className="text-[11px] text-muted mt-3">
                 Você receberá um e-mail assim que seu espaço estiver ativo no mapa.
               </p>
             </div>
             <div className="flex flex-col gap-3">
-              <Link href="/" className="btn-gold py-3">
+              <Link href="/" className="btn-primary py-3">
                 Ver o mapa ao vivo →
               </Link>
               <button
                 onClick={() => window.location.reload()}
-                className="btn-ghost py-3 text-sm"
+                className="btn-secondary py-3 text-sm"
               >
                 Verificar novamente
               </button>

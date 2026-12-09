@@ -5,10 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-bebas)', 'sans-serif'],
+        display: ['var(--font-archivo)', 'sans-serif'],
         sans:    ['var(--font-inter)', 'system-ui', 'sans-serif'],
       },
       colors: {
+        paper: '#f6f7fb',
+        ink: '#161b26',
+        cobalt: { DEFAULT: '#2544d8', dark: '#1832b8', light: '#edf0ff' },
+        muted: '#586071',
+        line: '#d5dbea',
+        'network-yellow': '#ffe24b',
         dark:   { DEFAULT: '#080808', 2: '#111111', 3: '#1a1a1a', 4: '#222222' },
         gold:   { DEFAULT: '#FFD700', 2: '#FFA500' },
         pink:   '#E1306C',

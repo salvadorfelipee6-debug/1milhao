@@ -74,40 +74,38 @@ export function LoginClient() {
   }
 
   return (
-    <main className="relative min-h-screen bg-dark px-4 py-20 overflow-hidden">
+    <main className="relative min-h-screen bg-paper px-4 py-20 overflow-hidden">
 
       {/* Glow de fundo */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-0 h-[480px] w-[680px] -translate-x-1/2 rounded-full bg-gold/6 blur-[120px]" />
-      </div>
+
 
       <div className="relative z-10 mx-auto max-w-md">
 
         {/* Cabeçalho */}
         <div className="mb-8 text-center">
-          <div className="badge-gold mb-4 inline-flex">
+          <div className="app-availability mb-4 inline-flex">
             <span className="mr-2">🔐</span>
             Área do anunciante
           </div>
-          <h1 className="font-display text-5xl leading-none tracking-wide text-white md:text-6xl">
+          <h1 className="font-display text-5xl leading-none tracking-normal text-ink md:text-6xl">
             ACESSE SEU
             <br />
-            <span className="text-gold">PAINEL</span>
+            <span className="text-cobalt">PAINEL</span>
           </h1>
-          <p className="mt-4 text-sm text-white/65">
+          <p className="mt-4 text-sm text-muted">
             Edite seu bloco, suas redes sociais e seus links a qualquer momento.
           </p>
         </div>
 
         {/* Card */}
-        <div className="card-dark p-6">
+        <div className="app-panel p-6">
 
           {/* Tabs */}
-          <div className="mb-5 flex gap-1 rounded-xl border border-white/8 bg-dark-2 p-1">
+          <div className="mb-5 flex gap-1 rounded-xl border border-line bg-white p-1">
             <button
               onClick={() => setTab('link')}
               className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${
-                tab === 'link' ? 'bg-white/10 text-white' : 'text-white/65 hover:text-white/80'
+                tab === 'link' ? 'bg-ink/10 text-ink' : 'text-muted hover:text-ink'
               }`}
             >
               Tenho meu link
@@ -115,7 +113,7 @@ export function LoginClient() {
             <button
               onClick={() => setTab('recuperar')}
               className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all ${
-                tab === 'recuperar' ? 'bg-white/10 text-white' : 'text-white/65 hover:text-white/80'
+                tab === 'recuperar' ? 'bg-ink/10 text-ink' : 'text-muted hover:text-ink'
               }`}
             >
               Esqueci meu link
@@ -126,7 +124,7 @@ export function LoginClient() {
           {tab === 'link' && (
             <div className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-white/70">
+                <label className="mb-1.5 block text-xs font-semibold text-muted">
                   Link ou token de acesso
                 </label>
                 <input
@@ -135,16 +133,16 @@ export function LoginClient() {
                   onChange={e => setLinkInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && handleEnter()}
                   placeholder="Cole aqui o link do e-mail de boas-vindas"
-                  className="input-dark"
+                  className="input-field"
                   autoFocus
                 />
-                <p className="mt-1.5 text-[11px] text-white/50">
+                <p className="mt-1.5 text-[11px] text-muted">
                   Você recebeu esse link por e-mail quando seu bloco foi ativado.
                 </p>
               </div>
 
               {linkError && (
-                <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-400">
+                <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-700">
                   {linkError}
                 </div>
               )}
@@ -152,7 +150,7 @@ export function LoginClient() {
               <button
                 onClick={handleEnter}
                 disabled={entering}
-                className="btn-gold w-full py-3.5 text-sm disabled:opacity-50"
+                className="btn-primary w-full py-3.5 text-sm disabled:opacity-50"
               >
                 {entering ? 'Entrando...' : 'Entrar no painel →'}
               </button>
@@ -165,28 +163,28 @@ export function LoginClient() {
               {!recovered ? (
                 <>
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-white/70">
+                    <label className="mb-1.5 block text-xs font-semibold text-muted">
                       Seu @ do Instagram
                     </label>
-                    <div className="flex overflow-hidden rounded-xl border border-white/10 bg-transparent focus-within:border-white/25">
-                      <span className="flex items-center bg-white/4 px-3 text-sm text-white/50">@</span>
+                    <div className="flex overflow-hidden rounded-xl border border-line bg-transparent focus-within:border-line">
+                      <span className="flex items-center bg-ink/4 px-3 text-sm text-muted">@</span>
                       <input
                         type="text"
                         value={handle}
                         onChange={e => setHandle(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleRecover()}
                         placeholder="seuarroba"
-                        className="flex-1 bg-transparent px-3 py-3 text-sm text-white placeholder-white/35 outline-none"
+                        className="flex-1 bg-transparent px-3 py-3 text-sm text-ink placeholder-muted outline-none"
                         autoFocus
                       />
                     </div>
-                    <p className="mt-1.5 text-[11px] text-white/50">
+                    <p className="mt-1.5 text-[11px] text-muted">
                       Vamos reenviar o link de acesso para o e-mail usado na compra.
                     </p>
                   </div>
 
                   {recoverError && (
-                    <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-400">
+                    <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-700">
                       {recoverError}
                     </div>
                   )}
@@ -194,7 +192,7 @@ export function LoginClient() {
                   <button
                     onClick={handleRecover}
                     disabled={recovering}
-                    className="btn-gold w-full py-3.5 text-sm disabled:opacity-50"
+                    className="btn-primary w-full py-3.5 text-sm disabled:opacity-50"
                   >
                     {recovering ? 'Enviando...' : 'Enviar link de acesso'}
                   </button>
@@ -203,15 +201,15 @@ export function LoginClient() {
                 <div className="space-y-4 text-center">
                   <div className="text-3xl">📬</div>
                   <div>
-                    <p className="font-bold text-white">Verifique seu e-mail</p>
-                    <p className="mt-1.5 text-sm text-white/65">
+                    <p className="font-bold text-ink">Verifique seu e-mail</p>
+                    <p className="mt-1.5 text-sm text-muted">
                       Se existir um bloco ativo com esse @, o link de acesso foi enviado
                       para o e-mail cadastrado na compra.
                     </p>
                   </div>
                   <button
                     onClick={() => { setRecovered(false); setHandle('') }}
-                    className="btn-ghost w-full py-3 text-sm"
+                    className="btn-secondary w-full py-3 text-sm"
                   >
                     Tentar outro @
                   </button>
@@ -223,14 +221,14 @@ export function LoginClient() {
 
         {/* Rodapé */}
         <div className="mt-6 text-center">
-          <p className="text-xs text-white/55">
+          <p className="text-xs text-muted">
             Ainda não tem um espaço no mapa?{' '}
-            <Link href="/comprar" className="font-semibold text-gold hover:underline">
+            <Link href="/comprar" className="font-semibold text-cobalt hover:underline">
               Garanta o seu →
             </Link>
           </p>
-          <p className="mt-2 text-xs text-white/45">
-            <Link href="/" className="hover:text-white/65">
+          <p className="mt-2 text-xs text-muted">
+            <Link href="/" className="hover:text-muted">
               ← Ver o mapa
             </Link>
           </p>

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T17:21:06.476551+00:00",
-  "title": "Design System: 1 Milhão de Influencer - Homepage",
+  "generatedAt": "2026-12-09T14:53:30.666895+00:00",
+  "title": "Design System: 1 Milhão de Influencer",
   "extensions": {
     "colorMeta": {
       "cobalt": {
@@ -213,6 +213,48 @@
           "oklch(85% 0.1786 43.54)",
           "oklch(95% 0.1786 43.54)"
         ]
+      },
+      "surface-tint": {
+        "role": "neutral",
+        "displayName": "Surface Tint",
+        "tonalRamp": [
+          "oklch(15% 0.0204 276.96)",
+          "oklch(27% 0.0204 276.96)",
+          "oklch(38% 0.0204 276.96)",
+          "oklch(49% 0.0204 276.96)",
+          "oklch(61% 0.0204 276.96)",
+          "oklch(73% 0.0204 276.96)",
+          "oklch(85% 0.0204 276.96)",
+          "oklch(95% 0.0204 276.96)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Neutral Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0216 268.42)",
+          "oklch(27% 0.0216 268.42)",
+          "oklch(38% 0.0216 268.42)",
+          "oklch(49% 0.0216 268.42)",
+          "oklch(61% 0.0216 268.42)",
+          "oklch(73% 0.0216 268.42)",
+          "oklch(85% 0.0216 268.42)",
+          "oklch(95% 0.0216 268.42)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "tonalRamp": [
+          "oklch(15% 0.0327 266.13)",
+          "oklch(27% 0.0327 266.13)",
+          "oklch(38% 0.0327 266.13)",
+          "oklch(49% 0.0327 266.13)",
+          "oklch(61% 0.0327 266.13)",
+          "oklch(73% 0.0327 266.13)",
+          "oklch(85% 0.0327 266.13)",
+          "oklch(95% 0.0327 266.13)"
+        ]
       }
     },
     "typographyMeta": {
@@ -239,6 +281,14 @@
       "navigation": {
         "displayName": "Navigation",
         "purpose": "Desktop text navigation."
+      },
+      "action": {
+        "displayName": "Working Action",
+        "purpose": "Shared 46px primary and secondary controls; compact variants remain local."
+      },
+      "operation-title": {
+        "displayName": "Operation Title",
+        "purpose": "Fixed community task heading; purchase, tools and builder keep observed local fixed-size variants."
       }
     },
     "shadows": [
@@ -251,9 +301,19 @@
         "name": "menu-overlay",
         "value": "0 18px 35px #172e6226",
         "purpose": "Mobile navigation above reading surface."
+      },
+      {
+        "name": "consent-overlay",
+        "value": "0 12px 30px #172e621a",
+        "purpose": "Temporary consent panel above the reading surface."
       }
     ],
     "motion": [
+      {
+        "name": "working-control-transition",
+        "value": "0.16-0.18s ease-out",
+        "purpose": "Color and border state changes in operational controls; reduced-motion rules remove transition duration."
+      },
       {
         "name": "control-transition",
         "value": "0.22s",
@@ -292,63 +352,95 @@
     ],
     "breakpoints": [
       {
-        "name": "compact-desktop",
+        "name": "home-compact-desktop",
         "value": "1150px"
       },
       {
-        "name": "tablet-menu",
+        "name": "home-tablet-menu",
         "value": "800px"
       },
       {
-        "name": "phone-stack",
+        "name": "home-phone-stack",
         "value": "540px"
       },
       {
-        "name": "wide-photo",
+        "name": "home-wide-photo",
         "value": "1600px"
+      },
+      {
+        "name": "shared-header-compact",
+        "value": "850px"
+      },
+      {
+        "name": "shared-small-phone",
+        "value": "640px"
+      },
+      {
+        "name": "shared-intermediate",
+        "value": "1100px"
+      },
+      {
+        "name": "community-narrow",
+        "value": "700px"
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Action",
+      "name": "Primary Working Action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Cobalt link action on a light homepage field.",
-      "html": "<a class=\"ds-action\" href=\"#community\"><span>Entrar na comunidade</span><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
-      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:52px;padding:14px 21px;border-radius:8px;background:#2544d8;color:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:600;line-height:1.55;text-decoration:none;transition:background .22s,transform .22s}.ds-action svg{flex-shrink:0;transition:transform .22s}.ds-action:hover{background:#1832b8;transform:translateY(-2px)}.ds-action:hover svg{transform:translate(2px,-2px)}.ds-action:focus-visible{outline:3px solid #de5c13;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition:none}}"
+      "description": "Cobalt action shared by purchase, account and common operation forms.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Continuar</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 21px;border:1px solid var(--brand-cobalt,#2544d8);border-radius:8px;background:var(--brand-cobalt,#2544d8);color:#fff;font:650 14px/1.45 var(--font-inter),Inter,sans-serif;cursor:pointer;transition:background .18s ease-out,border-color .18s ease-out}.ds-btn:hover{background:#1832b8;border-color:#1832b8}.ds-btn:focus-visible{outline:3px solid var(--brand-focus,#de5c13);outline-offset:3px}.ds-btn:disabled{opacity:.55;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}"
     },
     {
       "name": "Yellow Action",
       "kind": "button",
       "refersTo": "button-yellow",
-      "description": "Contrasting action within cobalt and the dark footer.",
+      "description": "Homepage contrasting action within cobalt and the dark footer; retains its 52px marketing-action proportions.",
       "html": "<a class=\"ds-action ds-yellow\" href=\"#community\"><span>Conhecer a comunidade</span><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
       "css": ".ds-action{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:52px;padding:14px 21px;border-radius:8px;background:#2544d8;color:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:600;line-height:1.55;text-decoration:none;transition:background .22s,transform .22s}.ds-action svg{flex-shrink:0;transition:transform .22s}.ds-action:hover{background:#1832b8;transform:translateY(-2px)}.ds-action:hover svg{transform:translate(2px,-2px)}.ds-action:focus-visible{outline:3px solid #de5c13;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition:none}}.ds-yellow{background:#ffe24b;color:#161b26}.ds-yellow:hover{background:#fff08a}"
     },
     {
-      "name": "Outline Header Action",
+      "name": "Secondary Working Action",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Profile creation beside navigation.",
-      "html": "<a class=\"ds-outline\" href=\"#profile\">Criar meu perfil<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
-      "css": ".ds-outline{display:inline-flex;align-items:center;gap:15px;padding:13px 17px;border:1px solid #c8cad2;border-radius:8px;background:transparent;color:#161b26;font:600 12px/1.55 Inter,sans-serif;text-decoration:none;transition:background .2s}.ds-outline:hover{background:#fff}.ds-outline:focus-visible{outline:3px solid #de5c13;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-outline{transition:none}}"
+      "refersTo": "button-secondary",
+      "description": "Outlined alternative next to a primary operation action.",
+      "html": "<button class=\"ds-secondary\" type=\"button\">Voltar</button>",
+      "css": ".ds-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 21px;border:1px solid #bdc7dd;border-radius:8px;background:transparent;color:var(--brand-ink,#161b26);font:650 14px/1.45 var(--font-inter),Inter,sans-serif;cursor:pointer;transition:background .18s ease-out,border-color .18s ease-out}.ds-secondary:hover{background:#edf0ff;border-color:#2544d8}.ds-secondary:focus-visible{outline:3px solid var(--brand-focus,#de5c13);outline-offset:3px}.ds-secondary:disabled{opacity:.55;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
     },
     {
-      "name": "Underlined Text Action",
-      "kind": "button",
-      "refersTo": "text-link",
-      "description": "Fine-rule secondary discovery action.",
-      "html": "<a class=\"ds-text\" href=\"#discover\">Descobrir creators<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
-      "css": ".ds-text{display:inline-flex;align-items:center;gap:25px;padding:9px 0;color:#161b26;border-bottom:1px solid currentColor;font:400 12px/1.55 Inter,sans-serif;text-decoration:none;text-underline-offset:5px}.ds-text:hover{border-bottom-color:currentColor}.ds-text:focus-visible{outline:3px solid #de5c13;outline-offset:5px}"
-    },
-    {
-      "name": "Desktop Navigation",
+      "name": "Shared Brand Navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Compact links with a revealing underline.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><a href=\"#community\">A comunidade</a><a href=\"#map\">O mapa</a><a href=\"#brands\">Para marcas</a></nav>",
-      "css": ".ds-nav{display:flex;gap:30px;color:#161b26;font:550 13px/1.55 Inter,sans-serif}.ds-nav a{position:relative;padding:10px 0;color:inherit;text-decoration:none}.ds-nav a:after{content:\"\";position:absolute;left:0;right:0;bottom:5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}.ds-nav a:hover:after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:3px solid #de5c13;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-nav a:after{transition:none}}"
+      "description": "One mark and recognizable contextual navigation; real source supplies route matching and menu behavior.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Exemplo de navegação\"><a class=\"ds-brand\" href=\"/\"><span>1M</span>milhão de<br>influencer.</a><a href=\"/comunidade\" aria-current=\"page\">Comunidade</a><a href=\"/ferramentas\">Ferramentas grátis</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;flex-wrap:wrap;gap:20px;padding:18px;background:var(--brand-paper,#f6f7fb);border-bottom:1px solid var(--brand-line,#d5dbea);color:var(--brand-ink,#161b26);font:550 13px/1.55 var(--font-inter),Inter,sans-serif}.ds-nav a{color:inherit;text-decoration:none;text-underline-offset:5px}.ds-nav a:hover{text-decoration:underline}.ds-nav a[aria-current=page]{color:var(--brand-cobalt,#2544d8);text-decoration:underline}.ds-nav a:focus-visible{outline:3px solid var(--brand-focus,#de5c13);outline-offset:3px}.ds-brand{display:inline-flex;align-items:center;gap:9px;font-weight:650;line-height:1.2}.ds-brand span{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--brand-yellow,#ffe24b);font:750 23px/1 var(--font-archivo),Archivo,sans-serif;letter-spacing:-.04em}"
+    },
+    {
+      "name": "Labeled Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Native labeled field with a neutral stroke, readable placeholder and visible keyboard focus.",
+      "html": "<label class=\"ds-field\">Seu nome<input type=\"text\" placeholder=\"Como você quer ser chamado\"></label>",
+      "css": ".ds-field{display:grid;gap:7px;color:var(--brand-ink,#161b26);font:600 13px/1.5 var(--font-inter),Inter,sans-serif}.ds-field input{min-width:0;min-height:46px;padding:12px 14px;border:1px solid #bdc7dd;border-radius:8px;background:#fff;color:var(--brand-ink,#161b26);font:400 14px/1.5 var(--font-inter),Inter,sans-serif;caret-color:var(--brand-cobalt,#2544d8);transition:border-color .18s ease-out}.ds-field input::placeholder{color:var(--brand-muted,#586071);opacity:1}.ds-field input:focus{border-color:var(--brand-cobalt,#2544d8)}.ds-field input:focus-visible{outline:3px solid var(--brand-focus,#de5c13);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-field input{transition:none}}"
+    },
+    {
+      "name": "Category Filter",
+      "kind": "chip",
+      "refersTo": "filter-chip-selected",
+      "description": "Selected and unselected native category-filter buttons from the dicas list.",
+      "html": "<div class=\"ds-filters\"><button type=\"button\" aria-pressed=\"true\">Gravação (3)</button><button type=\"button\" aria-pressed=\"false\">Planejamento (2)</button></div>",
+      "css": ".ds-filters{display:flex;flex-wrap:wrap;gap:8px}.ds-filters button{border:1px solid var(--brand-line,#d5dbea);border-radius:9999px;padding:8px 14px;background:transparent;color:var(--brand-muted,#586071);font:600 12px/1.333 var(--font-inter),Inter,sans-serif;cursor:pointer;transition:border-color .15s,color .15s,background .15s}.ds-filters button[aria-pressed=true]{background:var(--brand-cobalt,#2544d8);border-color:var(--brand-cobalt,#2544d8);color:#fff}.ds-filters button:hover{border-color:var(--brand-cobalt,#2544d8)}.ds-filters button:focus-visible{outline:3px solid var(--brand-focus,#de5c13);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-filters button{transition:none}}"
+    },
+    {
+      "name": "Working Panel",
+      "kind": "card",
+      "refersTo": "operation-panel",
+      "description": "Flat white task grouping from builder/market, preserving native fields and local content hierarchy.",
+      "html": "<section class=\"ds-panel\"><h2>Apresente você</h2><p>Comece pelo que as pessoas vão ver primeiro.</p><a href=\"/criar\">Criar meu perfil</a></section>",
+      "css": ".ds-panel{padding:28px;border:1px solid var(--brand-line,#d5dbea);border-radius:12px;background:#fff;color:var(--brand-ink,#161b26);font-family:var(--font-inter),Inter,sans-serif}.ds-panel h2{margin:0;font-size:21px;line-height:1.3;letter-spacing:-.025em;font-weight:700}.ds-panel p{margin:5px 0 18px;color:var(--brand-muted,#586071);font-size:13px;line-height:1.7}.ds-panel a{color:var(--brand-cobalt,#2544d8);font-size:13px;font-weight:600;text-underline-offset:4px}.ds-panel a:hover{color:#1832b8}.ds-panel a:focus-visible{outline:3px solid var(--brand-focus,#de5c13);outline-offset:3px}@media(max-width:640px){.ds-panel{padding:22px}}"
     },
     {
       "name": "Community Tabs",
@@ -367,14 +459,6 @@
       "css": ".ds-faq{border-top:1px solid #d1d6e2;border-bottom:1px solid #d1d6e2;background:#f6f7fb;color:#161b26;font-family:Inter,sans-serif;line-height:1.55}.ds-faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:84px;padding:22px 0;list-style:none;cursor:pointer;font-size:14px;font-weight:550}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary svg{flex-shrink:0;transition:transform .22s}.ds-faq[open] summary svg{transform:rotate(45deg)}.ds-faq summary:hover{color:#161b26}.ds-faq summary:focus-visible{outline:3px solid #de5c13;outline-offset:5px}.ds-faq p{margin:0;padding:0 30px 27px 0;font-size:13px;line-height:1.8;color:#4f586a;max-width:65ch}@media(prefers-reduced-motion:reduce){.ds-faq summary svg{transition:none}}"
     },
     {
-      "name": "Mobile Menu Surface",
-      "kind": "nav",
-      "refersTo": "mobile-menu",
-      "description": "Expanded visual-state preview; source supplies opening, link closure and Escape handling.",
-      "html": "<nav class=\"ds-menu\" aria-label=\"Menu\"><a href=\"#community\">A comunidade<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a><a href=\"#map\">O mapa<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a><a href=\"#brands\">Para marcas<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></nav>",
-      "css": ".ds-menu{padding:13px 22px;border-radius:12px;background:#fff;color:#161b26;box-shadow:0 18px 35px #172e6226;font-family:Inter,sans-serif;line-height:1.55}.ds-menu a{display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid #e2e5ed;color:inherit;font-size:14px;text-decoration:none}.ds-menu a:last-child{border-bottom:0}.ds-menu a:hover{color:#161b26}.ds-menu a:focus-visible{outline:3px solid #de5c13;outline-offset:5px}"
-    },
-    {
       "name": "Editorial Photo Frame",
       "kind": "card",
       "refersTo": "photo-card",
@@ -385,44 +469,47 @@
   ],
   "narrative": {
     "northStar": "The Creator Contact Sheet",
-    "overview": "The homepage presents a creator network through people, bold lettering and a photographic contact sheet. Cool paper, large cobalt fields, yellow accents and ink type support a welcoming, direct voice. Editorial photography illustrates ways of creating; it never stands in for registered members or testimonials.\n\nThis system applies only to `/`, implemented by `src/components/home/CreatorHome.tsx` and `home.module.css`. The saved cream/lime example and operational pages retain their existing visual worlds. The shared interactive pixel grid is an embedded legacy surface, not a source of new homepage primitives.",
+    "overview": "The product presents a creator network through people, broad lettering and clear working surfaces. Cool paper, cobalt, yellow and ink connect discovery, profile creation, map purchase, learning and account operation. On the homepage, substantial editorial photography illustrates ways of creating; it never stands in for registered members or testimonials.\n\nThe owner extended the approved homepage identity across the product on 9 December 2026. Shared styling is implemented in `src/app/brand.css`, the root layout and shared navigation; community, builder and tools retain their task-specific layouts. The homepage keeps its composition and coordinated photography. `/exemplos/inicio` remains the explicitly preserved cream/lime archive. Dark spatial maps and camera previews, actual social-platform colors and user-owned photographs or profile colors retain their functional meaning.",
     "keyCharacteristics": [
-      "People and substantial photographic frames carry the identity.",
-      "Broad Archivo headings pair with compact Inter reading copy.",
-      "Committed color fields, thin rules and precise controls establish hierarchy.",
-      "One photographic scroll/tilt sequence respects reduced-motion preferences.",
-      "Homepage-local scope preserves existing operational surfaces."
+      "One paper/ink/cobalt/yellow identity connects the product.",
+      "Broad Archivo headings pair with compact Inter reading copy and controls.",
+      "Persuasion, exploration, operation and reading use different density within one brand.",
+      "Thin rules, native forms, visible focus and restrained panels establish usable hierarchy.",
+      "The homepage retains its photographic choreography; workspaces do not inherit that motion."
     ],
     "rules": [
       {
         "name": "The Cobalt Field Rule",
-        "body": "Cobalt can carry a complete community field as well as a primary action; yellow provides the contrasting action on that field. Accent color is structural in this world.",
+        "body": "Cobalt can carry the homepage community field and public-community emphasis band as well as a primary action; yellow provides the contrasting action on those fields. Accent color is structural in this world.",
         "section": "colors"
       },
       {
         "name": "The Heading Voice Rule",
-        "body": "Use Archivo for homepage display and headings, Inter for reading copy and controls. Preserve the broad, tightly set heading character without tracking below -0.04em.",
+        "body": "Use Archivo for broad page/display headings and Inter for reading copy, controls and compact working subheadings. Preserve the tightly set heading character without tracking below -0.04em. The archived example retains its established type.",
         "section": "typography"
       },
       {
         "name": "The Soft Depth Rule",
-        "body": "Use soft, offset depth for photographic frames and the mobile menu. Ordinary sections, tabs and FAQ rows are organized with flat color and fine rules.",
+        "body": "Use soft depth for photographic frames and temporary navigation/consent overlays. Ordinary work panels, sections, tabs and FAQ rows rely on flat color and fine rules. Both the authentication card and its outer provider wrapper have no shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep these tokens scoped to the redesigned homepage and preserve each incumbent surface's visual authority.",
+      "Do use one shared paper/ink/cobalt/yellow identity across the product while retaining each task's structure.",
       "Do let editorial photography and the real interactive map carry visual evidence.",
       "Do use the cobalt/yellow action pair according to the surrounding field.",
-      "Do preserve keyboard focus, semantic tabs, native disclosure and reduced-motion behavior.",
-      "Do retain raster attribution and distinguish editorial imagery from actual profiles."
+      "Do preserve keyboard focus, native forms, semantic tabs, disclosure and reduced-motion behavior.",
+      "Do retain raster attribution and distinguish editorial imagery from actual profiles.",
+      "Do keep the homepage's three equal entry actions and full-width map as its second section.",
+      "Do preserve the explicitly archived example and functional map/camera/content-color exceptions."
     ],
     "donts": [
-      "Don't apply the homepage palette, Archivo face or rounded photo language to operational pages or the saved cream/lime example by default.",
-      "Don't turn the old emoji feature-tile layout or glowing pricing funnel into reusable homepage patterns.",
+      "Don't give purchase, creation, community or account pages independent platform palettes or display faces.",
+      "Don't apply the homepage's photographic choreography or hero sizing to working forms and reading pages.",
+      "Don't turn the old emoji feature-tile layout or glowing pricing funnel into reusable product patterns.",
       "Don't treat editorial photographs as members, endorsements, testimonials or campaign results.",
-      "Don't replace real map records or its empty state with invented profiles or counts.",
-      "Don't introduce labels above headings or emoji/glyph substitutes for the homepage's SVG icon system."
+      "Don't replace real map records or truthful empty states with invented profiles or counts.",
+      "Don't introduce labels above headings or emoji/glyph substitutes for the SVG icon system."
     ]
   }
 }

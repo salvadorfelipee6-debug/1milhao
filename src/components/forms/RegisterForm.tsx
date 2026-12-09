@@ -3,11 +3,12 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import type { GridStats, Niche } from '@/types'
-import { NICHE_LABELS, NICHE_EMOJI, PIXEL_PRICE } from '@/types'
+import { NICHE_LABELS, PIXEL_PRICE } from '@/types'
 import { ImageUpload } from './ImageUpload'
 import { CityAutocomplete } from './CityAutocomplete'
 import { PositionPicker } from './PositionPicker'
 import { ProfileStrength } from './ProfileStrength'
+import { Check, Square, RectangleHorizontal, RectangleVertical, Clapperboard, Link2, Banknote, CreditCard, Smartphone } from 'lucide-react'
 import { trackFunnel } from '@/lib/analytics/client'
 
 const MIN_PIXELS  = 1
@@ -181,7 +182,7 @@ export function RegisterForm({ stats }: RegisterFormProps) {
   const [step,     setStep]     = useState<1 | 2 | 3>(
     (gridW && gridH) || gridPixels ? 2 : 1
   )
-  const [pixels,   setPixels]   = useState(gridPixels ?? 400)
+  const [pixels,   setPixels]   = useState(gridPixels ?? 1)
   const [orientation, setOrientation] = useState<Orientation>('square')
   const [manualPos, setManualPos] = useState<{ x: number; y: number } | null>(null)
   const [loading,  setLoading]  = useState(false)
@@ -318,8 +319,7 @@ export function RegisterForm({ stats }: RegisterFormProps) {
     return (
       form.instagramHandle.trim().length > 0 &&
       form.displayName.trim().length > 0 &&
-      form.niche !== '' &&
-      form.email.includes('@')
+      form.niche !== ''
     )
   }
 
@@ -377,17 +377,17 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                 type="button"
                 onClick={() => done && setStep(s)}
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all ${
-                  active ? 'bg-gold text-dark'
-                  : done  ? 'bg-gold/30 text-gold cursor-pointer'
-                  :         'bg-white/8 text-white/55'
+                  active ? 'bg-cobalt text-white'
+                  : done  ? 'bg-cobalt/30 text-cobalt cursor-pointer'
+                  :         'bg-ink/8 text-muted'
                 }`}
               >
-                {done ? '✓' : s}
+                {done ? <Check size={15} aria-hidden="true" /> : s}
               </button>
-              <span className={`text-xs font-semibold ${active ? 'text-white' : 'text-white/55'}`}>
+              <span className={`text-xs font-semibold ${active ? 'text-ink' : 'text-muted'}`}>
                 {label}
               </span>
-              {i < 2 && <div className={`h-px flex-1 ${step > s ? 'bg-gold/40' : 'bg-white/8'}`} />}
+              {i < 2 && <div className={`h-px flex-1 ${step > s ? 'bg-cobalt/40' : 'bg-ink/8'}`} />}
             </div>
           )
         })}
@@ -400,10 +400,10 @@ export function RegisterForm({ stats }: RegisterFormProps) {
           {/* Preview + calculadora lado a lado (empilha no celular) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-5">
             <div className="sm:col-span-2">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-white/55">
-                Preview do bloco
+              <p className="mb-2 text-xs font-semibold uppercase tracking-normal text-muted">
+                Prévia ampliada do seu bloco
               </p>
-              <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-xl border border-white/8 bg-dark-2 sm:max-w-none">
+              <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-xl border border-line bg-white sm:max-w-none">
                 <BlockPreview
                   width={dims.width}
                   height={dims.height}
@@ -413,34 +413,35 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                   color={blockColor}
                 />
               </div>
-              <p className="mt-1.5 text-center text-[10px] text-white/50">
+              <p className="mt-1.5 text-center text-xs text-muted">
                 {dims.width}×{dims.height} px
               </p>
             </div>
 
             <div className="sm:col-span-3 space-y-4">
-              <div className="card-dark rounded-2xl p-4">
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-white/55">
+              <div className="app-panel rounded-2xl p-4">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-normal text-muted">
                   {gridW && gridH
-                    ? '✅ Área selecionada no grid'
+                    ? 'Área selecionada no mapa'
                     : 'Quantos pixels você quer?'}
                 </p>
 
                 {gridW && gridH ? (
-                  <div className="rounded-xl border border-gold/20 bg-gold/5 px-4 py-3 text-center">
-                    <p className="font-display text-2xl text-gold">{dims.width}×{dims.height}</p>
-                    <p className="text-xs text-white/65">pixels selecionados no mapa</p>
+                  <div className="rounded-xl border border-cobalt/20 bg-cobalt/5 px-4 py-3 text-center">
+                    <p className="font-display text-2xl text-cobalt">{dims.width}×{dims.height}</p>
+                    <p className="text-xs text-muted">pixels selecionados no mapa</p>
                   </div>
                 ) : (
                   <>
                     <input
                       type="range"
+                      aria-label="Quantidade de pixels"
                       min={1}
                       max={Math.min(MAX_PIXELS, stats.available)}
                       step={1}
                       value={pixels}
                       onChange={e => setPixels(Number(e.target.value))}
-                      className="w-full accent-pink"
+                      className="w-full accent-cobalt"
                     />
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {[
@@ -451,11 +452,11 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                         { label: '2.500px',  n: 2500 },
                         { label: '10.000px', n: 10000 },
                       ].map(pkg => (
-                        <button key={pkg.n} type="button" onClick={() => setPixels(pkg.n)}
+                        <button key={pkg.n} type="button" aria-pressed={pixels === pkg.n} onClick={() => setPixels(pkg.n)}
                           className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                             pixels === pkg.n
-                              ? 'bg-pink text-white'
-                              : 'border border-white/10 text-white/65 hover:border-white/20 hover:text-white/70'
+                              ? 'bg-cobalt text-white'
+                              : 'border border-line text-muted hover:border-line hover:text-muted'
                           }`}
                         >
                           {pkg.label}
@@ -463,23 +464,23 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                       ))}
                     </div>
 
-                    <p className="mb-1.5 mt-4 text-[10px] font-semibold uppercase tracking-widest text-white/55">
+                    <p className="mb-1.5 mt-4 text-xs font-semibold uppercase tracking-normal text-muted">
                       Formato do bloco
                     </p>
                     <div className="flex gap-1.5">
                       {([
-                        { v: 'square', label: '⬛ Quadrado' },
-                        { v: 'wide',   label: '▬ Largo' },
-                        { v: 'tall',   label: '▮ Alto' },
+                        { v: 'square', label: 'Quadrado', icon: Square },
+                        { v: 'wide',   label: 'Largo', icon: RectangleHorizontal },
+                        { v: 'tall',   label: 'Alto', icon: RectangleVertical },
                       ] as const).map(o => (
-                        <button key={o.v} type="button" onClick={() => setOrientation(o.v)}
-                          className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-all ${
+                        <button key={o.v} type="button" aria-pressed={orientation === o.v} onClick={() => setOrientation(o.v)}
+                          className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2.5 text-xs font-semibold transition-all ${
                             orientation === o.v
-                              ? 'bg-pink text-white'
-                              : 'border border-white/10 text-white/65 hover:border-white/20 hover:text-white/70'
+                              ? 'bg-cobalt text-white'
+                              : 'border border-line text-muted hover:border-line hover:text-muted'
                           }`}
                         >
-                          {o.label}
+                          <o.icon size={14} aria-hidden="true" />{o.label}
                         </button>
                       ))}
                     </div>
@@ -487,17 +488,17 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                 )}
 
                 <div className="mt-4 grid grid-cols-2 gap-2 text-center">
-                  <div className="rounded-xl bg-white/4 py-2">
-                    <p className="font-display text-xl text-white">
+                  <div className="rounded-xl bg-ink/4 py-2">
+                    <p className="font-display text-xl text-ink">
                       {dims.actual.toLocaleString('pt-BR')}
                     </p>
-                    <p className="text-[9px] uppercase tracking-widest text-white/55">pixels</p>
+                    <p className="text-[9px] uppercase tracking-normal text-muted">pixels</p>
                   </div>
-                  <div className="rounded-xl bg-gold/8 py-2">
-                    <p className="font-display text-xl text-gold">
+                  <div className="rounded-xl bg-cobalt/8 py-2">
+                    <p className="font-display text-xl text-cobalt">
                       R${price.replace('.', ',')}
                     </p>
-                    <p className="text-[9px] uppercase tracking-widest text-white/55">pagamento único</p>
+                    <p className="text-[9px] uppercase tracking-normal text-muted">pagamento único</p>
                   </div>
                 </div>
               </div>
@@ -505,7 +506,7 @@ export function RegisterForm({ stats }: RegisterFormProps) {
           </div>
 
           {!(gridW && gridH) && (
-            <div className="card-dark rounded-2xl p-4">
+            <div className="app-panel rounded-2xl p-4">
               <PositionPicker
                 pixelWidth={dims.width}
                 pixelHeight={dims.height}
@@ -519,7 +520,7 @@ export function RegisterForm({ stats }: RegisterFormProps) {
             type="button"
             onClick={() => canGoStep2() && setStep(2)}
             disabled={!canGoStep2()}
-            className="btn-gold w-full py-3.5 text-sm disabled:opacity-40"
+            className="btn-primary w-full py-3.5 text-sm disabled:opacity-40"
           >
             Continuar → Montar perfil
           </button>
@@ -531,12 +532,12 @@ export function RegisterForm({ stats }: RegisterFormProps) {
         <div className="space-y-4">
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-5">
-            {/* Preview ao vivo */}
+            {/* Prévia do seu perfil */}
             <div className="sm:col-span-2 space-y-2">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/55">
-                Preview ao vivo
+              <p className="text-xs font-semibold uppercase tracking-normal text-muted">
+                Prévia do seu perfil
               </p>
-              <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-xl border border-white/8 bg-dark-2 sm:max-w-none">
+              <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-xl border border-line bg-white sm:max-w-none">
                 <BlockPreview
                   width={dims.width}
                   height={dims.height}
@@ -554,17 +555,17 @@ export function RegisterForm({ stats }: RegisterFormProps) {
 
               {/* Mini popup preview */}
               {(form.instagramHandle || form.displayName) && (
-                <div className="rounded-xl border border-white/8 bg-dark-2 p-2.5 text-[11px]">
-                  <p className="font-bold text-white truncate">
+                <div className="rounded-xl border border-line bg-white p-2.5 text-[11px]">
+                  <p className="font-bold text-ink truncate">
                     @{form.instagramHandle || 'seuarroba'}
                   </p>
                   {form.niche && (
-                    <p className="text-white/65" style={{ color: blockColor + 'bb' }}>
+                    <p className="text-muted" style={{ color: blockColor + 'bb' }}>
                       {NICHE_LABELS[form.niche as Niche]}
                     </p>
                   )}
                   {form.bio && (
-                    <p className="mt-1 text-white/60 leading-relaxed line-clamp-2">{form.bio}</p>
+                    <p className="mt-1 text-muted leading-relaxed line-clamp-2">{form.bio}</p>
                   )}
                 </div>
               )}
@@ -574,48 +575,49 @@ export function RegisterForm({ stats }: RegisterFormProps) {
             <div className="sm:col-span-3 space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block text-[10px] font-semibold text-white/70">
-                    @ Instagram <span className="text-pink">*</span>
+                  <label className="mb-1 block text-xs font-semibold text-muted">
+                    @ Instagram <span className="text-cobalt">*</span>
                   </label>
-                  <div className="flex overflow-hidden rounded-xl border border-white/8 focus-within:border-white/20">
-                    <span className="flex items-center bg-white/4 px-2.5 text-sm text-white/55">@</span>
+                  <div className="flex overflow-hidden rounded-xl border border-line focus-within:border-line">
+                    <span className="flex items-center bg-ink/4 px-2.5 text-sm text-muted">@</span>
                     <input
                       type="text"
                       value={form.instagramHandle}
+                      aria-label="Seu @ do Instagram"
                       onChange={e => { setField('instagramHandle', e.target.value); setAvatarLookup('idle') }}
                       onBlur={prefillFromHandle}
                       placeholder="seuarroba"
-                      className="flex-1 bg-transparent px-2.5 py-2.5 text-sm text-white placeholder-white/35 outline-none"
+                      className="min-w-0 flex-1 bg-transparent px-2.5 py-2.5 text-sm text-ink placeholder-muted outline-none"
                     />
                   </div>
                   {avatarLookup === 'loading' && (
-                    <p className="mt-1 text-[10px] text-gold/80">Buscando sua foto de perfil…</p>
+                    <p className="mt-1 text-xs text-cobalt">Buscando sua foto de perfil…</p>
                   )}
                 </div>
                 <div>
-                  <label className="mb-1 block text-[10px] font-semibold text-white/70">
-                    Nome <span className="text-pink">*</span>
+                  <label className="mb-1 block text-xs font-semibold text-muted">
+                    Nome <span className="text-cobalt">*</span>
                   </label>
                   <input type="text" value={form.displayName}
                     onChange={e => setField('displayName', e.target.value)}
-                    placeholder="Seu nome ou marca" className="input-dark" />
+                    placeholder="Seu nome ou marca" className="input-field" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block text-[10px] font-semibold text-white/70">
-                    Nicho <span className="text-pink">*</span>
+                  <label className="mb-1 block text-xs font-semibold text-muted">
+                    Nicho <span className="text-cobalt">*</span>
                   </label>
-                  <select value={form.niche} onChange={e => setField('niche', e.target.value)} className="select-dark">
+                  <select value={form.niche} onChange={e => setField('niche', e.target.value)} className="select-field">
                     <option value="">Selecione...</option>
                     {Object.entries(NICHE_LABELS).map(([k, v]) => (
-                      <option key={k} value={k}>{NICHE_EMOJI[k as Niche]} {v}</option>
+                      <option key={k} value={k}>{v}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-[10px] font-semibold text-white/70">Cidade</label>
+                  <label className="mb-1 block text-xs font-semibold text-muted">Cidade</label>
                   <CityAutocomplete value={form.city ?? ''} onChange={v => setField('city', v)} />
                 </div>
               </div>
@@ -625,31 +627,31 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                 type="button"
                 onClick={() => setIsUgc(v => !v)}
                 className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all ${
-                  isUgc ? 'border-violet-400/40 bg-violet-500/10' : 'border-white/8 bg-white/2 hover:border-white/15'
+                  isUgc ? 'border-violet-400/40 bg-violet-500/10' : 'border-line bg-ink/2 hover:border-line'
                 }`}
               >
-                <span className="mt-0.5 text-lg">🎬</span>
+                <span className="mt-0.5 text-lg"><Clapperboard size={20} aria-hidden="true" /></span>
                 <span className="flex-1">
-                  <span className="block text-xs font-bold text-white">Sou criador(a) UGC</span>
-                  <span className="mt-0.5 block text-[11px] leading-relaxed text-white/60">
+                  <span className="block text-xs font-bold text-ink">Sou criador(a) UGC</span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-muted">
                     Faço vídeo pra marca usar na própria página dela — não preciso ter seguidores.
                     Ativa portfólio de vídeos e tabela de preços no seu perfil.
                   </span>
                 </span>
                 <span
-                  className={`mt-0.5 flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${isUgc ? 'bg-violet-500' : 'bg-white/15'}`}
+                  className={`mt-0.5 flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${isUgc ? 'bg-violet-500' : 'bg-ink/15'}`}
                 >
                   <span className={`h-4 w-4 rounded-full bg-white transition-transform ${isUgc ? 'translate-x-4' : 'translate-x-0'}`} />
                 </span>
               </button>
 
               <div>
-                <label className="mb-1 block text-[10px] font-semibold text-white/70">
-                  Seguidores {isUgc && <span className="font-normal text-white/45">(opcional pra criador UGC)</span>}
+                <label className="mb-1 block text-xs font-semibold text-muted">
+                  Seguidores {isUgc && <span className="font-normal text-muted">(opcional pra criador UGC)</span>}
                 </label>
                 <input type="text" value={form.followers}
                   onChange={e => setField('followers', e.target.value)}
-                  placeholder={isUgc ? 'Sem seguidores? Pode deixar em branco' : 'ex: 50k, 1.2M'} className="input-dark" />
+                  placeholder={isUgc ? 'Sem seguidores? Pode deixar em branco' : 'ex: 50k, 1.2M'} className="input-field" />
               </div>
 
               {/* Portfólio + tabela de preços — só aparece pro criador UGC */}
@@ -657,12 +659,12 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                 <div className="rounded-xl border border-violet-400/25 bg-violet-500/5 p-3 space-y-3">
                   <div>
                     <div className="mb-1 flex items-center justify-between">
-                      <label className="text-[10px] font-semibold uppercase tracking-widest text-violet-300">
+                      <label className="text-xs font-semibold uppercase tracking-normal text-violet-700">
                         Portfólio de vídeos
                       </label>
-                      <span className="text-[10px] text-white/50">{ugcPortfolio.length}/6</span>
+                      <span className="text-xs text-muted">{ugcPortfolio.length}/6</span>
                     </div>
-                    <p className="mb-2 text-[11px] text-white/60">
+                    <p className="mb-2 text-[11px] text-muted">
                       Cole links de vídeos prontos (YouTube, Drive, TikTok...) — a marca assiste antes de te chamar.
                     </p>
                     {ugcPortfolio.map((item, i) => (
@@ -672,21 +674,21 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                           value={item.label}
                           onChange={e => updatePortfolioItem(i, 'label', e.target.value)}
                           placeholder="Ex: Unboxing Nike"
-                          className="w-32 shrink-0 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20"
+                          className="w-32 shrink-0 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line"
                         />
                         <input
                           type="url"
                           value={item.url}
                           onChange={e => updatePortfolioItem(i, 'url', e.target.value)}
                           placeholder="https://..."
-                          className="flex-1 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20"
+                          className="flex-1 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line"
                         />
-                        <button type="button" onClick={() => removePortfolioItem(i)} className="text-white/55 hover:text-red-400 text-sm">✕</button>
+                        <button type="button" onClick={() => removePortfolioItem(i)} className="text-muted hover:text-red-700 text-sm">✕</button>
                       </div>
                     ))}
                     {ugcPortfolio.length < 6 && (
                       <button type="button" onClick={addPortfolioItem}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-white/15 py-2 text-xs text-white/55 hover:border-white/30 hover:text-white/70 transition-all">
+                        className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-line py-2 text-xs text-muted hover:border-line hover:text-muted transition-all">
                         + Adicionar vídeo
                       </button>
                     )}
@@ -694,12 +696,12 @@ export function RegisterForm({ stats }: RegisterFormProps) {
 
                   <div>
                     <div className="mb-1 flex items-center justify-between">
-                      <label className="text-[10px] font-semibold uppercase tracking-widest text-violet-300">
+                      <label className="text-xs font-semibold uppercase tracking-normal text-violet-700">
                         Tabela de preços
                       </label>
-                      <span className="text-[10px] text-white/50">{ugcRateCard.length}/6</span>
+                      <span className="text-xs text-muted">{ugcRateCard.length}/6</span>
                     </div>
-                    <p className="mb-2 text-[11px] text-white/60">
+                    <p className="mb-2 text-[11px] text-muted">
                       Deixa claro quanto cobra por entrega — economiza ida e volta com a marca.
                     </p>
                     {ugcRateCard.map((item, i) => (
@@ -709,21 +711,21 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                           value={item.deliverable}
                           onChange={e => updateRateCardItem(i, 'deliverable', e.target.value)}
                           placeholder="Ex: Reels 15s"
-                          className="flex-1 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20"
+                          className="flex-1 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line"
                         />
                         <input
                           type="text"
                           value={item.price}
                           onChange={e => updateRateCardItem(i, 'price', e.target.value)}
                           placeholder="R$150"
-                          className="w-24 shrink-0 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20"
+                          className="w-24 shrink-0 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line"
                         />
-                        <button type="button" onClick={() => removeRateCardItem(i)} className="text-white/55 hover:text-red-400 text-sm">✕</button>
+                        <button type="button" onClick={() => removeRateCardItem(i)} className="text-muted hover:text-red-700 text-sm">✕</button>
                       </div>
                     ))}
                     {ugcRateCard.length < 6 && (
                       <button type="button" onClick={addRateCardItem}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-white/15 py-2 text-xs text-white/55 hover:border-white/30 hover:text-white/70 transition-all">
+                        className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-line py-2 text-xs text-muted hover:border-line hover:text-muted transition-all">
                         + Adicionar item de preço
                       </button>
                     )}
@@ -732,59 +734,59 @@ export function RegisterForm({ stats }: RegisterFormProps) {
               )}
 
               <div>
-                <label className="mb-1 block text-[10px] font-semibold text-white/70">
+                <label className="mb-1 block text-xs font-semibold text-muted">
                   Bio curta
                   <span className="ml-1.5 font-normal opacity-50">({form.bio.length}/500)</span>
                 </label>
                 <textarea value={form.bio} onChange={e => setField('bio', e.target.value)}
                   placeholder="Aparece no popup quando clicam no seu bloco..."
-                  className="input-dark resize-none" rows={2} maxLength={500} />
+                  className="input-field resize-none" rows={2} maxLength={500} />
               </div>
 
               <ImageUpload value={form.avatarUrl} onChange={v => setField('avatarUrl', v)} onUploadingChange={setAvatarUploading} />
 
               {/* WhatsApp para anunciantes */}
-              <div className="rounded-xl border border-gold/20 bg-gold/5 p-3 space-y-2">
+              <div className="rounded-xl border border-cobalt/20 bg-cobalt/5 p-3 space-y-2">
                 <div className="flex items-start gap-2">
-                  <span className="text-base mt-0.5">💰</span>
+                  <Banknote size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
                   <div>
-                    <label className="block text-xs font-bold text-gold mb-0.5">
+                    <label className="block text-xs font-bold text-cobalt mb-0.5">
                       WhatsApp para receber propostas
                     </label>
-                    <p className="text-[11px] text-white/65 leading-relaxed">
-                      Quando uma marca clicar em <strong className="text-white/60">"Anunciar"</strong> no seu bloco, ela será direcionada direto para o seu WhatsApp. Coloque seu número com DDD.
+                    <p className="text-[11px] text-muted leading-relaxed">
+                      Quando uma marca clicar em <strong className="text-muted">"Anunciar"</strong> no seu bloco, ela será direcionada direto para o seu WhatsApp. Coloque seu número com DDD.
                     </p>
                   </div>
                 </div>
-                <div className="flex overflow-hidden rounded-xl border border-white/10 focus-within:border-gold/40">
-                  <span className="flex items-center bg-white/4 px-3 text-sm">📱</span>
+                <div className="flex overflow-hidden rounded-xl border border-line focus-within:border-cobalt/40">
+                  <span className="flex items-center bg-ink/4 px-3 text-sm"><Smartphone size={16} aria-hidden="true" /></span>
                   <input
                     type="tel"
                     value={(form as any).whatsappUrl || ''}
                     onChange={e => setField('whatsappUrl' as any, e.target.value)}
                     placeholder="(11) 99999-9999"
-                    className="flex-1 bg-transparent px-3 py-2.5 text-sm text-white placeholder-white/35 outline-none"
+                    className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm text-ink placeholder-muted outline-none"
                   />
                 </div>
               </div>
 
               {/* Redes sociais */}
-              <div className="rounded-xl border border-white/8 bg-white/2 p-3 space-y-2">
+              <div className="rounded-xl border border-line bg-ink/2 p-3 space-y-2">
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-[10px] font-semibold uppercase tracking-widest text-white/65">
+                  <label className="text-xs font-semibold uppercase tracking-normal text-muted">
                     Suas redes sociais
                   </label>
-                  <span className="text-[10px] text-white/50">opcional</span>
+                  <span className="text-xs text-muted">opcional</span>
                 </div>
-                <p className="text-[11px] text-white/60 leading-relaxed mb-2">
+                <p className="text-[11px] text-muted leading-relaxed mb-2">
                   Aparecem como botões no seu perfil. Marcas e seguidores clicam diretamente. Cole o link completo de cada perfil.
                 </p>
                 {([
                   { key: 'youtubeUrl',  label: 'YouTube',     placeholder: 'https://youtube.com/@seucanal',  color: '#ff0000',
                     svg: <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> },
-                  { key: 'tiktokUrl',   label: 'TikTok',       placeholder: 'https://tiktok.com/@seuarroba',  color: '#ffffff',
+                  { key: 'tiktokUrl',   label: 'TikTok',       placeholder: 'https://tiktok.com/@seuarroba',  color: '#161b26',
                     svg: <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.2 8.2 0 0 0 4.79 1.52V6.75a4.85 4.85 0 0 1-1.02-.06z"/></svg> },
-                  { key: 'twitterUrl',  label: 'X / Twitter',  placeholder: 'https://x.com/seuarroba',        color: '#ffffff',
+                  { key: 'twitterUrl',  label: 'X / Twitter',  placeholder: 'https://x.com/seuarroba',        color: '#161b26',
                     svg: <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
                   { key: 'facebookUrl', label: 'Facebook',     placeholder: 'https://facebook.com/suapagina', color: '#1877f2',
                     svg: <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> },
@@ -795,7 +797,7 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                   { key: 'spotifyUrl',  label: 'Spotify',      placeholder: 'https://open.spotify.com/...',   color: '#1ed760',
                     svg: <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> },
                 ] as const).map(s => (
-                  <div key={s.key} className="flex overflow-hidden rounded-lg border border-white/8 focus-within:border-white/20">
+                  <div key={s.key} className="flex overflow-hidden rounded-lg border border-line focus-within:border-line">
                     <span
                       className="flex w-9 items-center justify-center shrink-0"
                       style={{ background: s.color + '22', color: s.color }}
@@ -807,29 +809,29 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                       value={(form as any)[s.key] || ''}
                       onChange={e => setField(s.key as any, e.target.value)}
                       placeholder={s.placeholder}
-                      className="flex-1 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none"
+                      className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none"
                     />
                   </div>
                 ))}
               </div>
 
               <div>
-                <label className="mb-1 block text-[10px] font-semibold text-white/70">Mídia kit / site (opcional)</label>
+                <label className="mb-1 block text-xs font-semibold text-muted">Mídia kit / site (opcional)</label>
                 <input type="url" value={form.websiteUrl}
                   onChange={e => setField('websiteUrl', e.target.value)}
-                  placeholder="Link do seu mídia kit ou site pessoal..." className="input-dark" />
+                  placeholder="Link do seu mídia kit ou site pessoal..." className="input-field" />
               </div>
 
               {/* Links personalizados */}
-              <div className="rounded-xl border border-white/8 bg-white/2 p-3 space-y-2">
+              <div className="rounded-xl border border-line bg-ink/2 p-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="text-[10px] font-semibold uppercase tracking-widest text-white/65">
+                    <label className="text-xs font-semibold uppercase tracking-normal text-muted">
                       Links personalizados
                     </label>
-                    <p className="text-[11px] text-white/55 mt-0.5">Loja, curso, mídia kit, portfólio, WhatsApp...</p>
+                    <p className="text-[11px] text-muted mt-0.5">Loja, curso, mídia kit, portfólio, WhatsApp...</p>
                   </div>
-                  <span className="text-[10px] text-white/50">{customLinks.length}/6</span>
+                  <span className="text-xs text-muted">{customLinks.length}/6</span>
                 </div>
 
                 {customLinks.map((link, i) => (
@@ -839,7 +841,7 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                       value={link.emoji}
                       onChange={e => updateCustomLink(i, 'emoji', e.target.value)}
                       placeholder="🔗"
-                      className="w-10 rounded-lg border border-white/8 bg-transparent px-2 py-2 text-center text-sm text-white outline-none focus:border-white/20"
+                      className="w-10 rounded-lg border border-line bg-transparent px-2 py-2 text-center text-sm text-ink outline-none focus:border-line"
                       maxLength={2}
                     />
                     <input
@@ -847,39 +849,39 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                       value={link.label}
                       onChange={e => updateCustomLink(i, 'label', e.target.value)}
                       placeholder="Nome do link"
-                      className="flex-1 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20"
+                      className="flex-1 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line"
                     />
                     <input
                       type="url"
                       value={link.url}
                       onChange={e => updateCustomLink(i, 'url', e.target.value)}
                       placeholder="https://..."
-                      className="flex-1 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20"
+                      className="flex-1 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line"
                     />
                     <button type="button" onClick={() => removeCustomLink(i)}
-                      className="text-white/55 hover:text-red-400 text-sm">✕</button>
+                      className="text-muted hover:text-red-700 text-sm">✕</button>
                   </div>
                 ))}
 
                 {customLinks.length < 6 && (
                   <button type="button" onClick={addCustomLink}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-white/15 py-2 text-xs text-white/55 hover:border-white/30 hover:text-white/70 transition-all">
+                    className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-line py-2 text-xs text-muted hover:border-line hover:text-muted transition-all">
                     + Adicionar link
                   </button>
                 )}
               </div>
 
               {/* Mensagem de incentivo — link na bio */}
-              <div className="rounded-xl border border-gold/20 bg-gold/5 p-4">
+              <div className="rounded-xl border border-cobalt/20 bg-cobalt/5 p-4">
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">✨</span>
+                  <span className="text-2xl"><Link2 size={20} aria-hidden="true" /></span>
                   <div>
-                    <p className="text-sm font-bold text-gold">Use como link na bio do Instagram!</p>
-                    <p className="mt-1 text-[12px] leading-relaxed text-white/70">
+                    <p className="text-sm font-bold text-cobalt">Use como link na bio do Instagram!</p>
+                    <p className="mt-1 text-[12px] leading-relaxed text-muted">
                       Após garantir seu espaço, você terá uma página profissional em{' '}
-                      <span className="text-white/70 font-semibold">1milhao.com.br/influencer/seuarroba</span>{' '}
+                      <span className="text-muted font-semibold">1milhao.com.br/influencer/seuarroba</span>{' '}
                       com todas as suas redes, links e botão de contato para marcas.{' '}
-                      <span className="text-gold/80">Substitua o Linktree de vez.</span>
+                      <span className="text-cobalt">Substitua o Linktree de vez.</span>
                     </p>
                   </div>
                 </div>
@@ -889,12 +891,12 @@ export function RegisterForm({ stats }: RegisterFormProps) {
 
           <div className="flex gap-3">
             <button type="button" onClick={() => setStep(1)}
-              className="btn-ghost flex-1 py-3 text-sm">
+              className="btn-secondary flex-1 py-3 text-sm">
               ← Voltar
             </button>
             <button type="button" onClick={() => canGoStep3() && setStep(3)}
               disabled={!canGoStep3()}
-              className="btn-gold flex-[3] py-3.5 text-sm disabled:opacity-40">
+              className="btn-primary flex-[3] py-3.5 text-sm disabled:opacity-40">
               Continuar → Pagamento
             </button>
           </div>
@@ -906,12 +908,12 @@ export function RegisterForm({ stats }: RegisterFormProps) {
         <div className="space-y-4">
 
           {/* Resumo do pedido */}
-          <div className="card-dark rounded-2xl p-5">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-widest text-white/55">
+          <div className="app-panel rounded-2xl p-5">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-normal text-muted">
               Resumo do pedido
             </p>
             <div className="flex gap-4">
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/8 bg-dark-2">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-line bg-white">
                 <BlockPreview
                   width={dims.width}
                   height={dims.height}
@@ -922,76 +924,76 @@ export function RegisterForm({ stats }: RegisterFormProps) {
                 />
               </div>
               <div className="flex-1 space-y-1">
-                <p className="font-bold text-white">@{form.instagramHandle}</p>
-                <p className="text-sm text-white/65">
+                <p className="font-bold text-ink">@{form.instagramHandle}</p>
+                <p className="text-sm text-muted">
                   {form.displayName}
                   {form.niche && ` · ${NICHE_LABELS[form.niche as Niche]}`}
                 </p>
-                <p className="text-sm text-white/65">
+                <p className="text-sm text-muted">
                   {dims.width}×{dims.height} px · {dims.actual.toLocaleString('pt-BR')} pixels
                   {gridX && gridY && ` · posição (${gridX},${gridY})`}
                 </p>
-                <p className="font-display text-lg text-gold">
+                <p className="font-display text-lg text-cobalt">
                   R${price.replace('.', ',')}
-                  <span className="ml-2 text-xs font-normal text-white/55">pagamento único · vitalício</span>
+                  <span className="ml-2 text-xs font-normal text-muted">pagamento único · vitalício</span>
                 </p>
               </div>
             </div>
           </div>
 
           {/* Email */}
-          <div className="card-dark rounded-2xl p-5">
-            <label className="mb-1.5 block text-xs font-semibold text-white/70">
-              Seu e-mail <span className="text-pink">*</span>
+          <div className="app-panel rounded-2xl p-5">
+            <label className="mb-1.5 block text-xs font-semibold text-muted">
+              Seu e-mail <span className="text-cobalt">*</span>
             </label>
             <input type="email" value={form.email}
               onChange={e => setField('email', e.target.value)}
-              placeholder="seuemail@exemplo.com" className="input-dark" required />
-            <p className="mt-1.5 text-[11px] text-white/50">
+              placeholder="seuemail@exemplo.com" className="input-field" required />
+            <p className="mt-1.5 text-[11px] text-muted">
               Você receberá o link de edição do seu bloco por aqui.
             </p>
           </div>
 
           {/* Forma de pagamento */}
-          <div className="card-dark rounded-2xl p-5">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-white/55">
+          <div className="app-panel rounded-2xl p-5">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-normal text-muted">
               Forma de pagamento
             </p>
             <div className="grid grid-cols-2 gap-3">
               {([
-                { id: 'mercadopago', label: 'Pix / Cartão BR', sub: 'Mercado Pago', icon: '🇧🇷' },
-                { id: 'stripe',      label: 'Cartão Global',    sub: 'Stripe',        icon: '💳' },
+                { id: 'mercadopago', label: 'Pix / Cartão BR', sub: 'Mercado Pago', icon: Banknote },
+                { id: 'stripe',      label: 'Cartão Global',    sub: 'Stripe',        icon: CreditCard },
               ] as const).map(opt => (
-                <button key={opt.id} type="button" onClick={() => setProvider(opt.id)}
+                <button key={opt.id} type="button" aria-pressed={provider === opt.id} onClick={() => setProvider(opt.id)}
                   className={`rounded-xl border p-3 text-left transition-all ${
                     provider === opt.id
-                      ? 'border-gold/40 bg-gold/5'
-                      : 'border-white/8 hover:border-white/15'
+                      ? 'border-cobalt/40 bg-cobalt/5'
+                      : 'border-line hover:border-line'
                   }`}
                 >
-                  <span className="text-lg">{opt.icon}</span>
-                  <p className="mt-1 text-xs font-bold text-white">{opt.label}</p>
-                  <p className="text-[10px] text-white/55">{opt.sub}</p>
+                  <span className="text-lg"><opt.icon size={22} aria-hidden="true" /></span>
+                  <p className="mt-1 text-xs font-bold text-ink">{opt.label}</p>
+                  <p className="text-xs text-muted">{opt.sub}</p>
                 </button>
               ))}
             </div>
           </div>
 
           {error && (
-            <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+            <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-700">
               {error}
             </div>
           )}
 
           <div className="flex gap-3">
-            <button type="button" onClick={() => setStep(2)} className="btn-ghost flex-1 py-3 text-sm">
+            <button type="button" onClick={() => setStep(2)} className="btn-secondary flex-1 py-3 text-sm">
               ← Voltar
             </button>
             <button
               type="button"
               onClick={handleSubmit}
-              disabled={loading || avatarUploading || !form.email}
-              className="btn-gold flex-[3] py-4 text-base disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={loading || avatarUploading || !form.email.includes('@')}
+              className="btn-primary flex-[3] py-4 text-base disabled:cursor-not-allowed disabled:opacity-50"
             >
               {avatarUploading
                 ? 'Aguardando foto...'
@@ -1001,10 +1003,10 @@ export function RegisterForm({ stats }: RegisterFormProps) {
             </button>
           </div>
 
-          <p className="text-center text-xs text-white/45">
+          <p className="text-center text-xs text-muted">
             Pagamento único · Vitalício · Sem renovação.<br />
             Ao continuar você concorda com os{' '}
-            <a href="/termos" className="underline hover:text-white/65">termos de uso</a>.
+            <a href="/termos" className="underline hover:text-muted">termos de uso</a>.
           </p>
         </div>
       )}

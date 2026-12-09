@@ -31,17 +31,17 @@ export default async function MeuPainelPage({ searchParams }: PageProps) {
   if (requestedToken && !block) notFound()
   if (!block || !block.editToken) {
     return (
-      <main className="min-h-screen bg-dark flex items-center justify-center px-4">
+      <main className="min-h-screen bg-paper flex items-center justify-center px-4">
         <div className="max-w-sm w-full text-center space-y-4">
           <div className="text-4xl">🔐</div>
-          <h1 className="font-display text-3xl text-white">ACESSO NEGADO</h1>
-          <p className="text-sm text-white/65">
+          <h1 className="font-display text-3xl text-ink">ACESSO NEGADO</h1>
+          <p className="text-sm text-muted">
             Não encontramos um espaço ativo associado ao e-mail verificado desta conta.
           </p>
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-muted">
             Entre com o e-mail informado na compra. Você também pode criar um perfil gratuito.
           </p>
-          <Link href="/meu-perfil" className="btn-gold">Ir para meu perfil</Link>
+          <Link href="/meu-perfil" className="btn-primary">Ir para meu perfil</Link>
         </div>
       </main>
     )
@@ -74,24 +74,20 @@ export default async function MeuPainelPage({ searchParams }: PageProps) {
   await markProposalsRead(block.id)
 
   return (
-    <main className="min-h-screen bg-dark px-4 py-12">
+    <main className="min-h-screen bg-paper px-4 py-12">
       <div className="mx-auto max-w-2xl">
-        {rows.length > 1 && <div className="mb-5 flex flex-wrap gap-2">{rows.map(row => row.editToken && <Link key={row.id} href={`/meu-painel?token=${encodeURIComponent(row.editToken)}`} className="btn-ghost">@{row.instagramHandle}</Link>)}</div>}
+        {rows.length > 1 && <div className="mb-5 flex flex-wrap gap-2">{rows.map(row => row.editToken && <Link key={row.id} href={`/meu-painel?token=${encodeURIComponent(row.editToken)}`} className="btn-secondary">@{row.instagramHandle}</Link>)}</div>}
         <div className="mb-8 text-center">
-          <p className="badge-gold mb-3 inline-flex">
-            <span className="mr-2">⚙️</span>
-            Meu Painel
-          </p>
-          <h1 className="font-display text-4xl tracking-wide text-white md:text-5xl">
+          <h1 className="font-display text-4xl tracking-normal text-ink md:text-5xl">
             EDITAR<br />
-            <span className="text-gold">MEU BLOCO</span>
+            <span className="text-cobalt">MEU BLOCO</span>
           </h1>
-          <p className="mt-3 text-sm text-white/65">
+          <p className="mt-3 text-sm text-muted">
             Alterações aparecem no mapa em até 5 minutos.
           </p>
         </div>
 
-        <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white/5" />}>
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-ink/5" />}>
           <PainelClient
             block={block as any}
             token={token}

@@ -28,26 +28,22 @@ export default async function RankingPage({ searchParams }: PageProps) {
   ])
 
   return (
-    <main className="min-h-screen bg-dark px-4 py-16">
+    <main className="min-h-screen bg-paper px-4 pb-16 pt-4">
       <div className="mx-auto max-w-4xl">
 
         {/* Header */}
-        <div className="mb-10 text-center">
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-gold">
-            Mapa ao vivo
-          </p>
-          <h1 className="font-display text-5xl tracking-wide text-white md:text-7xl">
-            RANKING DE<br />
-            <span className="text-gold">INFLUENCERS</span>
+        <div className="page-intro mb-10 text-center">
+          <h1 className="font-display text-5xl tracking-normal text-ink md:text-6xl">
+            Quem ocupa<br /><span className="text-cobalt">o mapa.</span>
           </h1>
-          <p className="mt-4 text-sm text-white/65">
+          <p className="mt-4 text-sm text-muted">
             {stats.active.toLocaleString('pt-BR')} influencers · {stats.sold.toLocaleString('pt-BR')} pixels vendidos
           </p>
         </div>
 
         <TopThisMonth blocks={topThisMonth.map(({ editToken: _editToken, userId: _userId, contactEmail: _contactEmail, ...block }) => block)} />
 
-        <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white/5" />}>
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-ink/5" />}>
           <RankingClient blocks={blocks} initialNiche={niche} initialKeyword={keyword} initialCity={city} />
         </Suspense>
 

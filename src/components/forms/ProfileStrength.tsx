@@ -1,5 +1,7 @@
 'use client'
 
+import { ListChecks } from 'lucide-react'
+
 // Medidor "Força do perfil" — pontua ao vivo o que já foi preenchido e mostra
 // o que falta pra ganhar mais seguidores. Usado no painel e no cadastro.
 
@@ -44,26 +46,26 @@ export function ProfileStrength({
   const missing = checks.filter(c => !c.done).sort((a, b) => b.pts - a.pts)
 
   const level =
-    score >= 100 ? { label: 'Imbatível 🏆',    color: '#22c55e' }
-    : score >= 70 ? { label: 'Quase lá 🔥',     color: '#FFD700' }
-    : score >= 40 ? { label: 'No caminho 💪',   color: '#FFA500' }
-    :               { label: 'Começando 🌱',    color: '#E1306C' }
+    score >= 100 ? { label: 'Perfil completo',    color: '#22633e' }
+    : score >= 70 ? { label: 'Falta pouco',     color: '#2544d8' }
+    : score >= 40 ? { label: 'No caminho',   color: '#2544d8' }
+    :               { label: 'Começando',    color: '#2544d8' }
 
   return (
-    <div className="rounded-2xl border border-white/8 bg-dark-2 p-4">
+    <div className="rounded-2xl border border-line bg-white p-4">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-        <p className="text-xs font-bold text-white whitespace-nowrap">⚡ Força do perfil</p>
+        <p className="text-xs font-bold text-ink whitespace-nowrap"><ListChecks size={15} aria-hidden="true" /> Força do perfil</p>
         <p className="text-xs font-bold whitespace-nowrap" style={{ color: level.color }}>
           {score}% · {level.label}
         </p>
       </div>
 
-      <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/8">
+      <div className="h-2.5 w-full overflow-hidden rounded-full bg-ink/8">
         <div
           className="h-full rounded-full transition-all duration-700 ease-out"
           style={{
             width: `${Math.max(score, 5)}%`,
-            background: `linear-gradient(90deg, ${level.color}, ${level.color}cc)`,
+            background: level.color,
             boxShadow: `0 0 12px ${level.color}66`,
           }}
         />
@@ -71,21 +73,21 @@ export function ProfileStrength({
 
       {missing.length > 0 ? (
         <div className="mt-3 space-y-1.5">
-          <p className="text-[10px] uppercase tracking-widest text-white/55">
+          <p className="text-xs uppercase tracking-normal text-muted">
             Pra ficar mais forte
           </p>
           {missing.slice(0, 3).map(m => (
             <div key={m.label} className="flex items-baseline gap-2 text-[11px]">
-              <span className="shrink-0 rounded-md bg-white/8 px-1.5 py-0.5 font-bold text-gold">
+              <span className="shrink-0 rounded-md bg-ink/8 px-1.5 py-0.5 font-bold text-cobalt">
                 +{m.pts}
               </span>
-              <span className="font-semibold text-white/80">{m.label}</span>
-              <span className="hidden text-white/55 sm:inline">— {m.tip}</span>
+              <span className="font-semibold text-ink">{m.label}</span>
+              <span className="hidden text-muted sm:inline">— {m.tip}</span>
             </div>
           ))}
         </div>
       ) : (
-        <p className="mt-3 text-[11px] text-white/70">
+        <p className="mt-3 text-[11px] text-muted">
           Perfil completo! Quem cair no seu card da roleta vê tudo — é assim que visita vira seguidor.
         </p>
       )}

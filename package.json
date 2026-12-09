@@ -14,6 +14,7 @@
     "db:seed": "tsx src/lib/db/seed.ts"
   },
   "dependencies": {
+    "@clerk/localizations": "^3.37.11",
     "@clerk/nextjs": "^6.0.0",
     "@gsap/react": "^2.1.2",
     "@neondatabase/serverless": "^0.10.0",

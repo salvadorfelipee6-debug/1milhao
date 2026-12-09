@@ -22,25 +22,21 @@ export function DicasFilter({ dicas }: { dicas: DicaArticle[] }) {
           onClick={() => setCategory('')}
           className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
             category === ''
-              ? 'bg-gold text-black'
-              : 'border border-white/10 text-white/60 hover:border-white/20 hover:text-white/80'
+              ? 'bg-cobalt text-white'
+              : 'border border-line text-muted hover:border-line hover:text-ink'
           }`}
         >
           Todas ({dicas.length})
         </button>
-        {categories.map(([cat, accent]) => {
+        {categories.map(([cat]) => {
           const count = dicas.filter(d => d.category === cat).length
           const active = category === cat
           return (
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all"
-              style={
-                active
-                  ? { background: accent, color: '#0a0a0a' }
-                  : { border: `1px solid ${accent}40`, color: accent + 'cc', background: 'transparent' }
-              }
+              aria-pressed={active}
+              className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${active ? 'border-cobalt bg-cobalt text-white' : 'border-line text-muted hover:border-cobalt'}`}
             >
               {cat} ({count})
             </button>
@@ -48,7 +44,7 @@ export function DicasFilter({ dicas }: { dicas: DicaArticle[] }) {
         })}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-x-10 sm:grid-cols-2">
         {filtered.map((dica, i) => (
           <DicaCard key={dica.slug} dica={dica} delay={(i % 4) * 80} />
         ))}

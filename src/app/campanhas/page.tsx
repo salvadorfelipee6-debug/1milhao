@@ -13,7 +13,7 @@ export default async function CampanhasPage({ searchParams }: { searchParams: Pr
     .where(and(eq(schema.campaigns.status, 'open'), gte(schema.campaigns.deadline, todayInBrazil())))
     .orderBy(desc(schema.campaigns.createdAt)).limit(100)
   return <main className="market-page"><div className="market-wrap">
-    <nav className="market-nav"><Link href="/">1M INFLUENCER</Link><div><Link href="/marcas/painel">Sou uma marca</Link><Link href="/minhas-candidaturas">Minhas candidaturas</Link></div></nav>
+    <nav className="market-nav"><Link href="/">Voltar ao início</Link><div><Link href="/marcas/painel">Sou uma marca</Link><Link href="/minhas-candidaturas">Minhas candidaturas</Link></div></nav>
     <div className="market-heading"><h1>Encontre sua próxima parceria.</h1><p>Explore briefings de marcas, veja as condições e apresente seu trabalho. Cada campanha é publicada pela própria empresa.</p><Link className="market-button secondary" href="/marcas/painel">Publicar uma campanha</Link></div>
     {params.erro && <p className="market-alert" role="alert">Não foi possível continuar. Verifique seus dados e tente novamente.</p>}
     <div className="market-list-title"><h2>Campanhas abertas</h2><span>{campaigns.length} {campaigns.length === 1 ? 'oportunidade' : 'oportunidades'}</span></div>

@@ -4,11 +4,12 @@ import Link from 'next/link'
 import { useUser } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, Music2, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Music2, UserRound } from 'lucide-react'
 import { NICHE_LABELS } from '@/types'
 import { saveCreator } from '@/app/meu-perfil/actions'
 import { ImageUpload } from '@/components/forms/ImageUpload'
 import { measurementAllowed, trackFunnel } from '@/lib/analytics/client'
+import { Brand } from '@/components/ui/Brand'
 import './creator-builder.css'
 
 const DRAFT = '1m-creator-draft-v1'
@@ -54,9 +55,8 @@ export function CreatorBuilder() {
   const input = (key: keyof Draft) => ({ name: key, value: draft[key], onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => set(key, event.target.value) })
 
   return <main className="builder">
-    <header className="builder-header"><Link href="/" className="builder-brand">1M <span>INFLUENCER</span></Link><Link href="/" className="builder-back"><ArrowLeft size={16} /> Voltar ao início</Link></header>
     <div className="builder-shell">
-      <div className="builder-heading"><span className="builder-eyebrow"><Sparkles size={14} /> SUA PRESENÇA COMEÇA AQUI</span><h1>Seu conteúdo merece<br /><em>um lugar só seu.</em></h1><p>Monte sua página, veja como ela fica e publique grátis. Conta só na hora de publicar; espaço no mapa é opcional.</p></div>
+      <div className="builder-heading" id="editar-perfil"><h1>Seu conteúdo merece<br /><em>um lugar só seu.</em></h1><p>Monte sua página, veja como ela fica e publique grátis. Conta só na hora de publicar; espaço no mapa é opcional.</p><a className="builder-preview-jump" href="#previa">Ver prévia da minha página <ArrowRight size={16} /></a></div>
       <div className="builder-layout">
         <form ref={form} action={saveCreator} className="builder-form" onChangeCapture={() => { if (!started.current && measurementAllowed()) { started.current = true; trackFunnel('builder_start') } }} onSubmit={event => { if (uploading) { event.preventDefault(); setMessage('Aguarde o envio da foto.') } }}>
           <input type="hidden" name="source" value="builder" />
@@ -84,7 +84,7 @@ export function CreatorBuilder() {
           </section>
           <section className="builder-finish"><h2>Sua página está tomando forma.</h2><p>Publicar é grátis. Crie ou acesse sua conta para salvar e compartilhar. Seu rascunho fica neste navegador até você limpar os dados.</p>{message && <p role="alert">{message}</p>}{isLoaded && (isSignedIn ? <button className="builder-submit" disabled={uploading || !ready}>Publicar minha página grátis <ArrowRight size={18} /></button> : <button type="button" className="builder-submit" disabled={uploading || !ready} onClick={continueToAccount}>Continuar para publicar grátis <ArrowRight size={18} /></button>)}<Link href="/comprar?origem=criador" className="builder-pixel-link">Quero escolher um espaço pago no mapa <ArrowRight size={15} /></Link><small>O mapa pede um @ do Instagram e usa um cadastro separado; ainda não é possível adicionar pixels ao perfil gratuito já publicado.</small></section>
         </form>
-        <aside className="builder-preview"><div className="builder-preview-head"><span>PRÉVIA DA SUA PÁGINA</span><span><i /> AO VIVO</span></div><div className="builder-phone"><div className="builder-phone-top">1M <span>INFLUENCER</span></div><div className="builder-avatar">{draft.avatarUrl ? <img src={draft.avatarUrl} alt="Sua foto de perfil" /> : (draft.displayName.trim()[0]?.toUpperCase() || '✦')}</div><h2>{draft.displayName || 'Seu nome aqui'}</h2><span className="builder-handle">/{draft.handle || 'seunome'}</span><p>{draft.bio || 'Seu conteúdo, sua história e todos os seus links em um só lugar.'}</p><div className="builder-preview-links">{draft.tiktokUrl && <div><Music2 size={16} /> TikTok <ArrowRight size={15} /></div>}{(draft.primaryPlatform === 'instagram' || draft.instagramUrl) && <div>Instagram <ArrowRight size={15} /></div>}{draft.youtubeUrl && <div>YouTube <ArrowRight size={15} /></div>}{draft.portfolioUrl && <div>Meu portfólio <ArrowRight size={15} /></div>}{draft.websiteUrl && <div>Meu site <ArrowRight size={15} /></div>}{[0, 1].map(index => draft[`linkLabel${index}` as keyof Draft] && draft[`linkUrl${index}` as keyof Draft] ? <div key={index}>{draft[`linkLabel${index}` as keyof Draft]} <ArrowRight size={15} /></div> : null)}{!draft.tiktokUrl && !draft.instagramUrl && !draft.youtubeUrl && !draft.portfolioUrl && !draft.websiteUrl && draft.primaryPlatform !== 'instagram' && <div>Seus links aparecem aqui <ArrowRight size={15} /></div>}</div><div className="builder-preview-bottom">FEITO PARA CRIAR CONEXÕES</div></div><p><Check size={15} /> Prévia ilustrativa; seu endereço será confirmado na publicação.</p></aside>
+        <aside className="builder-preview" id="previa"><div className="builder-preview-head"><span>Prévia da sua página</span><span><i /> Atualiza ao preencher</span></div><div className="builder-phone"><div className="builder-phone-top"><Brand compact /></div><div className="builder-avatar">{draft.avatarUrl ? <img src={draft.avatarUrl} alt="Sua foto de perfil" /> : (draft.displayName.trim()[0]?.toUpperCase() || <UserRound size={34} aria-hidden="true" />)}</div><h2>{draft.displayName || 'Seu nome aqui'}</h2><span className="builder-handle">/{draft.handle || 'seunome'}</span><p>{draft.bio || 'Seu conteúdo, sua história e todos os seus links em um só lugar.'}</p><div className="builder-preview-links">{draft.tiktokUrl && <div><Music2 size={16} /> TikTok <ArrowRight size={15} /></div>}{(draft.primaryPlatform === 'instagram' || draft.instagramUrl) && <div>Instagram <ArrowRight size={15} /></div>}{draft.youtubeUrl && <div>YouTube <ArrowRight size={15} /></div>}{draft.portfolioUrl && <div>Meu portfólio <ArrowRight size={15} /></div>}{draft.websiteUrl && <div>Meu site <ArrowRight size={15} /></div>}{[0, 1].map(index => draft[`linkLabel${index}` as keyof Draft] && draft[`linkUrl${index}` as keyof Draft] ? <div key={index}>{draft[`linkLabel${index}` as keyof Draft]} <ArrowRight size={15} /></div> : null)}{!draft.tiktokUrl && !draft.instagramUrl && !draft.youtubeUrl && !draft.portfolioUrl && !draft.websiteUrl && draft.primaryPlatform !== 'instagram' && <div>Seus links aparecem aqui <ArrowRight size={15} /></div>}</div><div className="builder-preview-bottom">Feito para criar conexões</div></div><p><Check size={15} /> Prévia ilustrativa; seu endereço será confirmado na publicação.</p><a className="builder-preview-jump" href="#editar-perfil">Voltar aos meus dados <ArrowRight size={16} /></a></aside>
       </div>
     </div>
   </main>

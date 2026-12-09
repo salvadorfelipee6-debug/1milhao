@@ -300,8 +300,8 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
     <div className="space-y-5">
 
       {/* Info do bloco */}
-      <div className="flex items-center gap-4 rounded-2xl border border-white/8 bg-dark-2 p-4">
-        <div className="w-24 shrink-0 overflow-hidden rounded-xl border border-white/8 bg-dark-3">
+      <div className="flex items-center gap-4 rounded-2xl border border-line bg-white p-4">
+        <div className="w-24 shrink-0 overflow-hidden rounded-xl border border-line bg-slate-100">
           <BlockPreview
             block={block}
             handle={block.instagramHandle}
@@ -310,11 +310,11 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
           />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-bold text-white">@{block.instagramHandle}</p>
-          <p className="text-xs text-white/65 mt-0.5">
+          <p className="font-bold text-ink">@{block.instagramHandle}</p>
+          <p className="text-xs text-muted mt-0.5">
             {block.pixelWidth}×{block.pixelHeight}px · {block.pixelCount.toLocaleString('pt-BR')} pixels
           </p>
-          <p className="text-xs text-white/55 mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             Posição: {block.pixelX},{block.pixelY} no mapa
           </p>
           {badges.length > 0 && (
@@ -324,7 +324,7 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
           )}
           <Link
             href={`/?highlight=${block.instagramHandle}`}
-            className="mt-2 inline-block rounded-lg border border-white/10 px-3 py-1 text-xs text-white/70 hover:text-white/80"
+            className="mt-2 inline-block rounded-lg border border-line px-3 py-1 text-xs text-muted hover:text-ink"
           >
             Ver no mapa ↗
           </Link>
@@ -332,18 +332,18 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
       </div>
 
       {/* Vitrine 1M — explica o conceito e conecta o formulário à página pública */}
-      <div className="rounded-2xl border border-gold/20 bg-gold/5 p-4">
-        <p className="text-xs font-bold text-gold mb-1">✨ Sua Vitrine 1M</p>
-        <p className="text-[11px] leading-relaxed text-white/65 mb-3">
+      <div className="rounded-2xl border border-cobalt/20 bg-cobalt/5 p-4">
+        <p className="text-xs font-bold text-cobalt mb-1">✨ Sua Vitrine 1M</p>
+        <p className="text-[11px] leading-relaxed text-muted mb-3">
           Tudo que você preenche aqui embaixo aparece nessa mini página — o seu "cartão de visitas" tipo Linktree — que abre quando alguém clica no link da sua bio.
         </p>
         <div className="flex items-center gap-2">
-          <code className="flex-1 rounded-lg bg-white/5 px-3 py-2 text-xs text-white/70 truncate">
+          <code className="flex-1 rounded-lg bg-ink/5 px-3 py-2 text-xs text-muted truncate">
             {profileUrl}
           </code>
           <button
             onClick={() => navigator.clipboard.writeText(profileUrl)}
-            className="shrink-0 rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 hover:text-white transition-colors"
+            className="shrink-0 rounded-lg border border-line px-3 py-2 text-xs text-muted hover:text-ink transition-colors"
           >
             copiar
           </button>
@@ -352,7 +352,7 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
           <button
             onClick={() => setPreviewOpen(true)}
             className="rounded-lg py-2 text-xs font-bold transition-all"
-            style={{ background: 'rgba(255,215,0,0.15)', border: '0.5px solid rgba(255,215,0,0.3)', color: '#FFD700' }}
+            style={{ background: 'rgba(255,215,0,0.15)', border: '0.5px solid rgba(255,215,0,0.3)', color: '#2544d8' }}
           >
             👁 Ver prévia ao vivo
           </button>
@@ -360,7 +360,7 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg border border-white/10 py-2 text-center text-xs text-white/70 hover:text-white/80"
+            className="rounded-lg border border-line py-2 text-center text-xs text-muted hover:text-ink"
           >
             Abrir página real ↗
           </a>
@@ -375,28 +375,28 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
         <button
           onClick={() => setTab('propostas')}
           className="animate-glow-pulse flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition-transform hover:-translate-y-0.5"
-          style={{ background: 'var(--grad-gold)' }}
+          style={{ background: '#2544d8' }}
         >
-          <span className="text-sm font-bold text-[#111]">
+          <span className="text-sm font-bold text-white">
             💼 {proposals.filter(p => p.status === 'sent').length === 1
               ? 'Você tem 1 proposta nova de marca!'
               : `Você tem ${proposals.filter(p => p.status === 'sent').length} propostas novas de marcas!`}
           </span>
-          <span className="text-[#111]/70">Ver agora →</span>
+          <span className="text-white/70">Ver agora →</span>
         </button>
       )}
 
       {/* Tabs */}
-      <div className="flex gap-1 rounded-xl border border-white/8 bg-dark-2 p-1">
+      <div className="flex gap-1 rounded-xl border border-line bg-white p-1">
         {(['perfil', 'redes', 'links', 'ugc', 'propostas', 'estatisticas', 'indicacao'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)}
             className={`relative flex-1 rounded-lg py-2 text-xs font-semibold capitalize transition-all ${
-              tab === t ? 'bg-white/10 text-white' : 'text-white/65 hover:text-white/60'
+              tab === t ? 'bg-ink/10 text-ink' : 'text-muted hover:text-muted'
             }`}
           >
             {t === 'perfil' ? 'Perfil' : t === 'redes' ? 'Redes' : t === 'links' ? 'Links' : t === 'ugc' ? '🎬' : t === 'propostas' ? '💼' : t === 'estatisticas' ? '📊' : '🎁'}
             {t === 'propostas' && proposals.filter(p => p.status === 'sent').length > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[9px] font-bold text-[#111]">
+              <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-cobalt text-[9px] font-bold text-white">
                 {proposals.filter(p => p.status === 'sent').length}
               </span>
             )}
@@ -409,46 +409,46 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-white/70">Nome de exibição</label>
+              <label className="mb-1 block text-xs font-semibold text-muted">Nome de exibição</label>
               <input type="text" value={form.displayName}
                 onChange={e => setField('displayName', e.target.value)}
-                className="input-dark" />
+                className="input-field" />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-white/70">Nicho</label>
-              <select value={form.niche} onChange={e => setField('niche', e.target.value)} className="select-dark">
+              <label className="mb-1 block text-xs font-semibold text-muted">Nicho</label>
+              <select value={form.niche} onChange={e => setField('niche', e.target.value)} className="select-field">
                 {NICHE_OPTIONS.map(([k, v]) => (
                   <option key={k} value={k}>{NICHE_EMOJI[k as keyof typeof NICHE_EMOJI]} {v}</option>
                 ))}
               </select>
-              <p className="mt-1 text-[10px] text-white/45">Define sua cor no mapa e seu ranking por categoria</p>
+              <p className="mt-1 text-xs text-muted">Define sua cor no mapa e seu ranking por categoria</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-white/70">Cidade</label>
+              <label className="mb-1 block text-xs font-semibold text-muted">Cidade</label>
               <CityAutocomplete value={form.city} onChange={v => setField('city', v)} />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-white/70">Seguidores</label>
+              <label className="mb-1 block text-xs font-semibold text-muted">Seguidores</label>
               <input type="text" value={form.followers}
                 onChange={e => setField('followers', e.target.value)}
-                placeholder="ex: 50k" className="input-dark" />
+                placeholder="ex: 50k" className="input-field" />
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-white/70">
+            <label className="mb-1 block text-xs font-semibold text-muted">
               Bio curta <span className="font-normal opacity-50">({form.bio.length}/120)</span>
             </label>
             <textarea value={form.bio} onChange={e => setField('bio', e.target.value)}
-              maxLength={120} rows={2} className="input-dark resize-none" />
+              maxLength={120} rows={2} className="input-field resize-none" />
           </div>
           <ImageUpload value={form.avatarUrl} onChange={v => setField('avatarUrl', v)} onUploadingChange={setAvatarUploading} />
           <div>
-            <label className="mb-1 block text-xs font-semibold text-white/70">Vídeo de apresentação</label>
+            <label className="mb-1 block text-xs font-semibold text-muted">Vídeo de apresentação</label>
             <input type="url" value={form.videoUrl}
               onChange={e => setField('videoUrl', e.target.value)}
-              placeholder="YouTube, Reels, TikTok..." className="input-dark" />
+              placeholder="YouTube, Reels, TikTok..." className="input-field" />
           </div>
         </div>
       )}
@@ -456,22 +456,22 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
       {/* Tab: Redes */}
       {tab === 'redes' && (
         <div className="space-y-3">
-          <div className="rounded-xl border border-gold/20 bg-gold/5 p-3 mb-1">
-            <p className="text-xs font-bold text-gold mb-0.5">💰 WhatsApp para receber propostas</p>
-            <p className="text-[11px] text-white/65">Marcas clicam em "Anunciar" e vão direto para cá.</p>
-            <div className="flex overflow-hidden rounded-xl border border-white/10 mt-2 focus-within:border-gold/40">
-              <span className="flex items-center bg-white/4 px-3 text-sm">📱</span>
+          <div className="rounded-xl border border-cobalt/20 bg-cobalt/5 p-3 mb-1">
+            <p className="text-xs font-bold text-cobalt mb-0.5">💰 WhatsApp para receber propostas</p>
+            <p className="text-[11px] text-muted">Marcas clicam em "Anunciar" e vão direto para cá.</p>
+            <div className="flex overflow-hidden rounded-xl border border-line mt-2 focus-within:border-cobalt/40">
+              <span className="flex items-center bg-ink/4 px-3 text-sm">📱</span>
               <input type="tel" value={form.whatsappUrl}
                 onChange={e => setField('whatsappUrl', e.target.value)}
-                placeholder="(11) 99999-9999" className="flex-1 bg-transparent px-3 py-2.5 text-sm text-white placeholder-white/35 outline-none" />
+                placeholder="(11) 99999-9999" className="flex-1 bg-transparent px-3 py-2.5 text-sm text-ink placeholder-muted outline-none" />
             </div>
           </div>
           {([
             { key: 'youtubeUrl',  label: 'YouTube',    color: '#ff0000', placeholder: 'https://youtube.com/@seucanal',
               icon: <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> },
-            { key: 'tiktokUrl',   label: 'TikTok',     color: '#ffffff', placeholder: 'https://tiktok.com/@seuarroba',
+            { key: 'tiktokUrl',   label: 'TikTok',     color: '#161b26', placeholder: 'https://tiktok.com/@seuarroba',
               icon: <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.2 8.2 0 0 0 4.79 1.52V6.75a4.85 4.85 0 0 1-1.02-.06z"/></svg> },
-            { key: 'twitterUrl',  label: 'X / Twitter', color: '#ffffff', placeholder: 'https://x.com/seuarroba',
+            { key: 'twitterUrl',  label: 'X / Twitter', color: '#161b26', placeholder: 'https://x.com/seuarroba',
               icon: <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
             { key: 'facebookUrl', label: 'Facebook',   color: '#1877f2', placeholder: 'https://facebook.com/suapagina',
               icon: <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> },
@@ -482,14 +482,14 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
             { key: 'spotifyUrl',  label: 'Spotify',    color: '#1ed760', placeholder: 'https://open.spotify.com/...',
               icon: <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> },
           ] as const).map(s => (
-            <div key={s.key} className="flex overflow-hidden rounded-xl border border-white/8 focus-within:border-white/20">
+            <div key={s.key} className="flex overflow-hidden rounded-xl border border-line focus-within:border-line">
               <span className="flex w-9 items-center justify-center shrink-0" style={{ background: s.color + '22', color: s.color }}>
                 {s.icon}
               </span>
               <input type="url" value={(form as any)[s.key] || ''}
                 onChange={e => setField(s.key as any, e.target.value)}
                 placeholder={s.placeholder}
-                className="flex-1 bg-transparent px-3 py-2.5 text-xs text-white placeholder-white/35 outline-none" />
+                className="flex-1 bg-transparent px-3 py-2.5 text-xs text-ink placeholder-muted outline-none" />
             </div>
           ))}
         </div>
@@ -498,28 +498,28 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
       {/* Tab: Links */}
       {tab === 'links' && (
         <div className="space-y-3">
-          <p className="text-xs text-white/65">Adicione links livres — loja, curso, mídia kit, portfólio...</p>
+          <p className="text-xs text-muted">Adicione links livres — loja, curso, mídia kit, portfólio...</p>
           {customLinks.map((link, i) => (
             <div key={i} className="flex gap-2 items-center">
               <input type="text" value={link.emoji ?? '🔗'}
                 onChange={e => updateCustomLink(i, 'emoji', e.target.value)}
-                className="w-10 rounded-lg border border-white/8 bg-transparent px-2 py-2.5 text-center text-sm text-white outline-none focus:border-white/20"
+                className="w-10 rounded-lg border border-line bg-transparent px-2 py-2.5 text-center text-sm text-ink outline-none focus:border-line"
                 maxLength={2} />
               <input type="text" value={link.label}
                 onChange={e => updateCustomLink(i, 'label', e.target.value)}
                 placeholder="Nome do link"
-                className="flex-1 rounded-lg border border-white/8 bg-transparent px-2.5 py-2.5 text-xs text-white placeholder-white/35 outline-none focus:border-white/20" />
+                className="flex-1 rounded-lg border border-line bg-transparent px-2.5 py-2.5 text-xs text-ink placeholder-muted outline-none focus:border-line" />
               <input type="url" value={link.url}
                 onChange={e => updateCustomLink(i, 'url', e.target.value)}
                 placeholder="https://..."
-                className="flex-1 rounded-lg border border-white/8 bg-transparent px-2.5 py-2.5 text-xs text-white placeholder-white/35 outline-none focus:border-white/20" />
+                className="flex-1 rounded-lg border border-line bg-transparent px-2.5 py-2.5 text-xs text-ink placeholder-muted outline-none focus:border-line" />
               <button type="button" onClick={() => removeCustomLink(i)}
-                className="text-white/55 hover:text-red-400 text-sm px-1">✕</button>
+                className="text-muted hover:text-red-700 text-sm px-1">✕</button>
             </div>
           ))}
           {customLinks.length < 6 && (
             <button type="button" onClick={addCustomLink}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/15 py-3 text-xs text-white/55 hover:border-white/30 hover:text-white/70 transition-all">
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-line py-3 text-xs text-muted hover:border-line hover:text-muted transition-all">
               + Adicionar link
             </button>
           )}
@@ -533,77 +533,77 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
             type="button"
             onClick={() => setIsUgc(v => !v)}
             className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all ${
-              isUgc ? 'border-violet-400/40 bg-violet-500/10' : 'border-white/8 bg-white/2 hover:border-white/15'
+              isUgc ? 'border-violet-400/40 bg-violet-500/10' : 'border-line bg-ink/2 hover:border-line'
             }`}
           >
             <span className="mt-0.5 text-lg">🎬</span>
             <span className="flex-1">
-              <span className="block text-xs font-bold text-white">Sou criador(a) UGC</span>
-              <span className="mt-0.5 block text-[11px] leading-relaxed text-white/60">
+              <span className="block text-xs font-bold text-ink">Sou criador(a) UGC</span>
+              <span className="mt-0.5 block text-[11px] leading-relaxed text-muted">
                 Faço vídeo pra marca usar na própria página dela — não preciso ter seguidores.
                 Ativa o badge, portfólio de vídeos e tabela de preços no seu perfil público.
               </span>
             </span>
-            <span className={`mt-0.5 flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${isUgc ? 'bg-violet-500' : 'bg-white/15'}`}>
+            <span className={`mt-0.5 flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${isUgc ? 'bg-violet-500' : 'bg-ink/15'}`}>
               <span className={`h-4 w-4 rounded-full bg-white transition-transform ${isUgc ? 'translate-x-4' : 'translate-x-0'}`} />
             </span>
           </button>
 
           {isUgc && (
             <>
-              <div className="rounded-xl border border-white/8 bg-white/2 p-3 space-y-2">
+              <div className="rounded-xl border border-line bg-ink/2 p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold uppercase tracking-widest text-violet-300">
+                  <label className="text-xs font-semibold uppercase tracking-normal text-violet-700">
                     Portfólio de vídeos
                   </label>
-                  <span className="text-[10px] text-white/50">{ugcPortfolio.length}/6</span>
+                  <span className="text-xs text-muted">{ugcPortfolio.length}/6</span>
                 </div>
-                <p className="text-[11px] text-white/60">Links de vídeos prontos — a marca assiste antes de te chamar.</p>
+                <p className="text-[11px] text-muted">Links de vídeos prontos — a marca assiste antes de te chamar.</p>
                 {ugcPortfolio.map((item, i) => (
                   <div key={i} className="flex gap-2 items-center">
                     <input type="text" value={item.label}
                       onChange={e => updatePortfolioItem(i, 'label', e.target.value)}
                       placeholder="Ex: Unboxing Nike"
-                      className="w-32 shrink-0 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20" />
+                      className="w-32 shrink-0 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line" />
                     <input type="url" value={item.url}
                       onChange={e => updatePortfolioItem(i, 'url', e.target.value)}
                       placeholder="https://..."
-                      className="flex-1 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20" />
-                    <button type="button" onClick={() => removePortfolioItem(i)} className="text-white/55 hover:text-red-400 text-sm">✕</button>
+                      className="flex-1 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line" />
+                    <button type="button" onClick={() => removePortfolioItem(i)} className="text-muted hover:text-red-700 text-sm">✕</button>
                   </div>
                 ))}
                 {ugcPortfolio.length < 6 && (
                   <button type="button" onClick={addPortfolioItem}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-white/15 py-2 text-xs text-white/55 hover:border-white/30 hover:text-white/70 transition-all">
+                    className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-line py-2 text-xs text-muted hover:border-line hover:text-muted transition-all">
                     + Adicionar vídeo
                   </button>
                 )}
               </div>
 
-              <div className="rounded-xl border border-white/8 bg-white/2 p-3 space-y-2">
+              <div className="rounded-xl border border-line bg-ink/2 p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-semibold uppercase tracking-widest text-violet-300">
+                  <label className="text-xs font-semibold uppercase tracking-normal text-violet-700">
                     Tabela de preços
                   </label>
-                  <span className="text-[10px] text-white/50">{ugcRateCard.length}/6</span>
+                  <span className="text-xs text-muted">{ugcRateCard.length}/6</span>
                 </div>
-                <p className="text-[11px] text-white/60">Quanto cobra por entrega — economiza ida e volta com a marca.</p>
+                <p className="text-[11px] text-muted">Quanto cobra por entrega — economiza ida e volta com a marca.</p>
                 {ugcRateCard.map((item, i) => (
                   <div key={i} className="flex gap-2 items-center">
                     <input type="text" value={item.deliverable}
                       onChange={e => updateRateCardItem(i, 'deliverable', e.target.value)}
                       placeholder="Ex: Reels 15s"
-                      className="flex-1 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20" />
+                      className="flex-1 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line" />
                     <input type="text" value={item.price}
                       onChange={e => updateRateCardItem(i, 'price', e.target.value)}
                       placeholder="R$150"
-                      className="w-24 shrink-0 rounded-lg border border-white/8 bg-transparent px-2.5 py-2 text-xs text-white placeholder-white/35 outline-none focus:border-white/20" />
-                    <button type="button" onClick={() => removeRateCardItem(i)} className="text-white/55 hover:text-red-400 text-sm">✕</button>
+                      className="w-24 shrink-0 rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs text-ink placeholder-muted outline-none focus:border-line" />
+                    <button type="button" onClick={() => removeRateCardItem(i)} className="text-muted hover:text-red-700 text-sm">✕</button>
                   </div>
                 ))}
                 {ugcRateCard.length < 6 && (
                   <button type="button" onClick={addRateCardItem}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-white/15 py-2 text-xs text-white/55 hover:border-white/30 hover:text-white/70 transition-all">
+                    className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-line py-2 text-xs text-muted hover:border-line hover:text-muted transition-all">
                     + Adicionar item de preço
                   </button>
                 )}
@@ -616,60 +616,60 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
       {/* Tab: Propostas */}
       {tab === 'propostas' && (
         <div className="space-y-3">
-          <p className="text-xs text-white/65">Briefings de marcas que querem falar com você.</p>
+          <p className="text-xs text-muted">Briefings de marcas que querem falar com você.</p>
 
           {proposals.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/15 py-8 text-center">
-              <p className="text-sm text-white/65">Nenhuma proposta ainda.</p>
-              <p className="mt-1 text-xs text-white/45">Quando uma marca enviar um briefing, aparece aqui.</p>
+            <div className="rounded-xl border border-dashed border-line py-8 text-center">
+              <p className="text-sm text-muted">Nenhuma proposta ainda.</p>
+              <p className="mt-1 text-xs text-muted">Quando uma marca enviar um briefing, aparece aqui.</p>
             </div>
           ) : (
             proposals.map(p => (
-              <div key={p.id} className="rounded-xl border border-white/8 bg-dark-2 p-4">
+              <div key={p.id} className="rounded-xl border border-line bg-white p-4">
                 <div className="mb-2 flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-sm font-bold text-white">{p.companyName}</p>
-                    {p.segment && <p className="text-[11px] text-white/55">{p.segment}</p>}
+                    <p className="text-sm font-bold text-ink">{p.companyName}</p>
+                    {p.segment && <p className="text-[11px] text-muted">{p.segment}</p>}
                   </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
-                    p.status === 'accepted' ? 'bg-green-500/15 text-green-400'
-                    : p.status === 'declined' ? 'bg-red-500/15 text-red-400'
-                    : p.status === 'sent' ? 'bg-gold/15 text-gold'
-                    : 'bg-white/10 text-white/60'
+                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-normal ${
+                    p.status === 'accepted' ? 'bg-green-500/15 text-green-700'
+                    : p.status === 'declined' ? 'bg-red-500/15 text-red-700'
+                    : p.status === 'sent' ? 'bg-cobalt/15 text-cobalt'
+                    : 'bg-ink/10 text-muted'
                   }`}>
                     {p.status === 'accepted' ? 'Aceita' : p.status === 'declined' ? 'Recusada' : p.status === 'sent' ? 'Novo' : 'Lida'}
                   </span>
                 </div>
 
                 <div className="mb-2 flex flex-wrap gap-1.5 text-[11px]">
-                  {p.campaignType && <span className="rounded-lg bg-white/5 px-2 py-1 text-white/70">{p.campaignType}</span>}
-                  {p.budget       && <span className="rounded-lg bg-white/5 px-2 py-1 text-white/70">💰 {p.budget}</span>}
-                  {p.deadline     && <span className="rounded-lg bg-white/5 px-2 py-1 text-white/70">⏰ {p.deadline}</span>}
+                  {p.campaignType && <span className="rounded-lg bg-ink/5 px-2 py-1 text-muted">{p.campaignType}</span>}
+                  {p.budget       && <span className="rounded-lg bg-ink/5 px-2 py-1 text-muted">💰 {p.budget}</span>}
+                  {p.deadline     && <span className="rounded-lg bg-ink/5 px-2 py-1 text-muted">⏰ {p.deadline}</span>}
                 </div>
 
-                <p className="mb-3 text-xs leading-relaxed text-white/70">{p.message}</p>
+                <p className="mb-3 text-xs leading-relaxed text-muted">{p.message}</p>
 
                 {p.status === 'accepted' ? (
                   <div className="rounded-lg bg-green-500/10 border border-green-500/20 p-3 text-xs">
-                    <p className="mb-1 font-semibold text-green-400">Contato liberado</p>
-                    <p className="text-white/70">{p.contactName} · {p.contactEmail}</p>
-                    {p.contactWhatsapp && <p className="text-white/70">WhatsApp: {p.contactWhatsapp}</p>}
+                    <p className="mb-1 font-semibold text-green-700">Contato liberado</p>
+                    <p className="text-muted">{p.contactName} · {p.contactEmail}</p>
+                    {p.contactWhatsapp && <p className="text-muted">WhatsApp: {p.contactWhatsapp}</p>}
                   </div>
                 ) : p.status === 'declined' ? (
-                  <p className="text-xs text-white/45">Você recusou essa proposta.</p>
+                  <p className="text-xs text-muted">Você recusou essa proposta.</p>
                 ) : (
                   <div className="flex gap-2">
                     <button
                       onClick={() => respond(p.id, 'accepted')}
                       disabled={respondingId === p.id}
-                      className="flex-1 rounded-lg bg-green-500/15 py-2 text-xs font-bold text-green-400 hover:bg-green-500/25 disabled:opacity-50"
+                      className="flex-1 rounded-lg bg-green-500/15 py-2 text-xs font-bold text-green-700 hover:bg-green-500/25 disabled:opacity-50"
                     >
                       ✓ Aceitar
                     </button>
                     <button
                       onClick={() => respond(p.id, 'declined')}
                       disabled={respondingId === p.id}
-                      className="flex-1 rounded-lg bg-white/5 py-2 text-xs font-bold text-white/60 hover:bg-white/10 disabled:opacity-50"
+                      className="flex-1 rounded-lg bg-ink/5 py-2 text-xs font-bold text-muted hover:bg-ink/10 disabled:opacity-50"
                     >
                       ✕ Recusar
                     </button>
@@ -684,38 +684,38 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
       {/* Tab: Estatísticas */}
       {tab === 'estatisticas' && (
         <div className="space-y-4">
-          <p className="text-xs text-white/65">Últimos 7 dias — atualiza conforme as visitas acontecem.</p>
+          <p className="text-xs text-muted">Últimos 7 dias — atualiza conforme as visitas acontecem.</p>
 
           {stats.views === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/15 py-8 text-center">
-              <p className="text-sm text-white/65">Ainda sem dados.</p>
-              <p className="mt-1 text-xs text-white/45">Assim que alguém visitar seu perfil, as estatísticas aparecem aqui.</p>
+            <div className="rounded-xl border border-dashed border-line py-8 text-center">
+              <p className="text-sm text-muted">Ainda sem dados.</p>
+              <p className="mt-1 text-xs text-muted">Assim que alguém visitar seu perfil, as estatísticas aparecem aqui.</p>
             </div>
           ) : (
             <>
               <div className="grid grid-cols-3 gap-2">
-                <div className="rounded-xl bg-dark-2 border border-white/8 py-3 text-center">
-                  <p className="font-display text-2xl text-gold">{stats.views}</p>
-                  <p className="text-[10px] text-white/55">visitas</p>
+                <div className="rounded-xl bg-white border border-line py-3 text-center">
+                  <p className="font-display text-2xl text-cobalt">{stats.views}</p>
+                  <p className="text-xs text-muted">visitas</p>
                 </div>
-                <div className="rounded-xl bg-dark-2 border border-white/8 py-3 text-center">
-                  <p className="font-display text-2xl text-gold">{stats.advertiseClicks}</p>
-                  <p className="text-[10px] text-white/55">cliques em anunciar</p>
+                <div className="rounded-xl bg-white border border-line py-3 text-center">
+                  <p className="font-display text-2xl text-cobalt">{stats.advertiseClicks}</p>
+                  <p className="text-xs text-muted">cliques em anunciar</p>
                 </div>
-                <div className="rounded-xl bg-dark-2 border border-white/8 py-3 text-center">
-                  <p className="font-display text-2xl text-gold">{stats.shares}</p>
-                  <p className="text-[10px] text-white/55">compartilhamentos</p>
+                <div className="rounded-xl bg-white border border-line py-3 text-center">
+                  <p className="font-display text-2xl text-cobalt">{stats.shares}</p>
+                  <p className="text-xs text-muted">compartilhamentos</p>
                 </div>
               </div>
 
               {stats.socialClicks.length > 0 && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold text-white/70">Cliques por rede social</p>
+                  <p className="mb-2 text-xs font-semibold text-muted">Cliques por rede social</p>
                   <div className="space-y-1.5">
                     {stats.socialClicks.map(s => (
-                      <div key={s.key} className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-xs">
-                        <span className="text-white/70">{SOCIAL_LABELS[s.key] ?? s.key}</span>
-                        <span className="font-bold text-gold">{s.count}</span>
+                      <div key={s.key} className="flex items-center justify-between rounded-lg bg-ink/5 px-3 py-2 text-xs">
+                        <span className="text-muted">{SOCIAL_LABELS[s.key] ?? s.key}</span>
+                        <span className="font-bold text-cobalt">{s.count}</span>
                       </div>
                     ))}
                   </div>
@@ -724,12 +724,12 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
 
               {stats.customLinkClicks.length > 0 && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold text-white/70">Cliques por link</p>
+                  <p className="mb-2 text-xs font-semibold text-muted">Cliques por link</p>
                   <div className="space-y-1.5">
                     {stats.customLinkClicks.map(c => (
-                      <div key={c.index} className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-xs">
-                        <span className="text-white/70">{customLinks[c.index]?.label ?? `Link ${c.index + 1}`}</span>
-                        <span className="font-bold text-gold">{c.count}</span>
+                      <div key={c.index} className="flex items-center justify-between rounded-lg bg-ink/5 px-3 py-2 text-xs">
+                        <span className="text-muted">{customLinks[c.index]?.label ?? `Link ${c.index + 1}`}</span>
+                        <span className="font-bold text-cobalt">{c.count}</span>
                       </div>
                     ))}
                   </div>
@@ -743,47 +743,47 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
       {/* Tab: Indicação */}
       {tab === 'indicacao' && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-gold/20 bg-gold/5 p-4">
-            <p className="text-xs font-bold text-gold mb-1">🎁 Convide outros criadores</p>
-            <p className="text-[11px] leading-relaxed text-white/65">
+          <div className="rounded-xl border border-cobalt/20 bg-cobalt/5 p-4">
+            <p className="text-xs font-bold text-cobalt mb-1">🎁 Convide outros criadores</p>
+            <p className="text-[11px] leading-relaxed text-muted">
               Compartilhe esse link. A gente já está contando cliques e cadastros — quando a recompensa por indicação for definida, quem já apareceu aqui entra valendo.
             </p>
           </div>
 
           {!affiliate ? (
-            <p className="text-xs text-white/45">Carregando...</p>
+            <p className="text-xs text-muted">Carregando...</p>
           ) : (
             <>
               <div className="flex items-center gap-2">
-                <code className="flex-1 truncate rounded-lg bg-white/5 px-3 py-2 text-xs text-white/70">
+                <code className="flex-1 truncate rounded-lg bg-ink/5 px-3 py-2 text-xs text-muted">
                   {typeof window !== 'undefined' ? window.location.origin : ''}/comprar?ref={affiliate.refCode}
                 </code>
                 <button
                   onClick={() => navigator.clipboard.writeText(`${window.location.origin}/comprar?ref=${affiliate.refCode}`)}
-                  className="shrink-0 rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 hover:text-white transition-colors"
+                  className="shrink-0 rounded-lg border border-line px-3 py-2 text-xs text-muted hover:text-ink transition-colors"
                 >
                   copiar
                 </button>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl bg-dark-2 border border-white/8 py-3 text-center">
-                  <p className="font-display text-2xl text-gold">{affiliate.totalClicks}</p>
-                  <p className="text-[10px] text-white/55">cliques no link</p>
+                <div className="rounded-xl bg-white border border-line py-3 text-center">
+                  <p className="font-display text-2xl text-cobalt">{affiliate.totalClicks}</p>
+                  <p className="text-xs text-muted">cliques no link</p>
                 </div>
-                <div className="rounded-xl bg-dark-2 border border-white/8 py-3 text-center">
-                  <p className="font-display text-2xl text-gold">{affiliate.totalSignups}</p>
-                  <p className="text-[10px] text-white/55">cadastros iniciados</p>
+                <div className="rounded-xl bg-white border border-line py-3 text-center">
+                  <p className="font-display text-2xl text-cobalt">{affiliate.totalSignups}</p>
+                  <p className="text-xs text-muted">cadastros iniciados</p>
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-white/70">Chave PIX (pra quando a recompensa sair)</label>
+                <label className="mb-1 block text-xs font-semibold text-muted">Chave PIX (pra quando a recompensa sair)</label>
                 <div className="flex items-center gap-2">
                   <input type="text" value={pixKey} onChange={e => setPixKey(e.target.value)}
-                    placeholder="CPF, e-mail, telefone ou aleatória" className="input-dark" />
+                    placeholder="CPF, e-mail, telefone ou aleatória" className="input-field" />
                   <button onClick={savePixKey}
-                    className="shrink-0 rounded-lg border border-white/10 px-3 py-2.5 text-xs text-white/70 hover:text-white transition-colors">
+                    className="shrink-0 rounded-lg border border-line px-3 py-2.5 text-xs text-muted hover:text-ink transition-colors">
                     {pixSaved ? '✓ salvo' : 'salvar'}
                   </button>
                 </div>
@@ -795,7 +795,7 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
 
       {/* Erro */}
       {error && (
-        <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+        <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -805,15 +805,15 @@ export function PainelClient({ block, token, initialCustomLinks, initialUgcPortf
         onClick={handleSave}
         disabled={saving || avatarUploading}
         className="w-full rounded-2xl py-4 text-sm font-bold transition-all disabled:opacity-50"
-        style={{ background: saved ? '#22c55e' : '#FFD700', color: '#111' }}
+        style={{ background: saved ? '#22633e' : '#2544d8', color: '#ffffff' }}
       >
         {avatarUploading ? 'Aguardando foto...' : saving ? 'Salvando...' : saved ? '✓ Salvo com sucesso!' : 'Salvar alterações'}
       </button>
       {avatarUploading && (
-        <p className="text-center text-xs text-gold/80">Espera a foto terminar de enviar antes de salvar.</p>
+        <p className="text-center text-xs text-cobalt">Espera a foto terminar de enviar antes de salvar.</p>
       )}
 
-      <p className="text-center text-xs text-white/45">
+      <p className="text-center text-xs text-muted">
         Alterações aparecem no mapa em até 5 minutos.
       </p>
 

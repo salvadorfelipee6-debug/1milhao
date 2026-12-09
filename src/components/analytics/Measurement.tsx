@@ -22,7 +22,7 @@ export function Measurement() {
     if (pageEvent) trackFunnel(pageEvent)
   }, [pathname, choice])
   if (choice !== null) return null
-  return <aside aria-label="Preferências de medição" className="fixed bottom-4 left-4 right-4 z-[100] mx-auto max-w-xl rounded-2xl border border-white/15 bg-[#172c20] p-5 text-white shadow-2xl sm:left-auto sm:w-[430px]"><h2 className="text-sm font-bold">Ajude a melhorar a plataforma</h2><p className="mt-2 text-xs leading-relaxed text-white/75">Com sua autorização, contamos etapas de navegação e o canal de origem, sem guardar seu nome ou os links que você preenche. Sua escolha não impede o uso da plataforma.</p><div className="mt-4 flex flex-wrap items-center gap-2"><button type="button" onClick={() => setMeasurementAllowed(true)} className="rounded-lg bg-[#c5efcf] px-4 py-2 text-xs font-bold text-[#173824]">Aceitar medição</button><button type="button" onClick={() => setMeasurementAllowed(false)} className="rounded-lg border border-white/25 px-4 py-2 text-xs font-bold">Recusar</button><Link className="px-1 text-xs underline" href="/privacidade">Mais detalhes</Link></div></aside>
+  return <aside aria-label="Preferências de medição" className="consent-panel"><h2>Ajude a melhorar a plataforma</h2><p>Com sua autorização, contamos etapas de navegação e o canal de origem, sem guardar seu nome ou os links que você preenche. Sua escolha não impede o uso da plataforma.</p><div><button type="button" onClick={() => setMeasurementAllowed(true)}>Aceitar medição</button><button type="button" onClick={() => setMeasurementAllowed(false)}>Recusar</button><Link href="/privacidade">Mais detalhes</Link></div></aside>
 }
 
 export function MeasurementSettings() {

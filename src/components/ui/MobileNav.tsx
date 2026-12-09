@@ -28,12 +28,12 @@ export function MobileNav() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
-  if (pathname === '/' || pathname.startsWith('/ferramentas')) return null
+  if (!pathname.startsWith('/exemplos/')) return null
 
   return (
     <>
       {/* Navbar fixa no topo — só mobile */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 lg:hidden"
+      <nav className="archive-navigation fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 lg:hidden"
         style={{ background: 'rgba(10,10,10,0.95)', backdropFilter: 'blur(12px)', borderBottom: '0.5px solid rgba(255,255,255,0.07)' }}
       >
         <Link href="/" className="font-display text-base text-white">

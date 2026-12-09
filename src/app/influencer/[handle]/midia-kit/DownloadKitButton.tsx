@@ -238,7 +238,7 @@ export function DownloadKitButton({ data }: { data: KitData }) {
   }
 
   return (
-    <button onClick={download} disabled={generating} className="btn-gold w-full py-4 text-sm disabled:opacity-50">
+    <button onClick={download} disabled={generating} className="btn-primary w-full py-4 text-sm disabled:opacity-50">
       {generating ? 'Gerando imagem...' : '⬇️ Baixar mídia kit em imagem'}
     </button>
   )

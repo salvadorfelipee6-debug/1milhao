@@ -94,7 +94,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <ProfileTracking blockId={block.id} />
 
-      <main className="min-h-screen bg-dark">
+      <main className="min-h-screen bg-paper">
 
         {/* Background gradiente */}
         <div className="pointer-events-none fixed inset-0 z-0">
@@ -112,8 +112,8 @@ export default async function InfluencerProfilePage({ params }: Props) {
           <div className="relative -mt-11 mb-5 flex items-end justify-between px-2">
             <div className="relative animate-fade-up">
               <div
-                className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border-4 text-2xl font-bold text-white"
-                style={{ background: color, borderColor: '#0d0d0d', boxShadow: `0 8px 32px ${color}55` }}
+                className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border-4 text-2xl font-bold text-ink"
+                style={{ background: color, borderColor: '#ffffff' }}
               >
                 {block.avatarUrl
                   ? <img src={block.avatarUrl} alt="" className="h-full w-full object-cover" />
@@ -121,7 +121,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
               </div>
               {block.pixelCount > 0 && <div
                 className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 text-[11px] font-bold"
-                style={{ background: '#FFD700', borderColor: '#0d0d0d', color: '#111' }}
+                style={{ background: '#FFD700', borderColor: '#ffffff', color: '#111' }}
                 title="Espaço ativo no mapa"
               >
                 ✓
@@ -131,7 +131,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
             <div className="flex flex-col items-end gap-2 animate-fade-up" style={{ animationDelay: '80ms' }}>
               <div
                 className="rounded-xl px-3 py-1.5 text-xs font-semibold"
-                style={{ background: 'rgba(255,215,0,0.15)', border: '0.5px solid rgba(255,215,0,0.35)', color: '#FFD700' }}
+                style={{ background: 'rgba(255,215,0,0.15)', border: '0.5px solid rgba(255,215,0,0.35)', color: '#2544d8' }}
                 title="Sua Vitrine 1M — link na bio vitalício"
               >
                 ✦ Vitrine 1M
@@ -145,14 +145,14 @@ export default async function InfluencerProfilePage({ params }: Props) {
 
           {/* Nome + info */}
           <div className="mb-4 animate-fade-up" style={{ animationDelay: '120ms' }}>
-            <h1 className="text-2xl font-bold leading-tight text-white">{block.displayName}</h1>
+            <h1 className="text-2xl font-bold leading-tight text-ink">{block.displayName}</h1>
             <p className="text-sm font-semibold" style={{ color }}>{`@${block.instagramHandle}`}</p>
-            <p className="mt-1 text-xs text-white/65">
+            <p className="mt-1 text-xs text-muted">
               {nicheLabel}{block.city ? ` · ${block.city}` : ''}
             </p>
-            <p className="mt-1 text-xs text-white/55">Informações e redes declaradas pelo creator.</p>
+            <p className="mt-1 text-xs text-muted">Informações e redes declaradas pelo creator.</p>
             {isUgc && (
-              <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-violet-300">
+              <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-1 text-xs font-bold uppercase tracking-normal text-violet-700">
                 🎬 Criador UGC
               </span>
             )}
@@ -166,33 +166,33 @@ export default async function InfluencerProfilePage({ params }: Props) {
           {/* Stats */}
           <div className="mb-4 grid grid-cols-3 gap-2 animate-fade-up" style={{ animationDelay: '160ms' }}>
             {block.followers && (
-              <div className="rounded-xl py-2.5 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
-                <p className="text-sm font-bold" style={{ color: '#FFD700' }}>{block.followers}</p>
-                <p className="text-[10px] uppercase tracking-wide text-white/55">seguidores</p>
+              <div className="rounded-xl py-2.5 text-center" style={{ background: '#edf0ff' }}>
+                <p className="text-sm font-bold" style={{ color: '#2544d8' }}>{block.followers}</p>
+                <p className="text-xs uppercase tracking-normal text-muted">seguidores</p>
               </div>
             )}
-            {block.pixelCount > 0 && <div className="rounded-xl py-2.5 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
-              <p className="text-sm font-bold" style={{ color: '#FFD700' }}>{block.pixelCount.toLocaleString('pt-BR')}</p>
-              <p className="text-[10px] uppercase tracking-wide text-white/55">pixels</p>
+            {block.pixelCount > 0 && <div className="rounded-xl py-2.5 text-center" style={{ background: '#edf0ff' }}>
+              <p className="text-sm font-bold" style={{ color: '#2544d8' }}>{block.pixelCount.toLocaleString('pt-BR')}</p>
+              <p className="text-xs uppercase tracking-normal text-muted">pixels</p>
             </div>}
-            {block.pixelCount > 0 && <div className="rounded-xl py-2.5 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
-              <p className="text-sm font-bold text-white/70">{block.pixelWidth}×{block.pixelHeight}</p>
-              <p className="text-[10px] uppercase tracking-wide text-white/55">tamanho</p>
+            {block.pixelCount > 0 && <div className="rounded-xl py-2.5 text-center" style={{ background: '#edf0ff' }}>
+              <p className="text-sm font-bold text-muted">{block.pixelWidth}×{block.pixelHeight}</p>
+              <p className="text-xs uppercase tracking-normal text-muted">tamanho</p>
             </div>}
           </div>
 
           {/* Bio */}
           {block.bio && (
-            <p className="mb-5 text-sm leading-relaxed text-white/70 animate-fade-up" style={{ animationDelay: '180ms' }}>{block.bio}</p>
+            <p className="mb-5 text-sm leading-relaxed text-muted animate-fade-up" style={{ animationDelay: '180ms' }}>{block.bio}</p>
           )}
 
           {/* Portfólio UGC — a marca vê o trabalho antes de decidir */}
           {isUgc && ugcPortfolio.length > 0 && (
             <div className="mb-4">
-              <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50">
-                <span className="h-px flex-1 bg-white/10" />
+              <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-normal text-muted">
+                <span className="h-px flex-1 bg-ink/10" />
                 Portfólio
-                <span className="h-px flex-1 bg-white/10" />
+                <span className="h-px flex-1 bg-ink/10" />
               </p>
               <div className="space-y-2">
                 {ugcPortfolio.map((item, i) => (
@@ -203,7 +203,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
                     rel="noopener noreferrer"
                     data-track={`ugc_portfolio:${i}`}
                     className="flex w-full items-center gap-3 rounded-xl px-4 py-3 transition-all hover:-translate-y-0.5"
-                    style={{ background: 'rgba(131,58,180,0.08)', border: '0.5px solid rgba(131,58,180,0.25)', color: '#fff' }}
+                    style={{ background: 'rgba(131,58,180,0.08)', border: '0.5px solid rgba(131,58,180,0.25)', color: '#161b26' }}
                   >
                     <span
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs"
@@ -212,7 +212,7 @@ export default async function InfluencerProfilePage({ params }: Props) {
                       ▶
                     </span>
                     <span className="flex-1 text-sm font-semibold">{item.label}</span>
-                    <span className="text-xs text-white/55">assistir ↗</span>
+                    <span className="text-xs text-muted">assistir ↗</span>
                   </a>
                 ))}
               </div>
@@ -222,24 +222,24 @@ export default async function InfluencerProfilePage({ params }: Props) {
           {/* Tabela de preços UGC */}
           {isUgc && ugcRateCard.length > 0 && (
             <div className="mb-5">
-              <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50">
-                <span className="h-px flex-1 bg-white/10" />
+              <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-normal text-muted">
+                <span className="h-px flex-1 bg-ink/10" />
                 Tabela de preços
-                <span className="h-px flex-1 bg-white/10" />
+                <span className="h-px flex-1 bg-ink/10" />
               </p>
-              <div className="overflow-hidden rounded-xl border border-white/10">
+              <div className="overflow-hidden rounded-xl border border-line">
                 {ugcRateCard.map((item, i) => (
                   <div
                     key={i}
-                    className={`flex items-center justify-between px-4 py-2.5 text-sm ${i > 0 ? 'border-t border-white/8' : ''}`}
+                    className={`flex items-center justify-between px-4 py-2.5 text-sm ${i > 0 ? 'border-t border-line' : ''}`}
                     style={{ background: i % 2 === 0 ? 'rgba(255,255,255,0.03)' : 'transparent' }}
                   >
-                    <span className="text-white/75">{item.deliverable}</span>
-                    <span className="font-bold text-gold">{item.price}</span>
+                    <span className="text-muted">{item.deliverable}</span>
+                    <span className="font-bold text-cobalt">{item.price}</span>
                   </div>
                 ))}
               </div>
-              <p className="mt-1.5 text-[10px] text-white/45">Valores de referência — combine os detalhes direto com o criador.</p>
+              <p className="mt-1.5 text-xs text-muted">Valores de referência — combine os detalhes direto com o criador.</p>
             </div>
           )}
 
@@ -250,8 +250,8 @@ export default async function InfluencerProfilePage({ params }: Props) {
             target="_blank"
             rel="noopener noreferrer"
             data-track="social:instagramUrl"
-            className="mb-3 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
-            style={{ background: 'linear-gradient(45deg,#833AB4,#E1306C 60%,#F77737)' }}
+            className="mb-3 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+            style={{ background: '#2544d8', color: '#ffffff' }}
           >
             <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             Seguir @{block.instagramHandle}
@@ -259,10 +259,10 @@ export default async function InfluencerProfilePage({ params }: Props) {
 
           {/* Para marcas — secundário: Anunciar + Briefing */}
           <div className="mb-3">
-            <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50">
-              <span className="h-px flex-1 bg-white/10" />
+            <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-normal text-muted">
+              <span className="h-px flex-1 bg-ink/10" />
               É uma marca?
-              <span className="h-px flex-1 bg-white/10" />
+              <span className="h-px flex-1 bg-ink/10" />
             </p>
             <div className="grid grid-cols-2 gap-2">
               {advertiseUrl && <a
@@ -270,8 +270,8 @@ export default async function InfluencerProfilePage({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="advertise_click"
-                className="flex items-center justify-center gap-1.5 rounded-xl py-3 text-xs font-bold transition-all hover:border-gold/30"
-                style={{ background: 'rgba(255,215,0,0.06)', border: '0.5px solid rgba(255,215,0,0.25)', color: '#FFD700' }}
+                className="flex items-center justify-center gap-1.5 rounded-xl py-3 text-xs font-bold transition-all hover:border-cobalt/30"
+                style={{ background: 'rgba(255,215,0,0.06)', border: '0.5px solid rgba(255,215,0,0.25)', color: '#2544d8' }}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                 {whatsappUrl ? 'WhatsApp' : 'Anunciar'}
@@ -279,17 +279,17 @@ export default async function InfluencerProfilePage({ params }: Props) {
               <SendBriefingButton
                 blockId={block.id}
                 instagramHandle={block.instagramHandle}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/4 py-3 text-xs font-bold text-white/75 transition-all hover:border-white/20"
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-line bg-ink/4 py-3 text-xs font-bold text-muted transition-all hover:border-line"
               />
             </div>
           </div>
 
           {/* Redes sociais — selos sólidos na cor oficial de cada app */}
           <div className="mb-3">
-            <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50">
-              <span className="h-px flex-1 bg-white/10" />
+            <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-normal text-muted">
+              <span className="h-px flex-1 bg-ink/10" />
               Redes sociais
-              <span className="h-px flex-1 bg-white/10" />
+              <span className="h-px flex-1 bg-ink/10" />
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               {activeSocials.map((s, i) => (
@@ -315,13 +315,13 @@ export default async function InfluencerProfilePage({ params }: Props) {
           </div>
 
           {/* Links personalizados */}
-          {block.websiteUrl && <a href={block.websiteUrl} target="_blank" rel="noopener noreferrer" className="mb-3 flex w-full items-center justify-center rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-white">Acessar meu site</a>}
+          {block.websiteUrl && <a href={block.websiteUrl} target="_blank" rel="noopener noreferrer" className="mb-3 flex w-full items-center justify-center rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink">Acessar meu site</a>}
           {customLinks.length > 0 && (
             <div className="mb-3 space-y-2">
-              <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50">
-                <span className="h-px flex-1 bg-white/10" />
+              <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-normal text-muted">
+                <span className="h-px flex-1 bg-ink/10" />
                 Links
-                <span className="h-px flex-1 bg-white/10" />
+                <span className="h-px flex-1 bg-ink/10" />
               </p>
               {customLinks.map((link, i) => (
                 <a
@@ -331,11 +331,11 @@ export default async function InfluencerProfilePage({ params }: Props) {
                   rel="noopener noreferrer"
                   data-track={`custom_link:${i}`}
                   className="flex w-full items-center gap-3 rounded-xl px-4 py-3 transition-all hover:-translate-y-0.5 hover:opacity-90"
-                  style={{ background: 'rgba(255,255,255,0.05)', border: '0.5px solid rgba(255,255,255,0.12)', color: '#fff' }}
+                  style={{ background: '#edf0ff', border: '0.5px solid rgba(255,255,255,0.12)', color: '#161b26' }}
                 >
                   {link.emoji && <span className="text-lg">{link.emoji}</span>}
                   <span className="flex-1 text-sm font-semibold">{link.label}</span>
-                  <span className="text-xs text-white/55">↗</span>
+                  <span className="text-xs text-muted">↗</span>
                 </a>
               ))}
             </div>
@@ -344,49 +344,49 @@ export default async function InfluencerProfilePage({ params }: Props) {
           {/* Card do mapa */}
           {block.pixelCount > 0 && <Link
             href={`/?highlight=${block.instagramHandle}`}
-            className="mb-6 mt-1 flex items-center gap-3 rounded-xl px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-gold/30"
+            className="mb-6 mt-1 flex items-center gap-3 rounded-xl px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-cobalt/30"
             style={{ background: 'rgba(255,215,0,0.06)', border: '0.5px solid rgba(255,215,0,0.2)' }}
           >
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xs font-bold"
               style={{ background: color + '33', border: `1px solid ${color}`, color }}
             >
               {block.pixelWidth}×{block.pixelHeight}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-gold">Espaço permanente no mapa</p>
-              <p className="text-[10px] text-white/55">1 Milhão de Influencer · ver meu bloco →</p>
+              <p className="text-xs font-semibold text-cobalt">Espaço permanente no mapa</p>
+              <p className="text-xs text-muted">1 Milhão de Influencer · ver meu bloco →</p>
             </div>
-            <span className="text-white/40">→</span>
+            <span className="text-muted">→</span>
           </Link>}
 
           {/* Mídia kit */}
           <Link
             href={`/influencer/${block.instagramHandle}/midia-kit`}
-            className="mb-6 flex items-center gap-3 rounded-xl px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-white/20"
-            style={{ background: 'rgba(255,255,255,0.04)', border: '0.5px solid rgba(255,255,255,0.1)' }}
+            className="mb-6 flex items-center gap-3 rounded-xl px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-line"
+            style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid #d5dbea' }}
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" style={{ background: 'rgba(255,255,255,0.06)' }}>
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base" style={{ background: '#ffffff' }}>
               📋
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-white/80">Mídia kit pronto pra marcas</p>
-              <p className="text-[10px] text-white/50">Números, redes e contato num pager só · ver e baixar →</p>
+              <p className="text-xs font-semibold text-ink">Mídia kit pronto pra marcas</p>
+              <p className="text-xs text-muted">Números, redes e contato num pager só · ver e baixar →</p>
             </div>
-            <span className="text-white/40">→</span>
+            <span className="text-muted">→</span>
           </Link>
 
           {/* Footer */}
           <div className="text-center">
-            <p className="text-[11px] text-white/45">
+            <p className="text-[11px] text-muted">
               Powered by{' '}
-              <Link href="/" className="text-gold/50 hover:text-gold/80">
+              <Link href="/" className="text-cobalt hover:text-cobalt">
                 1 Milhão de Influencer
               </Link>
             </p>
-            <p className="mt-2 text-[10px] text-white/40">
+            <p className="mt-2 text-xs text-muted">
               Quer uma Vitrine 1M como essa?{' '}
-              <Link href="/meu-perfil" className="underline hover:text-white/65">
+              <Link href="/meu-perfil" className="underline hover:text-muted">
                 Crie seu perfil gratuito →
               </Link>
             </p>

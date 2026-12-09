@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
+import { Clapperboard, MapPin, Search, X } from 'lucide-react'
 import { NICHE_LABELS } from '@/types'
 import type { PublicBlock } from '@/lib/db/blocks'
 import { SendBriefingButton } from '@/components/proposals/SendBriefingButton'
@@ -122,15 +123,15 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
     <div className="space-y-6">
 
       {/* Painel de filtros */}
-      <div className="rounded-2xl border border-white/8 bg-dark-2 p-5 space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-widest text-white/55">
+      <div className="rounded-2xl border border-line bg-white p-5 space-y-4">
+        <p className="text-xs font-semibold uppercase tracking-normal text-muted">
           Filtre o influencer ideal
         </p>
 
         {/* Busca + cidade */}
         <form onSubmit={handleSearch} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="sm:col-span-2 flex overflow-hidden rounded-xl border border-white/10 focus-within:border-white/20">
-            <span className="flex items-center pl-3 text-white/55">
+          <div className="sm:col-span-2 flex overflow-hidden rounded-xl border border-line focus-within:border-line">
+            <span className="flex items-center pl-3 text-muted">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             </span>
             <input
@@ -138,18 +139,18 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
               value={keyword}
               onChange={e => setKeyword(e.target.value)}
               placeholder="Busque por @, nome, palavra-chave na bio..."
-              className="flex-1 bg-transparent px-3 py-3 text-sm text-white placeholder-white/40 outline-none"
+              className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-ink placeholder-muted outline-none"
             />
           </div>
-          <div className="flex gap-2">
+          <div className="flex min-w-0 gap-2">
             <input
               type="text"
               value={city}
               onChange={e => setCity(e.target.value)}
               placeholder="Cidade..."
-              className="flex-1 rounded-xl border border-white/10 bg-transparent px-3 py-3 text-sm text-white placeholder-white/40 outline-none focus:border-white/20"
+              className="min-w-0 flex-1 rounded-xl border border-line bg-transparent px-3 py-3 text-sm text-ink placeholder-muted outline-none focus:border-line"
             />
-            <button type="submit" className="btn-gold px-4 text-sm shrink-0">
+            <button type="submit" className="btn-primary px-4 text-sm shrink-0">
               Buscar
             </button>
           </div>
@@ -157,18 +158,18 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
 
         {/* Nicho */}
         <div>
-          <p className="mb-2 text-[10px] uppercase tracking-widest text-white/50">Nicho</p>
+          <p className="mb-2 text-xs uppercase tracking-normal text-muted">Nicho</p>
           <div className="flex flex-wrap gap-2">
             {NICHES.map(n => (
               <button
                 key={n.key}
-                onClick={() => handleNiche(n.key)}
+                aria-pressed={niche === n.key} onClick={() => handleNiche(n.key)}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
                   niche === n.key
-                    ? 'text-dark'
-                    : 'border border-white/10 text-white/65 hover:border-white/20 hover:text-white/70'
+                    ? 'text-white'
+                    : 'border border-line text-muted hover:border-line hover:text-muted'
                 }`}
-                style={niche === n.key ? { background: n.key ? NICHE_COLORS[n.key] : '#FFD700' } : {}}
+                style={niche === n.key ? { background: '#2544d8' } : {}}
               >
                 {n.label}
               </button>
@@ -178,7 +179,7 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
 
         {/* Tamanho */}
         <div>
-          <p className="mb-2 text-[10px] uppercase tracking-widest text-white/50">Tamanho do bloco</p>
+          <p className="mb-2 text-xs uppercase tracking-normal text-muted">Tamanho do bloco</p>
           <div className="flex flex-wrap gap-2">
             {SIZE_FILTERS.map(s => (
               <button
@@ -186,8 +187,8 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
                 onClick={() => handleSize(s.min)}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
                   minPixels === s.min
-                    ? 'bg-gold text-dark'
-                    : 'border border-white/10 text-white/65 hover:border-white/20 hover:text-white/70'
+                    ? 'bg-cobalt text-white'
+                    : 'border border-line text-muted hover:border-line hover:text-muted'
                 }`}
               >
                 {s.label}
@@ -198,45 +199,45 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
 
         {/* Criadores UGC */}
         <div>
-          <p className="mb-2 text-[10px] uppercase tracking-widest text-white/50">Tipo de criador</p>
+          <p className="mb-2 text-xs uppercase tracking-normal text-muted">Tipo de criador</p>
           <button
             onClick={handleUgcToggle}
             className={`flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
               ugcOnly
-                ? 'border border-violet-400/40 bg-violet-500/15 text-violet-300'
-                : 'border border-white/10 text-white/65 hover:border-white/20 hover:text-white/70'
+                ? 'border border-violet-400/40 bg-violet-500/15 text-violet-700'
+                : 'border border-line text-muted hover:border-line hover:text-muted'
             }`}
           >
-            🎬 Só criadores UGC
+            <Clapperboard size={14} aria-hidden="true" /> Só criadores UGC
           </button>
-          <p className="mt-1.5 text-[10px] text-white/45">
+          <p className="mt-1.5 text-xs text-muted">
             Criador que faz vídeo pra você usar na sua própria página — não precisa ter seguidores.
           </p>
         </div>
 
         {/* Limpar */}
         {hasFilters && (
-          <button onClick={clearAll} className="text-xs text-white/55 hover:text-white/60">
-            ✕ Limpar todos os filtros
+          <button onClick={clearAll} className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-muted">
+            <X size={14} aria-hidden="true" /> Limpar todos os filtros
           </button>
         )}
       </div>
 
       {/* Resultado */}
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-white">
+        <p className="text-sm font-semibold text-ink">
           {filtered.length} influencer{filtered.length !== 1 ? 's' : ''} encontrado{filtered.length !== 1 ? 's' : ''}
         </p>
-        <p className="text-xs text-white/55">
+        <p className="text-xs text-muted">
           Clique para ver o perfil completo e entrar em contato
         </p>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-white/8 bg-dark-2 py-16 text-center">
-          <p className="text-3xl">🔍</p>
-          <p className="mt-3 text-sm text-white/70">Nenhum influencer encontrado com esses filtros</p>
-          <button onClick={clearAll} className="mt-3 text-xs text-gold hover:underline">
+        <div className="rounded-2xl border border-line bg-white py-16 text-center">
+          <Search size={28} className="mx-auto text-muted" aria-hidden="true" />
+          <p className="mt-3 text-sm text-muted">Nenhum influencer encontrado com esses filtros</p>
+          <button onClick={clearAll} className="mt-3 text-xs text-cobalt hover:underline">
             Limpar filtros
           </button>
         </div>
@@ -255,7 +256,7 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
             return (
               <div
                 key={b.id}
-                className="rounded-2xl border border-white/5 bg-dark-2 overflow-hidden transition-all hover:border-white/10"
+                className="rounded-2xl border border-line bg-white overflow-hidden transition-all hover:border-line"
               >
                 {/* Header colorido */}
                 <div
@@ -263,7 +264,7 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
                   style={{ background: `linear-gradient(135deg, ${color}44, ${color}22)` }}
                 >
                   <div
-                    className="absolute -bottom-5 left-4 flex h-10 w-10 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-white border-2 border-dark-2"
+                    className="absolute -bottom-5 left-4 flex h-10 w-10 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-ink border-2 border-dark-2"
                     style={{ background: color }}
                   >
                     {b.avatarUrl
@@ -276,13 +277,13 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
                   {/* Nome + nicho */}
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-white">@{b.instagramHandle}</p>
+                      <p className="truncate text-sm font-bold text-ink">@{b.instagramHandle}</p>
                       {b.displayName && (
-                        <p className="truncate text-[11px] text-white/65">{b.displayName}</p>
+                        <p className="truncate text-[11px] text-muted">{b.displayName}</p>
                       )}
                     </div>
                     <span
-                      className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                      className="shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold"
                       style={{ background: color + '22', color }}
                     >
                       {nicheLabel}
@@ -290,37 +291,37 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
                   </div>
 
                   {(b as any).isUgcCreator && (
-                    <span className="mb-2 inline-flex items-center gap-1 rounded-full border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-violet-300">
-                      🎬 Criador UGC
+                    <span className="mb-2 inline-flex items-center gap-1 rounded-full border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-normal text-violet-700">
+                      <Clapperboard size={12} aria-hidden="true" /> Criador UGC
                     </span>
                   )}
 
                   {/* Stats */}
                   <div className="grid grid-cols-3 gap-1.5 mb-3">
                     {b.followers && (
-                      <div className="rounded-lg bg-white/4 px-1 py-1.5 text-center">
-                        <p className="text-xs font-bold text-gold">{b.followers}</p>
-                        <p className="text-[9px] text-white/55">seguidores</p>
+                      <div className="rounded-lg bg-ink/4 px-1 py-1.5 text-center">
+                        <p className="text-xs font-bold text-cobalt">{b.followers}</p>
+                        <p className="text-[9px] text-muted">seguidores</p>
                       </div>
                     )}
-                    {b.pixelCount > 0 && <div className="rounded-lg bg-white/4 px-1 py-1.5 text-center">
-                      <p className="text-xs font-bold text-gold">{b.pixelCount.toLocaleString('pt-BR')}</p>
-                      <p className="text-[9px] text-white/55">pixels</p>
+                    {b.pixelCount > 0 && <div className="rounded-lg bg-ink/4 px-1 py-1.5 text-center">
+                      <p className="text-xs font-bold text-cobalt">{b.pixelCount.toLocaleString('pt-BR')}</p>
+                      <p className="text-[9px] text-muted">pixels</p>
                     </div>}
-                    {b.pixelCount > 0 && <div className="rounded-lg bg-white/4 px-1 py-1.5 text-center">
-                      <p className="text-xs font-bold text-white/70">{b.pixelWidth}×{b.pixelHeight}</p>
-                      <p className="text-[9px] text-white/55">tamanho</p>
+                    {b.pixelCount > 0 && <div className="rounded-lg bg-ink/4 px-1 py-1.5 text-center">
+                      <p className="text-xs font-bold text-muted">{b.pixelWidth}×{b.pixelHeight}</p>
+                      <p className="text-[9px] text-muted">tamanho</p>
                     </div>}
                   </div>
 
                   {/* Bio */}
                   {b.bio && (
-                    <p className="mb-3 text-[11px] leading-relaxed text-white/65 line-clamp-2">{b.bio}</p>
+                    <p className="mb-3 text-[11px] leading-relaxed text-muted line-clamp-2">{b.bio}</p>
                   )}
 
                   {/* Cidade */}
                   {b.city && (
-                    <p className="mb-3 text-[11px] text-white/55">📍 {b.city}</p>
+                    <p className="mb-3 flex items-center gap-1 text-[11px] text-muted"><MapPin size={12} aria-hidden="true" /> {b.city}</p>
                   )}
 
                   {/* Ações */}
@@ -331,7 +332,7 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-opacity hover:opacity-90"
-                        style={{ background: '#25D366', color: '#fff' }}
+                        style={{ background: '#25D366', color: '#161b26' }}
                       >
                         <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
                         Contato via WhatsApp
@@ -351,7 +352,7 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
                     <Link
                       href={`/influencer/${b.instagramHandle}`}
                       className="flex items-center justify-center rounded-xl px-3 py-2.5 text-xs transition-all"
-                      style={{ border: '0.5px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.4)' }}
+                      style={{ border: '1px solid #d5dbea', color: '#586071' }}
                     >
                       Ver perfil
                     </Link>
@@ -360,7 +361,7 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
                   <SendBriefingButton
                     blockId={(b as any).id}
                     instagramHandle={b.instagramHandle}
-                    className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-gold/25 bg-gold/8 py-2.5 text-xs font-bold text-gold transition-all hover:bg-gold/12"
+                    className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-cobalt/25 bg-cobalt/8 py-2.5 text-xs font-bold text-cobalt transition-all hover:bg-cobalt/12"
                   />
                 </div>
               </div>
@@ -370,12 +371,12 @@ export function MarcasClient({ blocks, initialNiche, initialKeyword, initialCity
       )}
 
       {/* CTA — seja um influencer */}
-      <div className="rounded-2xl border border-white/8 bg-dark-2 p-6 text-center">
-        <p className="text-sm font-bold text-white mb-1">Você é um influencer?</p>
-        <p className="text-xs text-white/65 mb-4">
+      <div className="rounded-2xl border border-line bg-white p-6 text-center">
+        <p className="text-sm font-bold text-ink mb-1">Você é um influencer?</p>
+        <p className="text-xs text-muted mb-4">
           Garanta seu espaço permanente no mapa e apareça para marcas como essa.
         </p>
-        <Link href="/comprar" className="btn-gold px-6 py-2.5 text-sm">
+        <Link href="/comprar" className="btn-primary px-6 py-2.5 text-sm">
           Garantir meu espaço — a partir de R$ 0,99 →
         </Link>
       </div>

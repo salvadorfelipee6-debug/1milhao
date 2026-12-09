@@ -1,5 +1,7 @@
 'use client'
 
+import { List, LayoutGrid, Search } from 'lucide-react'
+
 import { useState, useMemo } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
@@ -23,7 +25,7 @@ const NICHE_COLORS: Record<string, string> = {
   outros:      '#888888',
 }
 
-const MEDALS = ['🥇', '🥈', '🥉']
+const MEDALS = ['1', '2', '3']
 
 const NICHES = [
   { key: '',            label: 'Todos os nichos' },
@@ -91,9 +93,9 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
     <div className="space-y-6">
 
       {/* Barra de busca */}
-      <form onSubmit={handleSearch} className="flex gap-2">
-        <div className="flex flex-1 overflow-hidden rounded-xl border border-white/10 bg-dark-2 focus-within:border-white/20">
-          <span className="flex items-center pl-3 text-white/55">
+      <form onSubmit={handleSearch} className="grid grid-cols-2 gap-2 md:flex">
+        <div className="col-span-2 flex min-w-0 md:flex-1 overflow-hidden rounded-xl border border-line bg-white focus-within:border-line">
+          <span className="flex items-center pl-3 text-muted">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           </span>
           <input
@@ -101,7 +103,7 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
             value={keyword}
             onChange={e => setKeyword(e.target.value)}
             placeholder="Buscar por @ ou nome..."
-            className="flex-1 bg-transparent px-3 py-3 text-sm text-white placeholder-white/40 outline-none"
+            className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-ink placeholder-muted outline-none"
           />
         </div>
         <input
@@ -109,20 +111,20 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
           value={city}
           onChange={e => setCity(e.target.value)}
           placeholder="Cidade..."
-          className="w-32 rounded-xl border border-white/10 bg-dark-2 px-3 py-3 text-sm text-white placeholder-white/40 outline-none focus:border-white/20"
+          className="w-full md:w-32 rounded-xl border border-line bg-white px-3 py-3 text-sm text-ink placeholder-muted outline-none focus:border-line"
         />
-        <button type="submit" className="btn-gold px-4 py-3 text-sm">
+        <button type="submit" className="btn-primary px-4 py-3 text-sm">
           Buscar
         </button>
         {/* Toggle lista/grid */}
-        <div className="flex overflow-hidden rounded-xl border border-white/10">
-          <button type="button" onClick={() => setView('list')}
-            className={`px-3 py-3 text-sm transition-all ${view === 'list' ? 'bg-white/10 text-white' : 'text-white/55 hover:text-white/60'}`}>
-            ☰
+        <div className="flex overflow-hidden rounded-xl border border-line">
+          <button type="button" aria-label="Ver em lista" aria-pressed={view === 'list'} onClick={() => setView('list')}
+            className={`px-3 py-3 text-sm transition-all ${view === 'list' ? 'bg-ink/10 text-ink' : 'text-muted hover:text-muted'}`}>
+            <List size={16} aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => setView('grid')}
-            className={`px-3 py-3 text-sm transition-all ${view === 'grid' ? 'bg-white/10 text-white' : 'text-white/55 hover:text-white/60'}`}>
-            ⊞
+          <button type="button" aria-label="Ver em grade" aria-pressed={view === 'grid'} onClick={() => setView('grid')}
+            className={`px-3 py-3 text-sm transition-all ${view === 'grid' ? 'bg-ink/10 text-ink' : 'text-muted hover:text-muted'}`}>
+            <LayoutGrid size={16} aria-hidden="true" />
           </button>
         </div>
       </form>
@@ -132,14 +134,14 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
         {NICHES.map(n => (
           <button
             key={n.key}
-            onClick={() => handleNiche(n.key)}
+            aria-pressed={niche === n.key} onClick={() => handleNiche(n.key)}
             className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
               niche === n.key
-                ? 'text-dark'
-                : 'border border-white/10 text-white/65 hover:border-white/20 hover:text-white/70'
+                ? 'text-white'
+                : 'border border-line text-muted hover:border-line hover:text-muted'
             }`}
             style={niche === n.key ? {
-              background: n.key ? NICHE_COLORS[n.key] : '#FFD700',
+              background: '#2544d8',
             } : {}}
           >
             {n.label}
@@ -149,7 +151,7 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
 
       {/* Contagem */}
       <div className="flex items-center justify-between">
-        <p className="text-xs text-white/55">
+        <p className="text-xs text-muted">
           {filtered.length} influencer{filtered.length !== 1 ? 's' : ''}
           {niche ? ` em ${NICHE_LABELS[niche as keyof typeof NICHE_LABELS]}` : ''}
           {city ? ` · ${city}` : ''}
@@ -157,7 +159,7 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
         {(niche || keyword || city) && (
           <button
             onClick={() => { setNiche(''); setKeyword(''); setCity(''); applyFilters('', '', '') }}
-            className="text-xs text-white/55 hover:text-white/60"
+            className="text-xs text-muted hover:text-muted"
           >
             limpar filtros ✕
           </button>
@@ -166,10 +168,10 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
 
       {/* Lista */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-white/8 bg-dark-2 py-16 text-center">
-          <p className="text-2xl">🔍</p>
-          <p className="mt-3 text-sm text-white/65">Nenhum influencer encontrado</p>
-          <p className="mt-1 text-xs text-white/45">Tente outros filtros</p>
+        <div className="rounded-2xl border border-line bg-white py-16 text-center">
+          <Search size={26} className="mx-auto text-muted" aria-hidden="true" />
+          <p className="mt-3 text-sm text-muted">Nenhum influencer encontrado</p>
+          <p className="mt-1 text-xs text-muted">Tente outros filtros</p>
         </div>
       ) : view === 'list' ? (
         <div className="space-y-2">
@@ -183,20 +185,20 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
               <Link
                 key={b.id}
                 href={`/influencer/${b.instagramHandle}`}
-                className="group flex items-center gap-3 rounded-xl border border-white/5 bg-dark-2 px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-white/10 hover:bg-dark-3"
+                className="group flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-line hover:bg-slate-100"
               >
                 {/* Posição */}
                 <div className="w-8 shrink-0 text-center">
                   {i < 3 ? (
                     <span className="text-lg">{MEDALS[i]}</span>
                   ) : (
-                    <span className="text-sm font-bold text-white/45">#{i + 1}</span>
+                    <span className="text-sm font-bold text-muted">#{i + 1}</span>
                   )}
                 </div>
 
                 {/* Avatar */}
                 <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-white"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-ink"
                   style={{ background: color }}
                 >
                   {b.avatarUrl
@@ -207,9 +209,9 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
                 {/* Info */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="truncate text-sm font-bold text-white">@{b.instagramHandle}</p>
+                    <p className="truncate text-sm font-bold text-ink">@{b.instagramHandle}</p>
                     <span
-                      className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                      className="shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold"
                       style={{ background: color + '22', color }}
                     >
                       {nicheLabel}
@@ -217,13 +219,13 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
                   </div>
                   <div className="mt-1 flex items-center gap-3">
                     {/* Barra de progresso proporcional */}
-                    <div className="flex-1 h-1 rounded-full bg-white/5">
+                    <div className="flex-1 h-1 rounded-full bg-ink/5">
                       <div
                         className="h-full rounded-full transition-all"
                         style={{ width: `${pct}%`, background: color }}
                       />
                     </div>
-                    <span className="text-[11px] text-white/55 shrink-0">
+                    <span className="text-[11px] text-muted shrink-0">
                       {b.city ? `${b.city} · ` : ''}{b.pixelWidth}×{b.pixelHeight}px
                     </span>
                   </div>
@@ -231,18 +233,18 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
 
                 {/* Pixels + seguidores */}
                 <div className="shrink-0 text-right">
-                  <p className="text-sm font-bold text-gold">{b.pixelCount.toLocaleString('pt-BR')}</p>
-                  <p className="text-[10px] text-white/50">pixels</p>
+                  <p className="text-sm font-bold text-cobalt">{b.pixelCount.toLocaleString('pt-BR')}</p>
+                  <p className="text-xs text-muted">pixels</p>
                 </div>
                 {b.followers && (
                   <div className="shrink-0 text-right hidden sm:block">
-                    <p className="text-sm font-bold text-white/70">{b.followers}</p>
-                    <p className="text-[10px] text-white/50">seguidores</p>
+                    <p className="text-sm font-bold text-muted">{b.followers}</p>
+                    <p className="text-xs text-muted">seguidores</p>
                   </div>
                 )}
 
                 {/* Seta */}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-white/45 group-hover:text-white/70 transition-colors"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-muted group-hover:text-muted transition-colors"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
             )
           })}
@@ -259,27 +261,27 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
               <Link
                 key={b.id}
                 href={`/influencer/${b.instagramHandle}`}
-                className="group relative overflow-hidden rounded-xl border border-white/5 bg-dark-2 p-4 transition-all hover:-translate-y-0.5 hover:border-white/10"
+                className="group relative overflow-hidden rounded-xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-line"
               >
                 {i < 3 && (
                   <span className="absolute right-2 top-2 text-sm">{MEDALS[i]}</span>
                 )}
                 <div
-                  className="mx-auto mb-3 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full text-sm font-bold text-white"
+                  className="mx-auto mb-3 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full text-sm font-bold text-ink"
                   style={{ background: color }}
                 >
                   {b.avatarUrl
                     ? <img src={b.avatarUrl} alt="" className="h-full w-full object-cover" />
                     : initials}
                 </div>
-                <p className="truncate text-center text-xs font-bold text-white">@{b.instagramHandle}</p>
-                <p className="mt-0.5 text-center text-[10px]" style={{ color: color + 'bb' }}>{nicheLabel}</p>
+                <p className="truncate text-center text-xs font-bold text-ink">@{b.instagramHandle}</p>
+                <p className="mt-0.5 text-center text-xs" style={{ color: color + 'bb' }}>{nicheLabel}</p>
                 <div className="mt-2 text-center">
-                  <p className="text-sm font-bold text-gold">{b.pixelCount.toLocaleString('pt-BR')}</p>
-                  <p className="text-[9px] text-white/50">pixels</p>
+                  <p className="text-sm font-bold text-cobalt">{b.pixelCount.toLocaleString('pt-BR')}</p>
+                  <p className="text-[9px] text-muted">pixels</p>
                 </div>
                 {b.followers && (
-                  <p className="mt-1 text-center text-[10px] text-white/55">{b.followers} seguidores</p>
+                  <p className="mt-1 text-center text-xs text-muted">{b.followers} seguidores</p>
                 )}
               </Link>
             )
@@ -288,12 +290,12 @@ export function RankingClient({ blocks, initialNiche, initialKeyword, initialCit
       )}
 
       {/* CTA para marcas */}
-      <div className="rounded-2xl border border-gold/15 bg-gold/5 p-6 text-center">
-        <p className="text-sm font-bold text-gold mb-1">Você é uma marca?</p>
-        <p className="text-xs text-white/65 mb-4">
+      <div className="rounded-2xl border border-cobalt/15 bg-cobalt/5 p-6 text-center">
+        <p className="text-sm font-bold text-cobalt mb-1">Você é uma marca?</p>
+        <p className="text-xs text-muted mb-4">
           Use os filtros acima para encontrar o influencer ideal para sua campanha. Clique no perfil e entre em contato direto.
         </p>
-        <Link href="/marcas" className="btn-gold px-6 py-2.5 text-sm">
+        <Link href="/marcas" className="btn-primary px-6 py-2.5 text-sm">
           Acessar portal de marcas →
         </Link>
       </div>

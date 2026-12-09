@@ -32,7 +32,7 @@ export function QrCodeButton({ url, blockId }: { url: string; blockId: string })
         onClick={open}
         disabled={loading}
         className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all active:scale-95 disabled:opacity-50"
-        style={{ background: 'rgba(255,255,255,0.06)', border: '0.5px solid rgba(255,255,255,0.14)', color: 'rgba(255,255,255,0.75)' }}
+        style={{ background: '#ffffff', border: '1px solid #d5dbea', color: '#161b26' }}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13">
           <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
@@ -47,23 +47,23 @@ export function QrCodeButton({ url, blockId }: { url: string; blockId: string })
           onClick={() => setDataUrl(null)}
         >
           <div
-            className="popup-enter w-full max-w-xs rounded-2xl border border-white/10 bg-dark-2 p-5 text-center"
+            className="popup-enter w-full max-w-xs rounded-2xl border border-line bg-white p-5 text-center"
             onClick={e => e.stopPropagation()}
           >
-            <p className="mb-3 text-sm font-bold text-white">Seu QR code</p>
+            <p className="mb-3 text-sm font-bold text-ink">Seu QR code</p>
             <img src={dataUrl} alt="QR code do perfil" className="mx-auto rounded-xl" />
-            <p className="mt-3 text-[11px] text-white/50">Aponte a câmera pra abrir seu perfil direto</p>
+            <p className="mt-3 text-[11px] text-muted">Aponte a câmera pra abrir seu perfil direto</p>
             <div className="mt-4 flex gap-2">
               <a
                 href={dataUrl}
                 download="1milhao-qrcode.png"
-                className="btn-gold flex-1 py-2.5 text-xs"
+                className="btn-primary flex-1 py-2.5 text-xs"
               >
                 Baixar
               </a>
               <button
                 onClick={() => setDataUrl(null)}
-                className="btn-ghost flex-1 py-2.5 text-xs"
+                className="btn-secondary flex-1 py-2.5 text-xs"
               >
                 Fechar
               </button>

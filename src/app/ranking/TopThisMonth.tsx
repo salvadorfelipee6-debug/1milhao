@@ -21,7 +21,7 @@ export function TopThisMonth({ blocks }: { blocks: Block[] }) {
 
   return (
     <div className="mb-8">
-      <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold">
+      <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-normal text-cobalt">
         🔥 Destaque de {mesLabel}
       </p>
       <div className="flex gap-3 overflow-x-auto pb-2">
@@ -32,11 +32,11 @@ export function TopThisMonth({ blocks }: { blocks: Block[] }) {
             <Link
               key={b.instagramHandle}
               href={`/influencer/${b.instagramHandle}`}
-              className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/8 bg-dark-2 px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-gold/30"
+              className="flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-cobalt/30"
             >
-              <span className="text-sm font-bold text-white/40">#{i + 1}</span>
+              <span className="text-sm font-bold text-muted">#{i + 1}</span>
               <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-white"
+                className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-ink"
                 style={{ background: b.colorHex || '#E1306C' }}
               >
                 {b.avatarUrl
@@ -44,8 +44,8 @@ export function TopThisMonth({ blocks }: { blocks: Block[] }) {
                   : initials}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-white">@{b.instagramHandle}</p>
-                <p className="text-[11px] text-white/55">{nicheLabel} · {b.pixelCount.toLocaleString('pt-BR')}px</p>
+                <p className="truncate text-sm font-bold text-ink">@{b.instagramHandle}</p>
+                <p className="text-[11px] text-muted">{nicheLabel} · {b.pixelCount.toLocaleString('pt-BR')}px</p>
               </div>
             </Link>
           )

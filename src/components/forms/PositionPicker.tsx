@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { Shuffle } from 'lucide-react'
 
 const GRID_SIZE = 1000
 const CANVAS_RES = 420
@@ -139,17 +140,17 @@ export function PositionPicker({ pixelWidth, pixelHeight, value, onChange }: Pro
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-white/55">
+        <p className="text-xs font-semibold uppercase tracking-normal text-muted">
           Escolha onde seu bloco fica no mapa
         </p>
         {value && (
-          <button type="button" onClick={() => onChange(null)} className="text-[10px] text-white/45 hover:text-white/70">
+          <button type="button" onClick={() => onChange(null)} className="text-xs text-muted hover:text-muted">
             limpar seleção
           </button>
         )}
       </div>
 
-      <div className="relative overflow-hidden rounded-xl border border-white/10">
+      <div className="relative overflow-hidden rounded-xl border border-line">
         <canvas
           ref={canvasRef}
           width={CANVAS_RES}
@@ -163,28 +164,28 @@ export function PositionPicker({ pixelWidth, pixelHeight, value, onChange }: Pro
           onTouchEnd={e => { const t = e.changedTouches[0]; if (t) handlePick(t.clientX, t.clientY) }}
         />
         {!occupied && (
-          <div className="absolute inset-0 flex items-center justify-center bg-dark/60 text-xs text-white/50">
+          <div className="absolute inset-0 flex items-center justify-center bg-paper/60 text-xs text-muted">
             Carregando mapa...
           </div>
         )}
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3 text-[10px] text-white/45">
+        <div className="flex items-center gap-3 text-xs text-muted">
           <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm" style={{ background: 'rgba(255,215,0,0.6)', border: '1px solid #FFD700' }} />sua área</span>
-          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-white/20" />ocupado</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-ink/20" />ocupado</span>
         </div>
-        <button type="button" onClick={pickRandom} className="rounded-lg border border-white/10 px-2.5 py-1 text-[10px] text-white/65 hover:border-white/25 hover:text-white/85">
-          🎲 posição aleatória
+        <button type="button" onClick={pickRandom} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1 text-xs text-muted hover:border-line hover:text-ink">
+          <Shuffle size={13} aria-hidden="true" /> posição aleatória
         </button>
       </div>
 
       {value && (
-        <p className="mt-1.5 text-[10px] text-gold/80">Posição escolhida: {value.x}, {value.y}</p>
+        <p className="mt-1.5 text-xs text-cobalt">Posição escolhida: {value.x}, {value.y}</p>
       )}
-      {error && <p className="mt-1.5 text-[10px] text-red-400">{error}</p>}
+      {error && <p className="mt-1.5 text-xs text-red-700">{error}</p>}
       {!value && !error && (
-        <p className="mt-1.5 text-[10px] text-white/40">Clique num ponto livre do mapa (ou pule esta etapa — a gente escolhe um lugar livre por você).</p>
+        <p className="mt-1.5 text-xs text-muted">Clique num ponto livre do mapa (ou pule esta etapa — a gente escolhe um lugar livre por você).</p>
       )}
     </div>
   )

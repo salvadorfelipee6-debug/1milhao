@@ -50,10 +50,10 @@ export function CityAutocomplete({ value, onChange, placeholder = 'São Paulo, S
         }}
         placeholder={placeholder}
         autoComplete="off"
-        className="input-dark"
+        className="input-field"
       />
       {open && results.length > 0 && (
-        <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-48 overflow-y-auto rounded-xl border border-white/10 bg-dark-2 shadow-xl">
+        <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-48 overflow-y-auto rounded-xl border border-line bg-white shadow-xl">
           {results.map((c, i) => (
             <button
               key={`${c.nome}-${c.uf}`}
@@ -61,7 +61,7 @@ export function CityAutocomplete({ value, onChange, placeholder = 'São Paulo, S
               onMouseDown={e => e.preventDefault()}
               onClick={() => pick(c)}
               className={`block w-full px-3 py-2 text-left text-xs transition-colors ${
-                i === highlight ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/5'
+                i === highlight ? 'bg-ink/10 text-ink' : 'text-muted hover:bg-ink/5'
               }`}
             >
               {c.nome}, {c.uf}

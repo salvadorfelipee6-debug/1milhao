@@ -45,7 +45,7 @@ function SpotlightCard({
         className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{ background: `radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), ${accent}88, transparent 70%)` }}
       />
-      <div className="relative h-full overflow-hidden rounded-[15px] bg-dark-2 p-5">
+      <div className="relative h-full overflow-hidden rounded-[15px] bg-white p-5">
         {/* Holofote interno */}
         <div
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -81,8 +81,8 @@ export function FeatureCardsFx({ features }: { features: Feature[] }) {
               {f.icon}
             </div>
             <div>
-              <p className="text-sm font-bold text-white">{f.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-white/65">{f.desc}</p>
+              <p className="text-sm font-bold text-ink">{f.title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">{f.desc}</p>
             </div>
           </div>
         </SpotlightCard>
@@ -118,15 +118,15 @@ export function ComparativoFx() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-2xl border border-red-500/25 bg-dark-2 p-6"
+          className="relative overflow-hidden rounded-2xl border border-red-500/25 bg-white p-6"
         >
           <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-red-500/10 blur-3xl" />
-          <p className="text-[10px] font-bold uppercase tracking-widest text-red-400/80">
+          <p className="text-xs font-bold uppercase tracking-normal text-red-700/80">
             Ferramenta de assinatura
           </p>
 
           <div className="relative mt-3">
-            <p className="font-display text-4xl text-red-400 md:text-5xl" aria-live="off">
+            <p className="font-display text-4xl text-red-700 md:text-5xl" aria-live="off">
               R$ {total}
             </p>
             {/* +R$29 flutuando a cada mês cobrado */}
@@ -138,18 +138,18 @@ export function ComparativoFx() {
                   animate={{ opacity: 1, y: -18 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 1.1 }}
-                  className="absolute -top-1 right-0 text-sm font-bold text-red-400"
+                  className="absolute -top-1 right-0 text-sm font-bold text-red-700"
                 >
                   +R$ {MENSALIDADE}
                 </motion.span>
               )}
             </AnimatePresence>
           </div>
-          <p className="mt-1 text-xs text-white/60">
-            mês {months || 1} · R$ {MENSALIDADE}/mês · <span className="text-red-400/90">e nunca para de cobrar</span>
+          <p className="mt-1 text-xs text-muted">
+            mês {months || 1} · R$ {MENSALIDADE}/mês · <span className="text-red-700/90">e nunca para de cobrar</span>
           </p>
 
-          <ul className="mt-4 space-y-1.5 text-xs text-white/60">
+          <ul className="mt-4 space-y-1.5 text-xs text-muted">
             <li>✕ Cobra todo mês, pra sempre</li>
             <li>✕ Cancelou, sumiu sua página</li>
             <li>✕ Recursos bons só no plano caro</li>
@@ -163,22 +163,22 @@ export function ComparativoFx() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-2xl border border-gold/40 bg-gold/5 p-6"
+          className="relative overflow-hidden rounded-2xl border border-cobalt/40 bg-cobalt/5 p-6"
           style={{ boxShadow: '0 0 40px rgba(255,215,0,0.10)' }}
         >
-          <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-gold/10 blur-3xl" />
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gold">
+          <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-cobalt/10 blur-3xl" />
+          <p className="text-xs font-bold uppercase tracking-normal text-cobalt">
             Vitrine 1M
           </p>
 
-          <p className="mt-3 font-display text-4xl text-gold md:text-5xl">
+          <p className="mt-3 font-display text-4xl text-cobalt md:text-5xl">
             R$ 0,99
           </p>
-          <p className="mt-1 text-xs text-white/65">
-            mês {months || 1} · <span className="font-semibold text-gold">mesmo preço: pago uma vez, no dia 1</span>
+          <p className="mt-1 text-xs text-muted">
+            mês {months || 1} · <span className="font-semibold text-cobalt">mesmo preço: pago uma vez, no dia 1</span>
           </p>
 
-          <ul className="mt-4 space-y-1.5 text-xs text-white/70">
+          <ul className="mt-4 space-y-1.5 text-xs text-muted">
             <li>✓ Vitalício — paga uma vez, é seu</li>
             <li>✓ Estatísticas, QR e mídia kit inclusos</li>
             <li>✓ Marcas te encontram e mandam proposta</li>
@@ -198,7 +198,7 @@ export function ComparativoFx() {
         <motion.div
           animate={{ scale: [1, 1.08, 1] }}
           transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
-          className="flex h-12 w-12 items-center justify-center rounded-full font-display text-lg text-black"
+          className="flex h-12 w-12 items-center justify-center rounded-full font-display text-lg text-white"
           style={{ background: 'linear-gradient(135deg, #FFD700, #FFA500)', boxShadow: '0 0 30px rgba(255,215,0,0.5), 0 0 0 4px #080808' }}
         >
           VS
@@ -262,10 +262,10 @@ function ExemploModal({ onClose }: { onClose: () => void }) {
       aria-label="Exemplo de Vitrine 1M preenchida"
     >
       <div className="mb-3 flex w-full max-w-sm shrink-0 items-center justify-between">
-        <p className="text-xs font-bold text-white/80">👀 Assim fica a sua página</p>
+        <p className="text-xs font-bold text-ink">👀 Assim fica a sua página</p>
         <button
           onClick={onClose}
-          className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 hover:text-white"
+          className="rounded-lg border border-line px-3 py-1.5 text-xs text-muted hover:text-ink"
         >
           Fechar ✕
         </button>
@@ -277,7 +277,7 @@ function ExemploModal({ onClose }: { onClose: () => void }) {
         animate={{ scale: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 22 }}
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-sm shrink-0 overflow-hidden rounded-[2rem] border-4 border-white/10 bg-dark shadow-2xl"
+        className="w-full max-w-sm shrink-0 overflow-hidden rounded-[2rem] border-4 border-line bg-paper shadow-2xl"
       >
         <div className="relative max-h-[72vh] overflow-y-auto px-4 py-6">
           <div className="pointer-events-none absolute inset-0 z-0">
@@ -289,7 +289,7 @@ function ExemploModal({ onClose }: { onClose: () => void }) {
 
             <div className="relative -mt-9 mb-4 flex items-end justify-between px-1">
               <div
-                className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl border-4 text-xl font-bold text-white"
+                className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl border-4 text-xl font-bold text-ink"
                 style={{ background: c, borderColor: '#0d0d0d' }}
               >
                 RS
@@ -311,47 +311,47 @@ function ExemploModal({ onClose }: { onClose: () => void }) {
             </div>
 
             <div className="mb-3">
-              <h2 className="text-xl font-bold leading-tight text-white">{EXEMPLO.displayName}</h2>
+              <h2 className="text-xl font-bold leading-tight text-ink">{EXEMPLO.displayName}</h2>
               <p className="text-sm font-semibold" style={{ color: c }}>@{EXEMPLO.handle}</p>
-              <p className="mt-1 text-xs text-white/65">{EXEMPLO.nicheLabel} · {EXEMPLO.city}</p>
+              <p className="mt-1 text-xs text-muted">{EXEMPLO.nicheLabel} · {EXEMPLO.city}</p>
             </div>
 
             <div className="mb-3 grid grid-cols-3 gap-2">
               <div className="rounded-xl py-2 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
                 <p className="text-sm font-bold" style={{ color: '#FFD700' }}>{EXEMPLO.followers}</p>
-                <p className="text-[9px] uppercase tracking-wide text-white/55">seguidores</p>
+                <p className="text-[9px] uppercase tracking-normal text-muted">seguidores</p>
               </div>
               <div className="rounded-xl py-2 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
                 <p className="text-sm font-bold" style={{ color: '#FFD700' }}>{EXEMPLO.pixelCount.toLocaleString('pt-BR')}</p>
-                <p className="text-[9px] uppercase tracking-wide text-white/55">pixels</p>
+                <p className="text-[9px] uppercase tracking-normal text-muted">pixels</p>
               </div>
               <div className="rounded-xl py-2 text-center" style={{ background: 'rgba(255,255,255,0.05)' }}>
-                <p className="text-sm font-bold text-white/70">{EXEMPLO.pixelW}×{EXEMPLO.pixelH}</p>
-                <p className="text-[9px] uppercase tracking-wide text-white/55">tamanho</p>
+                <p className="text-sm font-bold text-muted">{EXEMPLO.pixelW}×{EXEMPLO.pixelH}</p>
+                <p className="text-[9px] uppercase tracking-normal text-muted">tamanho</p>
               </div>
             </div>
 
-            <p className="mb-4 text-sm leading-relaxed text-white/70">{EXEMPLO.bio}</p>
+            <p className="mb-4 text-sm leading-relaxed text-muted">{EXEMPLO.bio}</p>
 
             <a
               href={EX_IG}
               target="_blank"
               rel="noopener noreferrer"
-              className="mb-1.5 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold text-[#111] transition-opacity hover:opacity-90"
+              className="mb-1.5 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
               style={{ background: 'var(--grad-gold)' }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="15" height="15"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
               Anunciar via WhatsApp
             </a>
-            <p className="mb-3 text-center text-[10px] text-white/45">
+            <p className="mb-3 text-center text-xs text-muted">
               WhatsApp do exemplo: {EXEMPLO.whatsapp} (fictício)
             </p>
 
             <div className="mb-3">
-              <p className="mb-2 flex items-center gap-2 text-[9px] uppercase tracking-widest text-white/50">
-                <span className="h-px flex-1 bg-white/10" />
+              <p className="mb-2 flex items-center gap-2 text-[9px] uppercase tracking-normal text-muted">
+                <span className="h-px flex-1 bg-ink/10" />
                 Redes sociais
-                <span className="h-px flex-1 bg-white/10" />
+                <span className="h-px flex-1 bg-ink/10" />
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {EX_SOCIALS.map(s => (
@@ -371,10 +371,10 @@ function ExemploModal({ onClose }: { onClose: () => void }) {
             </div>
 
             <div className="mb-2 space-y-2">
-              <p className="mb-2 flex items-center gap-2 text-[9px] uppercase tracking-widest text-white/50">
-                <span className="h-px flex-1 bg-white/10" />
+              <p className="mb-2 flex items-center gap-2 text-[9px] uppercase tracking-normal text-muted">
+                <span className="h-px flex-1 bg-ink/10" />
                 Links
-                <span className="h-px flex-1 bg-white/10" />
+                <span className="h-px flex-1 bg-ink/10" />
               </p>
               {EXEMPLO.customLinks.map(link => (
                 <a
@@ -382,12 +382,12 @@ function ExemploModal({ onClose }: { onClose: () => void }) {
                   href={EX_IG}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-white/10"
+                  className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-ink/10"
                   style={{ background: 'rgba(255,255,255,0.05)', border: '0.5px solid rgba(255,255,255,0.12)', color: '#fff' }}
                 >
                   <span className="text-base">{link.emoji}</span>
                   <span className="flex-1 text-xs font-semibold">{link.label}</span>
-                  <span className="text-[10px] text-white/55">↗</span>
+                  <span className="text-xs text-muted">↗</span>
                 </a>
               ))}
             </div>
@@ -397,10 +397,10 @@ function ExemploModal({ onClose }: { onClose: () => void }) {
 
       {/* Fecho de venda dentro do overlay */}
       <div className="mt-4 shrink-0 text-center" onClick={e => e.stopPropagation()}>
-        <Link href="/comprar?pixels=1" className="btn-gold px-8 py-3.5 text-sm">
+        <Link href="/comprar?pixels=1" className="btn-primary px-8 py-3.5 text-sm">
           Quero a minha assim — R$ 0,99 →
         </Link>
-        <p className="mt-2 max-w-sm text-[10px] text-white/45">
+        <p className="mt-2 max-w-sm text-xs text-muted">
           Perfil de demonstração · dados de contato fictícios · links levam ao Instagram real
         </p>
       </div>
@@ -412,7 +412,7 @@ export function ExemploButton() {
   const [open, setOpen] = React.useState(false)
   return (
     <>
-      <button onClick={() => setOpen(true)} className="btn-ghost px-7 py-4 text-sm">
+      <button onClick={() => setOpen(true)} className="btn-secondary px-7 py-4 text-sm">
         👀 Ver um exemplo pronto
       </button>
       <AnimatePresence>

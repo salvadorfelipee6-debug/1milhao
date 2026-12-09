@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { ClerkProvider } from '@clerk/nextjs'
-import { Inter, Bebas_Neue } from 'next/font/google'
+import { ptBR } from '@clerk/localizations'
+import { Inter, Bebas_Neue, Archivo } from 'next/font/google'
 import './globals.css'
-import { MobileNav } from '@/components/ui/MobileNav'
+import './brand.css'
+import { SiteHeader } from '@/components/ui/SiteHeader'
 import { Measurement } from '@/components/analytics/Measurement'
 
 const bebasNeue = Bebas_Neue({
@@ -18,6 +20,8 @@ const inter = Inter({
   display:  'swap',
 })
 
+const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', display: 'swap' })
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'),
   title: {
@@ -28,18 +32,28 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor:   '#FFD700',
-  colorScheme:  'dark',
+  themeColor:   '#f6f7fb',
+  colorScheme:  'light',
   width:        'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider>
-      <html lang="pt-BR" className={`${bebasNeue.variable} ${inter.variable}`}>
-        <body className="bg-dark text-white antialiased">
-          <MobileNav />
+    <ClerkProvider localization={ptBR} appearance={{
+      variables: { colorPrimary: '#2544d8', colorText: '#161b26', colorTextSecondary: '#586071', colorBackground: '#ffffff', colorInputBackground: '#ffffff', colorInputText: '#161b26', borderRadius: '0.5rem', fontFamily: 'var(--font-inter), sans-serif' },
+      elements: {
+        cardBox: { boxShadow: 'none' },
+        card: { boxShadow: 'none', border: '1px solid #d5dbea', borderRadius: '12px' },
+        headerTitle: { fontFamily: 'var(--font-archivo), sans-serif', fontSize: '22px', lineHeight: '1.25', letterSpacing: '-.025em', fontWeight: 650, textTransform: 'none' },
+        formButtonPrimary: { backgroundImage: 'none', boxShadow: 'none', minHeight: '44px', fontSize: '14px' },
+        socialButtonsBlockButton: { minHeight: '44px', borderRadius: '8px' },
+        formFieldInput: { minHeight: '44px', borderRadius: '8px', borderColor: '#bdc7dd' },
+      },
+    }}>
+      <html lang="pt-BR" className={`${bebasNeue.variable} ${inter.variable} ${archivo.variable}`}>
+        <body className="antialiased">
+          <SiteHeader />
           {children}
           <Measurement />
         </body>

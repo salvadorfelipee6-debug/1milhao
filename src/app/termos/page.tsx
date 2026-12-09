@@ -51,53 +51,50 @@ export default function TermosPage() {
   ]
 
   return (
-    <main className="min-h-screen bg-dark px-4 py-16">
+    <main className="min-h-screen bg-paper px-4 pb-16 pt-4">
       <div className="mx-auto max-w-2xl">
 
         {/* Voltar */}
-        <Link href="/" className="mb-8 flex items-center gap-2 text-sm text-white/55 hover:text-white/60 transition-colors">
+        <Link href="/" className="mb-8 flex items-center gap-2 text-sm text-muted hover:text-muted transition-colors">
           ← Voltar para o início
         </Link>
 
         {/* Header */}
         <div className="mb-12">
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-gold">
-            Legal
-          </p>
-          <h1 className="font-display text-4xl tracking-wide text-white md:text-5xl">
-            TERMOS<br />
-            <span className="text-gold">DE USO</span>
+          <h1 className="font-display text-4xl tracking-normal text-ink md:text-5xl">
+            Termos<br />
+            <span className="text-cobalt">de uso.</span>
           </h1>
-          <p className="mt-4 text-sm text-white/65">
+          <p className="mt-4 text-sm text-muted">
             Última atualização: {new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
           </p>
         </div>
 
         {/* Intro */}
-        <div className="mb-10 rounded-2xl border border-gold/15 bg-gold/5 p-5">
-          <p className="text-sm leading-relaxed text-white/60">
+        <div className="mb-10 rounded-2xl border border-cobalt/15 bg-cobalt/5 p-5">
+          <p className="text-sm leading-relaxed text-muted">
             Ao comprar pixels ou utilizar o 1 Milhão de Influencer, você concorda com estes termos.
             Leia com atenção antes de prosseguir. Em caso de dúvidas, entre em contato conosco.
           </p>
         </div>
 
         {/* Seções */}
-        <div className="mb-10 rounded-2xl border border-white/20 p-5 text-sm leading-relaxed text-white/70"><p>A participação gratuita na rede de creators também segue as <Link className="text-gold underline" href="/comunidade/regras">regras da comunidade</Link>. Consulte suas escolhas na <Link className="text-gold underline" href="/privacidade">página de privacidade</Link>.</p></div>
+        <div className="mb-10 rounded-2xl border border-line p-5 text-sm leading-relaxed text-muted"><p>A participação gratuita na rede de creators também segue as <Link className="text-cobalt underline" href="/comunidade/regras">regras da comunidade</Link>. Consulte suas escolhas na <Link className="text-cobalt underline" href="/privacidade">página de privacidade</Link>.</p></div>
         <div className="space-y-8">
           {sections.map(s => (
-            <div key={s.title} className="border-t border-white/5 pt-8">
-              <h2 className="mb-3 text-sm font-bold text-white">{s.title}</h2>
-              <p className="text-sm leading-relaxed text-white/70">{s.content}</p>
+            <div key={s.title} className="border-t border-line pt-8">
+              <h2 className="mb-3 text-sm font-bold text-ink">{s.title}</h2>
+              <p className="text-sm leading-relaxed text-muted">{s.content}</p>
             </div>
           ))}
         </div>
 
         {/* Footer */}
-        <div className="mt-16 border-t border-white/5 pt-10 text-center">
-          <p className="text-xs text-white/50">
+        <div className="mt-16 border-t border-line pt-10 text-center">
+          <p className="text-xs text-muted">
             © {new Date().getFullYear()} 1 Milhão de Influencer · Todos os direitos reservados
           </p>
-          <Link href="/" className="mt-4 inline-block text-xs text-gold/50 hover:text-gold transition-colors">
+          <Link href="/" className="mt-4 inline-block text-xs text-cobalt hover:text-cobalt transition-colors">
             Voltar para o mapa →
           </Link>
         </div>

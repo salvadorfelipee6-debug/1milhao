@@ -1,6 +1,6 @@
 ---
-name: "1 Milhão de Influencer - homepage"
-description: "Homepage-only photographic creator network; existing operational and saved-example worlds remain separate."
+name: "1 Milhão de Influencer"
+description: "One creator-network identity across discovery, creation, purchase, learning and operation; archived example remains separate."
 colors:
   cobalt: "#2544d8"
   cool-paper: "#f6f7fb"
@@ -17,6 +17,9 @@ colors:
   footer-rule: "#3c4354"
   map-ground: "#10121a"
   focus-orange: "#de5c13"
+  surface-tint: "#edf0ff"
+  line: "#d5dbea"
+  control-border: "#bdc7dd"
 typography:
   display:
     fontFamily: "Archivo, sans-serif"
@@ -46,6 +49,17 @@ typography:
     fontSize: "13px"
     fontWeight: 600
     lineHeight: 1.55
+  action:
+    fontFamily: "Inter, sans-serif"
+    fontSize: "14px"
+    fontWeight: 650
+    lineHeight: 1.45
+  operation-title:
+    fontFamily: "Archivo, sans-serif"
+    fontSize: "36px"
+    fontWeight: 650
+    lineHeight: 1.15
+    letterSpacing: "-0.035em"
   navigation:
     fontFamily: "Inter, sans-serif"
     fontSize: "13px"
@@ -65,6 +79,12 @@ components:
   button-primary:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.white}"
+    typography: "{typography.action}"
+    rounded: "{rounded.control}"
+    padding: "12px 21px"
+  home-action:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.white}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     padding: "14px 21px"
@@ -78,10 +98,30 @@ components:
     padding: "14px 21px"
   button-yellow-hover:
     backgroundColor: "{colors.yellow-hover}"
+  button-secondary:
+    textColor: "{colors.ink}"
+    typography: "{typography.action}"
+    rounded: "{rounded.control}"
+    padding: "12px 21px"
+  button-secondary-hover:
+    backgroundColor: "{colors.surface-tint}"
   button-outline:
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
     padding: "13px 17px"
+  input-field:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "12px 14px"
+  operation-panel:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+  filter-chip-selected:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.white}"
+    padding: "8px 14px"
   text-link:
     textColor: "{colors.ink}"
     padding: "9px 0"
@@ -105,22 +145,22 @@ components:
     padding: "13px 22px"
 ---
 
-# Design System: 1 Milhão de Influencer - Homepage
+# Design System: 1 Milhão de Influencer
 
 ## Overview
 
 **Creative North Star: "The Creator Contact Sheet"**
 
-The homepage presents a creator network through people, bold lettering and a photographic contact sheet. Cool paper, large cobalt fields, yellow accents and ink type support a welcoming, direct voice. Editorial photography illustrates ways of creating; it never stands in for registered members or testimonials.
+The product presents a creator network through people, broad lettering and clear working surfaces. Cool paper, cobalt, yellow and ink connect discovery, profile creation, map purchase, learning and account operation. On the homepage, substantial editorial photography illustrates ways of creating; it never stands in for registered members or testimonials.
 
-This system applies only to `/`, implemented by `src/components/home/CreatorHome.tsx` and `home.module.css`. The saved cream/lime example and operational pages retain their existing visual worlds. The shared interactive pixel grid is an embedded legacy surface, not a source of new homepage primitives.
+The owner extended the approved homepage identity across the product on 9 December 2026. Shared styling is implemented in `src/app/brand.css`, the root layout and shared navigation; community, builder and tools retain their task-specific layouts. The homepage keeps its composition and coordinated photography. `/exemplos/inicio` remains the explicitly preserved cream/lime archive. Dark spatial maps and camera previews, actual social-platform colors and user-owned photographs or profile colors retain their functional meaning.
 
 **Key Characteristics:**
-- People and substantial photographic frames carry the identity.
-- Broad Archivo headings pair with compact Inter reading copy.
-- Committed color fields, thin rules and precise controls establish hierarchy.
-- Coordinated photographic scroll/tilt and a decorative map reveal respect reduced-motion preferences.
-- Homepage-local scope preserves existing operational surfaces.
+- One paper/ink/cobalt/yellow identity connects the product.
+- Broad Archivo headings pair with compact Inter reading copy and controls.
+- Persuasion, exploration, operation and reading use different density within one brand.
+- Thin rules, native forms, visible focus and restrained panels establish usable hierarchy.
+- The homepage retains its photographic choreography; workspaces do not inherit that motion.
 
 ## Colors
 
@@ -142,13 +182,16 @@ Cool paper and ink anchor reading; cobalt and yellow form confident fields. The 
 - **Reading Muted:** repeated secondary copy on light grounds.
 - **Cobalt Reading / Cobalt Inactive / Cobalt Rule:** field-tinted copy, unselected tabs and separators.
 - **Footer Ground / Footer Rule:** final dark field and dividers.
-- **Map Ground:** the new wrapper only; internal pink, gold and dark map tokens remain legacy component styles.
+- **Surface Tint / Line / Control Border:** pale cobalt support fields, neutral separators and form outlines reused across operations, purchase, builder and community.
+- **Map Ground:** the homepage wrapper; dark map internals and camera previews remain functional surfaces, not an alternate platform theme.
 
-**The Cobalt Field Rule.** Cobalt can carry a complete community field as well as a primary action; yellow provides the contrasting action on that field. Accent color is structural in this world.
+Semantic success, warning and error treatments remain tied to state. Social-platform colors, niche colors and personal profile choices are content/data colors; they do not expand the global brand palette.
+
+**The Cobalt Field Rule.** Cobalt can carry the homepage community field and public-community emphasis band as well as a primary action; yellow provides the contrasting action on those fields. Accent color is structural in this world.
 
 ## Typography
 
-**Display Font:** Archivo, with sans-serif fallback; loaded on the homepage by `next/font/google`.
+**Display Font:** Archivo, with sans-serif fallback; loaded in the root layout by `next/font/google`.
 **Body Font:** Inter, with sans-serif fallback; inherited from the existing root layout.
 
 Broad, assertive display forms meet compact reading text. Headings use balanced wrapping. The frontmatter records representative roles, not a requirement to force every heading to one size.
@@ -157,13 +200,24 @@ Broad, assertive display forms meet compact reading text. Headings use balanced 
 - **Headline:** community statement; other section-heading clamp bounds range from 34–62px according to content.
 - **Title:** community tab-panel heading; the compact map story uses 24px / 1.2, increasing to 25px on phones.
 - **Body:** recurring 14px / 1.8 copy. Hero introduction uses 15px / 1.65; supporting text ranges from 12–14px. Observed compact measures are roughly 30–54ch, with FAQ answers up to 65ch.
-- **Label / Navigation:** action text uses the label role; desktop navigation has its own lighter role. Header outline text is 12px at weight 600. Supplementary notes use 9–11px without replacing the main offer.
+- **Label / Navigation:** homepage action text uses the label role; desktop navigation has its own lighter role. Homepage header outline text is 12px at weight 600. Supplementary notes use 9–11px without replacing the main offer.
 
-**The Heading Voice Rule.** Use Archivo for homepage display and headings, Inter for reading copy and controls. Preserve the broad, tightly set heading character without tracking below -0.04em.
+- **Operation titles:** fixed sizes support task recognition: community 36px / 1.15 (30px on phones), tools 34px / 1.2, builder 44px / 1.1 (34px on phones), and purchase/market 48px / 1.08-1.1 (34px on phones). These local roles do not inherit the homepage hero clamp.
+- **Read mode:** articles use a contained measure, 14-15px body copy and generous line-height; privacy caps its container at 780px with 15px / 1.8 copy. Community lessons use a 72ch article and 15px / 1.85 copy. Reading metadata follows the title.
+- **Working controls:** the shared action role is 14px / 1.45 at weight 650; community uses a compact 13px variant. Main form values are 14-15px. Small metadata is supplementary.
+- **Authentication title:** Clerk's inner form title explicitly uses Archivo, weight 650, ordinary title casing and 22px / 1.25; it does not inherit the archived Bebas family from earlier global declarations.
+
+**The Heading Voice Rule.** Use Archivo for broad page/display headings and Inter for reading copy, controls and compact working subheadings. Preserve the tightly set heading character without tracking below -0.04em. The archived example retains its established type.
 
 ## Layout
 
-Header and hero share a centered maximum width (1540px) and desktop side padding (4.5%). Lower fields use `max(4.5%, calc((100% - 1400px) / 2))` side padding. Most section entries use the generous section-spacing token; brand and footer use 90px and 70px entries. Gaps recur around 8px, 12px, 20px and 24px, with percent gaps and larger compositional values retained where observed.
+One identity supports different tasks. Shared route navigation uses the same yellow 1M mark, paper background, fine rule and Inter links. Its centered maximum width is 1540px, desktop minimum height 88px and side padding 4.5%. At 850px it becomes a compact 76px header with the main link row hidden; the menu keeps destinations available. At 640px padding becomes 20px. The homepage and tools retain their own on-brand headers; a second global header is not inserted there.
+
+Operate routes keep usable fixed-size titles and native forms. Purchase uses a 1120px container with a 750px working column and 280px explanatory aside, stacking at 850px. Builder uses a 1170px shell, form/preview columns and a sticky preview, stacking at 800px. Community uses a 1440px frame with a 235px contextual sidebar; its narrow-screen layout preserves access to local navigation and lets tables scroll inside their own region. Tools use their existing 250px sidebar/work area. Reading pages keep contained text rather than stretching legal or lesson prose across a dashboard grid.
+
+The following choreography is specific to the homepage and remains pinned by the owner; it is not the layout template for every route.
+
+Homepage header and hero share a centered maximum width (1540px) and desktop side padding (4.5%). Lower fields use `max(4.5%, calc((100% - 1400px) / 2))` side padding. Most section entries use the generous section-spacing token; brand and footer use 90px and 70px entries. Gaps recur around 8px, 12px, 20px and 24px, with percent gaps and larger compositional values retained where observed.
 
 Desktop pairs the flexible hero title with a 300px introduction column. A full-width strip of three equally weighted primary actions follows the title/introduction row before the four-photo band and its narrow note column. The map is the second section, immediately after the hero: its dark field spans the viewport without a sidebar, while the complete square canvas remains available through ordinary page scrolling. Compact pricing, real availability and an action sit below it. Header navigation and the hero-bottom link lead to this map section. Community uses three tabs over two equal copy/photo columns, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
 
@@ -171,20 +225,21 @@ Responsive thresholds are 1150px, 800px and 540px, plus a 1600px wide-photo adju
 
 ## Elevation & Depth
 
-Flat fields and fine rules provide most structure. Depth belongs to photography and overlaid mobile navigation. The embedded map retains its existing internal overlays outside this system.
+Flat fields, white panels and fine rules provide most structure. Depth belongs to photography and temporary overlays rather than every card. Spatial maps retain their internal overlays for selection and inspection.
 
 - **Photo lift:** `0 12px 22px #172e6212`.
 - **Menu overlay:** `0 18px 35px #172e6226`.
+- **Consent overlay:** `0 12px 30px #172e621a`.
 
-**The Soft Depth Rule.** Use soft, offset depth for photographic frames and the mobile menu. Ordinary sections, tabs and FAQ rows are organized with flat color and fine rules.
+**The Soft Depth Rule.** Use soft depth for photographic frames and temporary navigation/consent overlays. Ordinary work panels, sections, tabs and FAQ rows rely on flat color and fine rules. Both the authentication card and its outer provider wrapper have no shadow.
 
-The photographic band uses 1200px perspective and unfolds from 12 degrees on the X axis and 0.96 scale to a level, full-size composition (scrub 0.7). Frames retain 900px perspective and initial rotations of -7, 4, -5 and 7 degrees, aligning to zero on scroll with alternating vertical offsets. Cropped images move from -3% to 3% vertically while scaling from 1.12 to 1.04. Fine pointers alone receive bounded tilt (approximately ±6 degrees) with 0.6s `power3.out` recovery. Already-visible title/frame entrances use `expo.out`; the community statement reads from a cobalt tint into white. These coordinated GSAP adaptations follow the 21st.dev Container Scroll Animation and Zoom Parallax references recorded in `.impeccable/home-redesign-sources.md`.
+Homepage-only motion: the photographic band uses 1200px perspective and unfolds from 12 degrees on the X axis and 0.96 scale to a level, full-size composition (scrub 0.7). Frames retain 900px perspective and initial rotations of -7, 4, -5 and 7 degrees, aligning to zero on scroll with alternating vertical offsets. Cropped images move from -3% to 3% vertically while scaling from 1.12 to 1.04. Fine pointers alone receive bounded tilt (approximately ±6 degrees) with 0.6s `power3.out` recovery. Already-visible title/frame entrances use `expo.out`; the community statement reads from a cobalt tint into white. These coordinated GSAP adaptations follow the 21st.dev Container Scroll Animation and Zoom Parallax references recorded in `.impeccable/home-redesign-sources.md`.
 
 The map reveal clips only two decorative white edge masks (4.5% wide, scrub 0.5). The canvas and its containing geometry stay untransformed and unclipped by authored scroll motion, preserving pointer coordinates and the mobile fixed selection panel. Reduced-motion preferences disable authored GSAP behavior, CSS animation and transitions; the decorative masks remain hidden and the map stays fully open.
 
 ## Shapes
 
-Controls use the gently rounded control radius; mark/menu use the panel radius and photo frames use the photo radius. Phone frames adapt to 11px. The tab-stage photograph uses 14px corners; its caption uses 9px. These are component forms, not a requirement to round every container.
+Controls and form fields use the gently rounded control radius; shared work panels, mark and menu use the panel radius, and photographic frames use the photo radius. Filter chips retain their observed pill silhouette; statuses and ruled learning rows need not become rounded cards. Builder preview/reading callouts also use 16px corners without making that the standard work-panel radius. Phone frames adapt to 11px. The tab-stage photograph uses 14px corners; its caption uses 9px. These are component forms, not a requirement to round every container.
 
 Photographs stay rectangular with ordinary cropping. The embedded hero portrait uses 25% corners. A circular yellow invitation (97px desktop) is hidden below 800px. Precise square pixel geometry remains in the mark and map motifs.
 
@@ -192,42 +247,67 @@ Photographs stay rectangular with ordinary cropping. The embedded hero portrait 
 
 ### Buttons
 
-Compact, confident and directional. Primary actions use cobalt/white; actions inside cobalt and the footer use yellow/ink. Both have 14px by 21px padding and a 52px minimum height, with a Lucide up-right arrow across a 24px gap. Hover changes fill, lifts 2px and shifts the arrow 2px right/up over 0.22s. These link actions have no extra authored active or disabled state.
+Compact, confident controls share cobalt/white primary and neutral outlined secondary treatments. The common action uses 12px by 21px padding, a 46px minimum height and the action type role. Secondary hover adds surface tint with a cobalt border. Disabled controls lower opacity and retain their actual unavailable state. Community and market actions keep local 46-48px working heights and compact padding. State transitions are brief color/border changes (0.16-0.18s ease-out); operating controls do not inherit the photographic montage.
 
-The header action has a thin neutral outline, control radius and 13px by 17px padding; hover becomes white. Text actions use a fine bottom rule and 9px vertical padding. Keyboard focus uses a 3px orange outline with 5px offset.
+Homepage actions retain 14px by 21px padding and a 52px minimum height, with a Lucide up-right arrow across a 24px gap. Yellow/ink actions contrast with cobalt and dark fields. Hover changes fill, lifts 2px and shifts the arrow 2px right/up over 0.22s. Header/text actions retain their local outlined/ruled forms. Shared keyboard focus is a 3px orange outline with 3px offset; homepage focus keeps its 5px offset.
 
 ### Navigation
 
-Compact Inter links reveal a fine underline from the left over 0.22s. Below 800px a 44px menu control opens a white rounded overlay with ruled links, expanded-state semantics, link closure and Escape handling. The login link hides below 540px. This homepage owns its navigation; shared mobile navigation remains on other routes.
+The shared responsive header uses the yellow 1M mark, compact Inter links, a visible current-page underline/cobalt treatment and outlined profile action. A 44px menu button exposes all destinations; the menu closes on navigation, outside pointer input and Escape, with Escape returning focus to its trigger. Contextual account/community links and the community sidebar remain below the shared brand header; selected sidebar rows use cobalt/white.
+
+The homepage keeps its own fine-underline navigation and white mobile overlay below 800px. Tools keep their local workspace header/navigation. The saved example keeps its archived navigation. No route should display a duplicate platform mark merely to repeat the brand.
+
+### Inputs / Fields
+
+White fields use ink values, muted placeholders, a neutral border and the control radius. The shared field uses 12px by 14px padding and a 46px minimum height; builder, community and market forms retain close native variants. Cobalt marks caret, checked state and focused field borders; the orange keyboard outline remains visible. Labels stay attached to their input, help/error copy stays beside the relevant field, and select/checkbox/radio controls preserve native behavior. Errors and notices use readable semantic foreground/background pairs rather than a second brand accent.
+
+### Icons
+
+Platform-owned tools, form callouts, category illustrations and empty states use the existing Lucide/SVG drawing language. User-authored link emojis remain profile content and are preserved; they do not become platform control icons.
+
+### Chips / Filters
+
+Dicas category filters use small pill controls: cobalt/white when selected, neutral outline and muted text otherwise, with a cobalt hover border and pressed-state semantics on category choices. Form multi-select choices use rounded rectangular native-checkbox labels with pale cobalt checked backgrounds. Status labels communicate actual state; they are not decorative categories.
+
+### Cards / Containers
+
+Shared operation panels are white with a thin neutral rule and the panel radius, normally flat at rest. Builder/market cards use 28px interior padding, reducing to 22px on small screens. Community uses ruled rows, sections and task grids rather than wrapping every item in a card. The layout keeps real empty states, actual counts and an appropriate next action.
 
 ### Photographic Frames
 
-Four individually rotated editorial frames use cropped images, soft depth and white inset captions with 10px padding. These are not profile cards or links. Pointer tilt and scroll alignment belong to one coordinated montage. Every raster retains its verified origin in `.impeccable/home-redesign-sources.md`.
+Four individually rotated homepage editorial frames use cropped images, soft depth and white inset captions with 10px padding. These are not profile cards or links. Pointer tilt and scroll alignment belong to one coordinated montage. Every raster retains its verified origin in `.impeccable/home-redesign-sources.md`.
 
 ### Community Tabs
 
-Three equal tabs sit between cobalt-tinted rules. Selected text is white with a 3px yellow indicator; inactive text is tinted. Minimum height is 68px, reducing to 64px on phones. A roving tab stop supports arrow keys, Home and End; the current panel refers to its active tab. Panel changes use a 0.4s entrance with a reduced-motion fallback.
+The homepage's three equal tabs sit between cobalt-tinted rules. Selected text is white with a 3px yellow indicator; inactive text is tinted. Minimum height is 68px, reducing to 64px on phones. A roving tab stop supports arrow keys, Home and End; the current panel refers to its active tab. Panel changes use a 0.4s entrance with a reduced-motion fallback. This signature belongs to the homepage, distinct from the operational community sidebar.
 
 ### FAQ Disclosure
 
-Native `details`/`summary` rows have fine separators, an 84px desktop minimum height and 22px vertical padding. The SVG plus rotates 45 degrees when expanded. Answers have generous line-height and a 65ch maximum measure. Phone rows retain an 83px minimum height.
+Native `details`/`summary` homepage rows have fine separators, an 84px desktop minimum height and 22px vertical padding. The SVG plus rotates 45 degrees when expanded. Answers have generous line-height and a 65ch maximum measure. Phone rows retain an 83px minimum height.
 
-### Embedded Pixel Map
+### Pixel Map / Profile Preview
 
-The homepage adds a full-width dark wrapper, toolbar and truthful empty state around shared `PixelGrid`, followed by compact pricing, real availability and an action. Real records, canvas selection, filters, zoom, purchase controls and profile popups retain legacy implementation. The homepage supplies a Lucide pointer for its instruction. Its internal dark/pink/gold chips and controls do not define homepage-wide primitives. No new homepage input or chip system is synthesized in the sidecar.
+The homepage retains its full-width dark wrapper, toolbar and truthful empty state around shared `PixelGrid`, followed by compact pricing, real availability and an action. Canvas selection, filters, zoom and profile popups retain their actual data/geometry. Purchase keeps quantity/orientation/location controls and an explicitly illustrative enlarged selection preview. Dark map space makes tiny colored pixels legible; it does not license dark/gold purchase-form chrome. The builder preview updates from the local draft and labels itself illustrative; account/publication requirements remain explicit.
+
+### Feedback / Loading / Consent
+
+Not-found, loading and error pages use paper, ink, Archivo purpose headings and the common action pair. Loading exposes a status and hides decorative skeletons from assistive technology. Consent uses a compact white panel with fine rule, panel radius, brief explanatory copy and explicit choices. Authentication receives the shared paper/cobalt/form appearance, explicit Archivo form titles, flat provider card wrappers and Portuguese Clerk localization; no visual change bypasses an access gate.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep these tokens scoped to the redesigned homepage and preserve each incumbent surface's visual authority.
+- **Do** use one shared paper/ink/cobalt/yellow identity across the product while retaining each task's structure.
 - **Do** let editorial photography and the real interactive map carry visual evidence.
 - **Do** use the cobalt/yellow action pair according to the surrounding field.
-- **Do** preserve keyboard focus, semantic tabs, native disclosure and reduced-motion behavior.
+- **Do** preserve keyboard focus, native forms, semantic tabs, disclosure and reduced-motion behavior.
 - **Do** retain raster attribution and distinguish editorial imagery from actual profiles.
+- **Do** keep the homepage's three equal entry actions and full-width map as its second section.
+- **Do** preserve the explicitly archived example and functional map/camera/content-color exceptions.
 
 ### Don't:
-- **Don't** apply the homepage palette, Archivo face or rounded photo language to operational pages or the saved cream/lime example by default.
-- **Don't** turn the old emoji feature-tile layout or glowing pricing funnel into reusable homepage patterns.
+- **Don't** give purchase, creation, community or account pages independent platform palettes or display faces.
+- **Don't** apply the homepage's photographic choreography or hero sizing to working forms and reading pages.
+- **Don't** turn the old emoji feature-tile layout or glowing pricing funnel into reusable product patterns.
 - **Don't** treat editorial photographs as members, endorsements, testimonials or campaign results.
-- **Don't** replace real map records or its empty state with invented profiles or counts.
-- **Don't** introduce labels above headings or emoji/glyph substitutes for the homepage's SVG icon system.
+- **Don't** replace real map records or truthful empty states with invented profiles or counts.
+- **Don't** introduce labels above headings or emoji/glyph substitutes for the SVG icon system.

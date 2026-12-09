@@ -16,7 +16,7 @@ export function SendBriefingButton({ blockId, instagramHandle, className }: Prop
     <>
       <button
         onClick={() => setOpen(true)}
-        className={className ?? 'flex w-full items-center justify-center gap-2 rounded-2xl border border-gold/25 bg-gold/8 py-3.5 text-sm font-bold text-gold transition-all hover:bg-gold/12 active:scale-[0.98]'}
+        className={className ?? 'flex w-full items-center justify-center gap-2 rounded-2xl border border-cobalt/25 bg-cobalt/8 py-3.5 text-sm font-bold text-cobalt transition-all hover:bg-cobalt/12 active:scale-[0.98]'}
       >
         💼 Enviar briefing de campanha
       </button>

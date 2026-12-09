@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function SucessoPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-dark" />}>
+    <Suspense fallback={<div className="min-h-screen bg-paper" />}>
       <SuccessClient />
     </Suspense>
   )

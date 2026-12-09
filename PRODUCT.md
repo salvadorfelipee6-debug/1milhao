@@ -23,3 +23,7 @@ O pacote é gratuito e funciona sem conta e sem API de IA. Rascunhos e progresso
 
 ## Contexto atual
 Aplicação Next.js com PostgreSQL, perfis vinculados a blocos de pixels pagos, descoberta, portfólio UGC, links sociais e briefings diretos. Integrações reais de redes sociais e um marketplace de campanhas ainda não foram confirmados.
+
+## Identidade em todo o produto
+
+Em 9 de dezembro de 2026, o proprietário pediu a revisão de todas as páginas ao mostrar a diferença entre compra e criação de perfil, e delegou a decisão profissional. A identidade aprovada da página inicial passa a orientar o produto: papel frio, tinta escura, azul cobalto, amarelo da marca, títulos Archivo e leitura/controles Inter. Cada área conserva a organização própria da sua tarefa, com navegação, controles e estados consistentes. O exemplo em `/exemplos/inicio` permanece arquivado com seu visual anterior. O mapa e as prévias espaciais mantêm a superfície escura necessária para mostrar os pixels; as cores reais de redes e as escolhas dos perfis não viram novas identidades da plataforma.
