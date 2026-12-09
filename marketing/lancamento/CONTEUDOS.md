@@ -1,18 +1,20 @@
 # Conteúdos de lançamento
 
-Pacote de produção original para a 1M. Público: quem quer começar a criar e quem já produz e precisa organizar o trabalho. Voz: brasileira, direta, próxima, sem chamar a pessoa de “especialista” nem prometer dinheiro fácil. Uma peça, uma próxima ação.
+Pacote de produção original para a **1M Influencer**, plataforma para criadores de conteúdo e marcas. Público principal: quem quer começar a criar e quem já produz e precisa organizar o trabalho. Voz: brasileira, direta, próxima e dinâmica. Cada peça parte de uma situação, entrega um exemplo ou demonstração e conduz a uma ação.
+
+Revisado em 9/12/2026 com o [guia de posicionamento e comunicação](../COMUNICACAO-E-POSICIONAMENTO.md). A pesquisa de referência separa textos pessoais de Fernando Miranda e páginas da Staage; os roteiros abaixo são originais da 1M. O funcionamento demonstrado é a prova inicial da oferta.
 
 As peças só entram no ar depois das condições do calendário e do [lançamento](../../LANCAMENTO.md). São materiais prontos para revisão e produção; não foram publicados ou enviados. Não usar tela de teste como depoimento ou resultado real.
 
 ## Perfis sociais
 
-**Nome de exibição:** 1M | Creators e marcas
+**Nome de exibição:** 1M Influencer | Conteúdo e marcas
 
 **Bio curta:**
 
-> Seu conteúdo, seu lugar.
-> Página grátis + ferramentas para criar.
-> Conheça a comunidade 1M ↓
+> Te ajudamos a criar conteúdo e apresentar seu trabalho.
+> Ferramentas, página grátis e comunidade.
+> Comece aqui ↓
 
 **Link de perfil:** `https://1milhao-sigma.vercel.app/` — o site oferece os caminhos de página, ferramentas, comunidade e marcas. Só anunciar o endereço social depois de verificar que ele pertence à plataforma; não inventar um @.
 
@@ -26,19 +28,23 @@ Gravar vertical, com rosto ou mãos reais e captura do produto. Mostrar o primei
 
 Os roteiros abaixo têm duração alvo de 25–40 segundos, ajustável pela fala real. Não acelerar para encaixar todo o texto. Usar as próprias ferramentas da 1M para leitura e gravação; baixar o arquivo antes de fechar a aba.
 
+Antes de gravar, identificar o gatilho e a demonstração de cada peça. Usar o texto como fala, com pausas naturais e exemplos visuais. Cortes acompanham o avanço da explicação, sem impor uma regra de algoritmo ou prometer retenção. Ler e ajustar ao tempo real de gravação.
+
 ## R01 — Uma página para mostrar seu trabalho
 
-**Capa:** Seu trabalho merece um endereço.
+**Capa:** Se uma marca pedisse seu trabalho hoje?
+
+**Gatilho:** curiosidade e prontidão. **Prova:** prévia real da página.
 
 **Fala:**
 
-> Se uma marca pedir para ver seu trabalho agora, o que você manda? Dá para juntar seus vídeos, redes e forma de contato numa página só. Na 1M, você monta a página, vê como ela vai ficar e cria a conta na hora de publicar. É grátis. Pode começar com poucos exemplos, desde que sejam seus. Depois, copie o endereço e compartilhe onde fizer sentido. Abra o site e toque em criar minha página.
+> Se uma marca pedisse três exemplos do seu trabalho, quais você mandaria? Escolha um que mostre o que você sabe produzir e comece sua página. Na 1M Influencer, você junta vídeos, redes e contato, confere a prévia e cria sua conta na hora de publicar. A página é grátis. Depois, seu trabalho fica num endereço que você pode compartilhar. Abra o editor pelo link do perfil e monte a sua.
 
 **Imagens:** 0–4 s: pessoa com a pergunta na tela; 4–13 s: editor com dados explicitamente de demonstração; 13–24 s: prévia de redes/portfólio; final: caminho `/criar`. Não concluir uma publicação de teste no banco público apenas para filmar.
 
 **Legenda pronta:**
 
-> Seus vídeos estão em vários lugares? Organize uma página com seus exemplos, redes e contato. Você monta, confere a prévia e publica grátis com uma conta. O espaço no mapa é opcional. Comece em 1milhao-sigma.vercel.app/criar — pelo link do perfil.
+> Quando pedirem seu trabalho, tenha o que mostrar. Reúna seus exemplos, redes e contato numa página grátis. Você monta, confere a prévia e cria sua conta para publicar. O espaço no mapa é opcional. Monte sua página em /criar pelo link do perfil.
 
 **CTA:** Monte sua página grátis.
 
@@ -46,95 +52,107 @@ Os roteiros abaixo têm duração alvo de 25–40 segundos, ajustável pela fala
 
 **Capa:** Não sabe o que gravar primeiro?
 
+**Gatilho:** identificação e progresso. **Prova:** uma ideia transformada em roteiro na ferramenta.
+
 **Fala:**
 
-> Pega uma coisa que você usa e conhece. Agora pensa: que dúvida alguém teria antes de usar isso? Seu primeiro vídeo pode responder só essa dúvida. Mostre a situação, demonstre como você faz e conte o que realmente aconteceu. Não precisa fingir parceria nem inventar resultado. Nas ferramentas gratuitas da 1M, você organiza a ideia e monta um roteiro. O objetivo de hoje é terminar um exemplo simples, não fazer o vídeo perfeito.
+> Seu primeiro vídeo pode começar com uma coisa que você sabe fazer. Organizar uma gaveta, preparar uma receita ou explicar uma função do celular. Escolha uma dúvida que alguém teria sobre isso. Mostre a situação, grave como você faz e conte o que aconteceu. Nas ferramentas gratuitas da 1M, você coloca essa ideia num roteiro e prepara a gravação. Escolha um assunto e termine esse primeiro exemplo.
 
 **Imagens:** objeto comum sem foco em marca; mão demonstrando; tela de ideia e roteiro; trecho de gravação real. Não simular resultado de saúde, finanças ou desempenho do produto.
 
 **Legenda pronta:**
 
-> Uma dúvida, uma demonstração, uma conclusão honesta. Esse já pode ser seu primeiro exemplo de conteúdo. Abra /ferramentas pelo site da 1M e transforme a ideia num roteiro. As informações ficam neste navegador; baixe uma cópia para guardar.
+> Que dúvida você consegue responder com uma demonstração? Pode ser um assunto da sua rotina. Abra as ferramentas da 1M e transforme a ideia num roteiro. São gratuitas e funcionam sem conta. Os rascunhos ficam neste navegador; baixe uma cópia para guardar.
 
 **CTA:** Monte seu primeiro roteiro.
 
 ## R03 — Três jeitos de começar um vídeo
 
-**Capa:** Como começar sem travar.
+**Capa:** Dê um motivo para continuar assistindo.
+
+**Gatilho:** utilidade imediata. **Prova:** três aberturas ligadas ao mesmo assunto.
 
 **Fala:**
 
-> Está travando na primeira frase? Tenta uma destas três aberturas. Pergunta: “Você também se perde na hora de organizar seus vídeos?” Demonstração: “Vou juntar meu portfólio nesta página.” Ou situação: “Uma marca pediu meus exemplos e eu tinha tudo espalhado.” Escolha a que combina com o que você vai mostrar. A abertura precisa cumprir o que promete. Nas ferramentas da 1M, você pode testar a frase dentro do seu roteiro.
+> Sua primeira frase precisa ajudar a pessoa a entender por que vale continuar. Para um vídeo de organização, você pode abrir com uma dúvida: “Onde está aquele vídeo que você queria mostrar?” Pode mostrar a tela: “Vou reunir meus exemplos nesta página.” Ou propor uma situação: “Imagine uma marca pedindo seus vídeos agora.” Escolha uma abertura que o conteúdo consiga desenvolver. Nas ferramentas da 1M, você pode encaixar essa frase no seu roteiro.
 
 **Imagens:** três tomadas com a mesma pessoa, marcadas Pergunta / Demonstração / Situação; depois mostrar um roteiro com um exemplo. Nada de números de viralização fictícios.
 
 **Legenda pronta:**
 
-> Você não precisa começar gritando. Pode começar com uma dúvida, mostrar o que vai fazer ou contar uma situação concreta. Escolha uma abertura que seu vídeo consiga responder. Salve para a próxima gravação e teste em /ferramentas.
+> Uma dúvida, uma demonstração ou uma situação concreta podem abrir seu próximo vídeo. O assunto precisa entregar o que a frase sugere. Escolha uma abertura e teste no seu roteiro em /ferramentas, pelo site da 1M.
 
 **CTA:** Teste uma abertura no seu roteiro.
 
 ## R04 — Como se apresentar para uma marca
 
-**Capa:** O que mandar para uma marca?
+**Capa:** Antes de pedir parceria, tenha uma ideia.
+
+**Gatilho:** preparação para um objetivo desejado. **Prova:** apresentação identificada como exemplo.
 
 **Fala:**
 
-> “Oi, faz parceria?” deixa a marca sem saber o que você oferece. Tente algo mais claro: “Sou a Ana, crio vídeos sobre organização e pensei numa demonstração do uso do seu produto numa rotina pequena. Estes são meus exemplos. Se vocês estiverem buscando esse formato, podemos conversar sobre o briefing?” É um modelo, não uma mensagem para copiar e disparar. Pesquise a empresa, adapte a ideia e respeite o canal de contato. A 1M ajuda a organizar essa apresentação.
+> Antes de pedir uma parceria, dê à marca uma ideia do que você consegue produzir. Um exemplo: “Sou a Ana, crio vídeos sobre organização e pensei em mostrar como seu produto cabe numa rotina pequena. Aqui estão meus exemplos. Se esse formato fizer sentido, podemos alinhar o que vocês precisam?” Adapte ao produto e use o canal de contato indicado pela empresa. A ferramenta de apresentação da 1M ajuda a organizar esse texto com seus próprios exemplos.
 
 **Imagens:** escrever a apresentação em tela com selo “EXEMPLO”; mostrar ferramenta de apresentação; não filmar envio real. Ana é personagem de exemplo, não creator contratado.
 
 **Legenda pronta:**
 
-> Quem você é + o que cria + uma ideia relevante + seus exemplos. Comece por aí e combine escopo, prazo e valor antes de produzir. A mensagem é um exemplo para adaptar, sem envio automático. Monte sua apresentação em /ferramentas.
+> Sua apresentação precisa mostrar o que você cria e uma ideia relevante para aquela empresa. Reúna exemplos próprios e adapte a mensagem ao produto. Antes de produzir, combine entregas, prazo, valor e direitos de uso. Prepare sua apresentação em /ferramentas. O texto é um modelo; o envio é feito por você.
 
 **CTA:** Prepare sua apresentação.
 
 ## R05 — O que é a comunidade 1M
 
-**Capa:** Poucos seguidores? Pode começar.
+**Capa:** O que acontece depois da sua inscrição?
+
+**Gatilho:** curiosidade e pertencimento. **Prova:** inscrição e regras reais da comunidade.
 
 **Fala:**
 
-> Você não precisa ter milhares de seguidores para se inscrever na comunidade 1M. Ela é gratuita para maiores de dezoito anos, com e-mail verificado. Você conta o que cria, seus temas e sua disponibilidade. A equipe analisa a inscrição e, quando existir uma oportunidade compatível, pode enviar um convite com as condições. Você decide se aceita. Entrar não garante trabalho nem renda, mas deixa sua apresentação organizada para essa conversa. Conheça a comunidade no site.
+> O que acontece depois que você entra na comunidade 1M? Primeiro, você conta o que cria, seus temas e sua disponibilidade. A equipe analisa a inscrição e pode pedir algum ajuste. Quando houver uma oportunidade compatível, pode enviar um convite com as condições. Você decide se aceita. A comunidade é gratuita, a partir de dezoito anos, com e-mail verificado e sem mínimo de seguidores. Participar não garante convite, trabalho ou renda. Conheça as regras pelo site.
 
 **Imagens:** inscrição, explicação de temas/disponibilidade e regras públicas; não mostrar um convite real inexistente nem uma lista de marcas fictícias. Só publicar quando houver administração operando.
 
 **Legenda pronta:**
 
-> A inscrição é gratuita, passa por análise e não exige mínimo de seguidores. É para maiores de 18 anos, com conta verificada. Convites dependem das oportunidades, do seu perfil e da sua disponibilidade. Você pode recusar. Leia as regras e conheça a comunidade pelo site da 1M.
+> Você está começando e quer apresentar o que cria? A comunidade 1M recebe inscrições a partir de 18 anos, com e-mail verificado e sem mínimo de seguidores. A equipe analisa os dados. Convites dependem das oportunidades, do perfil e da disponibilidade; participação não garante contratação ou renda. Conheça a comunidade pelo link do perfil.
 
 **CTA:** Conheça a comunidade.
 
 ## R06 — Antes de aceitar uma parceria
 
-**Capa:** Combine isso antes de gravar.
+**Capa:** Onde a marca vai usar seu vídeo?
+
+**Gatilho:** antecipação de uma decisão importante. **Prova:** checklist e condições de um convite de demonstração.
 
 **Fala:**
 
-> Antes de dizer sim para uma parceria, confira: o que você vai entregar, até quando, como será pago e onde a marca poderá usar o conteúdo. Se tiver comissão, pergunte como as vendas serão atribuídas e quem faz o pagamento. Se tiver produto enviado, confirme a entrega. E deixe por escrito quantos ajustes estão incluídos. Um combinado claro ajuda você a decidir se a parceria faz sentido. Na comunidade 1M, essas condições precisam aparecer antes do aceite.
+> Onde a marca vai usar seu vídeo depois que ele estiver pronto? Essa conversa precisa acontecer antes da gravação. Combine os canais, o prazo de uso e se o material vai para anúncios. Confira também a entrega, os ajustes e como será pago. Em afiliação, pergunte como as vendas serão atribuídas e quem faz o repasse. Na comunidade 1M, as condições precisam aparecer antes do aceite. Guarde esse combinado por escrito.
 
 **Imagens:** checklist manuscrito/na tela com Entrega / Prazo / Pagamento / Uso / Ajustes; demonstrar regras, sem dados privados. É orientação geral de organização, não análise de contrato individual.
 
 **Legenda pronta:**
 
-> Salve para consultar antes da próxima proposta: entrega, prazo, pagamento, uso do conteúdo e ajustes. Afiliação também precisa de regra de atribuição. Na 1M, o painel organiza convites e entregas; os repasses seguem o responsável indicado na oportunidade. Leia /comunidade/regras.
+> Antes de aceitar, entenda o que a marca quer produzir e como pretende usar o material. Confira entrega, prazo, pagamento e ajustes. Na 1M, o painel organiza convites e entregas; os repasses seguem o responsável indicado na oportunidade. Confira o processo em /comunidade/regras.
 
 **CTA:** Confira as condições antes de aceitar.
 
 ## R07 — Melhorou ou só pareceu melhor?
 
-**Capa:** Compare seus vídeos com calma.
+**Capa:** O que mudou no seu último vídeo?
+
+**Gatilho:** curiosidade sobre o próprio progresso. **Prova:** comparação com dados explicitamente ilustrativos.
 
 **Fala:**
 
-> Um vídeo teve mais curtidas. Isso quer dizer que ficou melhor? Depende do que você queria fazer e de quantas pessoas viram. Compare vídeos da mesma rede, depois do mesmo tempo de publicação. Escolha uma mudança por vez: a abertura, a demonstração ou o pedido final. Na 1M, você preenche seus números e compara os testes. A ferramenta não entra na sua conta e não inventa resultado. Use o que aprendeu para decidir o próximo vídeo.
+> Você mudou a abertura, o assunto e a duração do vídeo. Agora ficou difícil saber o que ajudou. No próximo teste, escolha uma mudança principal e compare conteúdos da mesma rede, depois do mesmo tempo de publicação. Na 1M, você informa os números e registra a comparação para orientar o próximo teste. A ferramenta usa os dados que você preenche; suas redes não são conectadas automaticamente. Abra a comparação e organize o que quer testar.
 
 **Imagens:** ferramenta de comparação; qualquer número em tela deve ter “DADOS ILUSTRATIVOS”. Não atribuir valores a usuários ou alegar ganho causado pelo site.
 
 **Legenda pronta:**
 
-> Mesma rede. Mesmo tempo de publicação. Uma mudança de cada vez. Compare o que aconteceu com o objetivo do seu conteúdo. A ferramenta usa os dados que você informa e mantém o rascunho neste navegador. Abra /ferramentas para preparar seu próximo teste.
+> Escolha uma mudança para observar no próximo conteúdo. Compare na mesma rede e com a mesma janela de tempo, olhando o objetivo do vídeo. A ferramenta da 1M usa os dados que você informa e mantém o rascunho neste navegador. Organize seu próximo teste em /ferramentas.
 
 **CTA:** Organize seu próximo teste.
 
@@ -144,15 +162,17 @@ Publicar apenas depois da validação das vendas, atendimento e condições come
 
 **Capa:** Seu lugar no mapa. Uma vez só.
 
+**Gatilho:** posse e permanência. **Prova:** mapa, dimensões e preço reais. Material em espera até a liberação comercial.
+
 **Fala:**
 
-> Um milhão de pixels para formar um mapa de creators. Na 1M, você escolhe seu espaço a partir de um pixel por noventa e nove centavos. É uma compra única: seu bloco fica no mapa para sempre, sem mensalidade nem renovação, conforme os termos do serviço. Mais pixels deixam seu bloco maior; não significam mais seguidores nem resultado garantido. E você pode criar sua página grátis sem comprar. Se o mapa fizer sentido para você, escolha seu lugar no site.
+> Um milhão de pixels. Qual espaço vai levar o seu nome? No mapa da 1M, você escolhe a área do seu bloco a partir de um pixel por noventa e nove centavos. Paga uma vez e seu espaço fica para sempre, sem mensalidade nem renovação, conforme os termos do serviço. O tamanho representa área no mapa; audiência e resultados não são garantidos. A página gratuita é uma opção independente. Conheça o mapa e escolha seu espaço.
 
 **Imagens:** mapa real vazio ou com perfis autorizados; seleção de 1px e de uma área maior; valor calculado de verdade; corte antes de efetuar pagamento. O mapa tem um milhão de posições, não um milhão de pessoas cadastradas.
 
 **Legenda pronta:**
 
-> Um espaço no mapa, em pagamento único. A partir de 1 pixel por R$ 0,99. Sem mensalidade ou renovação, conforme os termos do serviço. O tamanho do bloco representa a área comprada; não promete audiência, seguidores ou renda. Sua página gratuita continua sendo outra opção. Conheça o mapa no site da 1M.
+> Um espaço para o seu trabalho no mapa de um milhão de pixels. A compra começa em 1 pixel por R$ 0,99, em pagamento único e permanente, sem mensalidade ou renovação, conforme os termos do serviço. O tamanho do bloco representa área e não garante audiência, seguidores ou renda. A página gratuita é uma opção independente. Escolha seu espaço no site da 1M.
 
 **CTA:** Escolha seu lugar no mapa.
 
@@ -166,13 +186,15 @@ Em outro dia, repetir a estrutura com ferramenta e roteiro; em outro, comunidade
 
 ## Legendas das artes
 
-**Página:** Seu trabalho pode ficar mais fácil de apresentar. Junte seus exemplos, redes e contato em uma página gratuita. Monte e veja a prévia em /criar. Conta só na hora de publicar; espaço no mapa é opcional.
+**Página:** Quando pedirem seu trabalho, tenha o que mostrar. Reúna exemplos, redes e contato numa página grátis. Você monta, confere a prévia e cria sua conta na hora de publicar. Comece em /criar pelo link do perfil. Espaço no mapa é opcional.
 
-**Ferramentas:** Está começando? Escolha uma ideia, organize o roteiro e grave um exemplo. As ferramentas da 1M são gratuitas e não precisam de conta. Os rascunhos ficam neste navegador: baixe uma cópia para guardar. Abra /ferramentas.
+**Ferramentas:** Seu próximo vídeo pode responder uma dúvida sobre algo que você sabe fazer. Escolha o assunto e coloque a ideia num roteiro com as ferramentas grátis da 1M. Elas funcionam sem conta e mantêm os rascunhos neste navegador; baixe uma cópia para guardar. Comece em /ferramentas.
 
-**Comunidade:** A comunidade 1M recebe inscrições de maiores de 18 anos, sem mínimo de seguidores. Participação gratuita, com análise da equipe. Não garante contratação, convite ou renda. Conheça as regras e se inscreva em /comunidade.
+**Comunidade:** Conte o que você cria, seus temas e sua disponibilidade. A comunidade 1M é gratuita, a partir de 18 anos, com e-mail verificado e análise da equipe. Não exige mínimo de seguidores nem garante convite, contratação ou renda. Conheça o processo em /comunidade.
 
-**Marcas:** Antes de escolher perfis, organize objetivo, público, entregas, prazo, orçamento e direitos de uso. A 1M reúne apresentação de creators e ferramentas para essa conversa. Explore os perfis disponíveis em /marcas; se ainda não houver perfis compatíveis, o próximo passo é captar uma base real, não prometer uma lista pronta.
+**Marcas:** Seu produto precisa de uma demonstração, uma receita ou outro formato? Comece pelo objetivo. Na 1M, conheça os exemplos dos perfis disponíveis e inicie a conversa para alinhar entrega, prazo, valor e uso do conteúdo. Explore /marcas.
+
+**Operação, fora da legenda:** publicar a peça de marcas quando a base permitir essa exploração. A base inicial ainda precisa ser formada.
 
 ## Publicação e aprendizagem
 

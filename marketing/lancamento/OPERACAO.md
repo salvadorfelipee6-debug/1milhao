@@ -1,6 +1,8 @@
 # Operação inicial da 1M
 
-Proposta: ajudar quem cria conteúdo a organizar seu trabalho, aprender a produzir e ser apresentado a marcas quando houver uma oportunidade compatível. Página, ferramentas e comunidade gratuitas; compra de espaço permanente no mapa é opcional. A oferta não é compra de seguidores.
+Categoria: **plataforma para criadores de conteúdo e marcas**. Proposta: ajudar você a começar a criar conteúdo, reunir seu trabalho em uma página e se preparar para conversar com marcas. A comunidade organiza apresentações e convites quando houver uma oportunidade compatível. Página, ferramentas e comunidade gratuitas; compra de espaço permanente no mapa é opcional.
+
+Nas apresentações e no atendimento, seguir o [guia de comunicação](../COMUNICACAO-E-POSICIONAMENTO.md). A linguagem comercial usa interesse, exemplo e próximo passo; as condições de uma parceria precisam permanecer completas e compreensíveis.
 
 ## Frentes e ofertas
 

@@ -4,7 +4,7 @@ Página gratuita, ferramentas de criação, comunidade de creators e mapa com es
 
 **Lançamento:** veja [LANCAMENTO.md](LANCAMENTO.md) para entregas, impedimentos reais e verificação. O produto está publicado; pagamento, e-mail de produção, identidade de atendimento e credenciais ainda exigem as etapas registradas ali.
 
-**Comunicação:** [conteúdos prontos](marketing/lancamento/CONTEUDOS.md), [calendário](marketing/lancamento/CALENDARIO.csv), [artes](marketing/lancamento/artes.html) e [operação](marketing/lancamento/OPERACAO.md).
+**Comunicação:** [posicionamento e voz](marketing/COMUNICACAO-E-POSICIONAMENTO.md), [pesquisa Fernando Miranda/Staage](marketing/pesquisa-influenciadores/COMUNICACAO-FERNANDO-STAAGE-2026-12-09.md), [conteúdos prontos](marketing/lancamento/CONTEUDOS.md), [calendário](marketing/lancamento/CALENDARIO.csv), [artes](marketing/lancamento/artes.html) e [operação](marketing/lancamento/OPERACAO.md).
 
 ## Stack
 

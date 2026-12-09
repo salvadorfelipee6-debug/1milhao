@@ -1,5 +1,7 @@
 # Pacote de lançamento
 
+Direção editorial: [como a 1M se comunica](../COMUNICACAO-E-POSICIONAMENTO.md). Categoria: plataforma para criadores de conteúdo e marcas. Roteiros revisados com abertura, gatilho, demonstração e ação, usando referências de estrutura de Fernando Miranda e Staage e linguagem original da 1M.
+
 - `artes/`: oito PNGs finais, quatro mensagens em feed 1080×1350 e Stories 1080×1920. `previa.png` é só a visão conjunta, não uma peça para publicar.
 - `artes.html`: fonte editável das peças, com a tipografia Archivo incluída em `fontes/` sob licença OFL. Não é uma nova página do produto.
 - `CONTEUDOS.md`: bio, destaques, oito roteiros com fala/cenas/legendas, sequência de Stories e instruções de publicação. O roteiro de pixels está em espera.

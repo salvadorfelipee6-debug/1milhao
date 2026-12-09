@@ -9,6 +9,14 @@ O proprietário informou **1M Influencer** como nome comercial. Usar essa grafia
 
 Domínio próprio e contatos oficiais ainda não foram definidos. Não inventar e-mail, WhatsApp ou perfil social. O nome comercial informado não identifica por si só o responsável legal pela operação; essa identificação continua pendente para os documentos comerciais.
 
+## Posicionamento e comunicação
+
+A 1M Influencer é uma **plataforma para criadores de conteúdo e marcas**. Ajuda a pessoa a começar a criar, reunir seu trabalho em uma página e se preparar para conversar com marcas. Para empresas, oferece descoberta de perfis disponíveis, exemplos e um caminho para alinhar conteúdo e condições.
+
+O proprietário pediu linguagem dinâmica, interesse e gatilhos, com Fernando Miranda e Staage como referências. A voz da 1M usa aberturas fortes, situações reconhecíveis, explicações simples, demonstração e ação clara, com texto original e promessas sustentadas pelo produto. Referências pessoais e corporativas foram analisadas separadamente; a pesquisa não comprova conversão nem acesso a todo o conteúdo do Instagram.
+
+Ler `.agents/product-marketing.md` antes de criar comunicação. O guia aplicável é `marketing/COMUNICACAO-E-POSICIONAMENTO.md`; a pesquisa com fontes está em `marketing/pesquisa-influenciadores/COMUNICACAO-FERNANDO-STAAGE-2026-12-09.md`.
+
 ## Pessoas
 - Criadores iniciantes precisam mostrar seu trabalho e encontrar caminhos para parcerias, inclusive sem grande audiência.
 - Influenciadores estabelecidos precisam apresentar sua presença e receber briefings de marcas.

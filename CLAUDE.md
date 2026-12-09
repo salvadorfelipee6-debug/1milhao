@@ -3,6 +3,8 @@
 Mapa permanente dos influencers do Brasil: 1.000.000 de pixels, cada bloco é um perfil.
 Comunicação com o usuário e toda a copy do site: **português brasileiro**.
 
+Para copy e conteúdos, ler primeiro `.agents/product-marketing.md` e `marketing/COMUNICACAO-E-POSICIONAMENTO.md`. O proprietário pediu voz dinâmica com gatilhos, inspirada na estrutura de textos de Fernando Miranda e Staage: atenção, explicação, demonstração e ação. Usar linguagem original da 1M e condições reais do produto. A marca é **1M Influencer**, plataforma para criadores de conteúdo e marcas.
+
 ## Estado atual — dezembro de 2026
 
 Consulte primeiro `PRODUCT.md`, `DESIGN.md` e `LANCAMENTO.md`. Os trechos datados de julho abaixo são histórico, não uma descrição atual de testes, identidade ou bugs. Em 9/12 o proprietário autorizou concluir o lançamento e atuar na operação de conteúdo. A revisão de pagamento foi incluída nessa autorização; não está mais limitada à antiga fase visual. A configuração do administrador continua pendente por decisão explícita do proprietário.

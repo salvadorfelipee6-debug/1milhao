@@ -2,6 +2,8 @@
 
 Versão de lançamento, 20/11/2026. Objetivo: atrair criadores e marcas para uma rede útil, medir ativação e só então ampliar investimento. O perfil é gratuito; o espaço no mapa é opcional e pago. Não anunciar resultados, parcerias ou campanhas que ainda não existam.
 
+Direção de comunicação atualizada em 9/12/2026: [posicionamento e voz da 1M](COMUNICACAO-E-POSICIONAMENTO.md). Categoria: plataforma para criadores de conteúdo e marcas. Toda nova peça usa situação concreta, benefício, demonstração e próximo passo, com gatilhos ligados à entrega real. Para produção imediata, usar os [roteiros revisados](lancamento/CONTEUDOS.md); os exemplos anteriores deste plano continuam como material de apoio.
+
 ## Oferta e jornadas
 
 | Público | Problema | Oferta inicial | Destino | Conversão principal |
