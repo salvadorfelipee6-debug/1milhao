@@ -10,6 +10,7 @@ const links = [
   { label: 'Minha comunidade', href: '/comunidade/painel' },
   { label: 'Para criadores no TikTok', href: '/tiktok' },
   { label: 'Planejar conteúdo', href: '/conteudos' },
+  { label: 'Ferramentas grátis para criar', href: '/ferramentas' },
   { label: 'Campanhas abertas', href: '/campanhas' },
   { label: 'Painel de marcas', href: '/marcas/painel' },
   { label: 'Link na bio gratuito', href: '/vitrine' },
@@ -27,7 +28,7 @@ export function MobileNav() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
-  if (pathname === '/') return null
+  if (pathname === '/' || pathname.startsWith('/ferramentas')) return null
 
   return (
     <>

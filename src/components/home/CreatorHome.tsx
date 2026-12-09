@@ -16,23 +16,23 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const paths = [
   {
     label: 'Sua comunidade', title: 'Tem espaço para o seu jeito de criar.',
-    description: 'Entre para uma comunidade gratuita de creators. Prepare seu trabalho, compartilhe dúvidas com a equipe e acompanhe convites para parcerias.',
-    points: ['Inscrição com seus interesses e disponibilidade', 'Trilha de preparação com progresso salvo', 'Convites com condições claras antes do aceite'],
+    description: 'Entre para uma comunidade gratuita de criadores. Aprenda a preparar seu trabalho, tire dúvidas com a equipe e acompanhe convites para parcerias.',
+    points: ['Conte o que você gosta de criar e quando pode participar', 'Aprenda no seu ritmo, com seu progresso salvo', 'Veja as condições de cada convite antes de aceitar'],
     action: 'Conhecer a comunidade', href: '/comunidade', image: 'creator', alt: 'Gravação de conteúdo com um celular e tripé',
     imageText: 'Uma boa ideia fica maior quando encontra companhia.',
   },
   {
     label: 'Sua página', title: 'Seu trabalho merece mais que um @.',
     description: 'Monte uma página gratuita com suas redes, portfólio e links. Um endereço para mostrar o que você faz, na bio e nas conversas com marcas.',
-    points: ['TikTok, Instagram, YouTube e seus outros links', 'Apresentação e portfólio no mesmo endereço', 'Perfil gratuito, independente do espaço no mapa'],
+    points: ['TikTok, Instagram, YouTube e seus outros links', 'Sua apresentação e seus melhores trabalhos juntos', 'Perfil gratuito, independente do espaço no mapa'],
     action: 'Montar minha página', href: '/criar', image: 'style', alt: 'Retrato editorial de uma mulher de cabelo cacheado e blusa amarela',
     imageText: 'Todas as suas versões. Um lugar que é seu.',
   },
   {
     label: 'Suas parcerias', title: 'Conteúdo bom encontra novos caminhos.',
-    description: 'Apresente seu portfólio, explore campanhas publicadas por marcas e acompanhe as parcerias da comunidade. Cada oportunidade tem seu próprio combinado.',
-    points: ['Campanhas com briefing e condições de participação', 'Espaço para UGC, inclusive sem grande audiência', 'Aceite, envio de conteúdo e revisão no painel'],
-    action: 'Explorar campanhas', href: '/campanhas', image: 'food', alt: 'Criadora gravando uma receita com o celular na cozinha',
+    description: 'Mostre seus exemplos, conheça os trabalhos publicados por marcas e acompanhe as parcerias da comunidade. Leia o que será pedido antes de aceitar.',
+    points: ['Saiba o que criar, para quando e em quais condições', 'Crie vídeos para marcas, mesmo com poucos seguidores', 'Aceite o convite e acompanhe a revisão pelo painel'],
+    action: 'Ver parcerias', href: '/campanhas', image: 'food', alt: 'Criadora gravando uma receita com o celular na cozinha',
     imageText: 'Da sua ideia para a próxima conversa com uma marca.',
   },
 ]
@@ -44,13 +44,13 @@ const photos = [
   { file: 'food', label: 'Histórias para contar.', alt: 'Produção de conteúdo de gastronomia com um celular' },
 ]
 
-const navigation = [['O mapa', '#mapa'], ['A comunidade', '#comunidade'], ['Para marcas', '#marcas'], ['Campanhas', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
+const navigation = [['O mapa', '#mapa'], ['A comunidade', '#comunidade'], ['Ferramentas grátis', '/ferramentas'], ['Para marcas', '#marcas'], ['Parcerias', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
 
 const questions = [
   ['Preciso ter muitos seguidores para participar?', 'Não. A comunidade recebe quem está começando e quem já tem uma audiência. Em trabalhos UGC, seu portfólio e sua capacidade de produzir conteúdo podem ser mais relevantes que o número de seguidores. Cada oportunidade informa seus critérios.'],
   ['A comunidade é gratuita?', 'Sim. A inscrição, a trilha de preparação e o acompanhamento de convites são gratuitos. Ter um perfil ou participar da comunidade não exige comprar espaço no mapa.'],
   ['Participar garante campanhas ou renda?', 'Não. A inscrição passa por análise e os convites dependem de adequação ao projeto, disponibilidade e critérios da marca. Remuneração, comissão, entregas e prazos devem estar no briefing de cada parceria.'],
-  ['Como funciona o espaço no mapa?', 'Você escolhe uma área disponível e monta seu perfil. O espaço custa R$ 0,99 por pixel, em pagamento único. O tamanho do bloco representa a área escolhida, não o número de seguidores.'],
+  ['O meu espaço no mapa fica para sempre?', 'Sim. Você escolhe uma área disponível a partir de 1 pixel e paga R$ 0,99 por pixel uma única vez. Depois da confirmação do pagamento, seu espaço permanece no mapa, sem mensalidade e sem renovação. O tamanho do bloco representa a área escolhida, não o número de seguidores.'],
   ['A plataforma conecta minhas contas das redes sociais?', 'Você adiciona links públicos para suas redes. Isso não conecta as contas, não verifica suas métricas e não publica conteúdos automaticamente.'],
 ]
 
@@ -139,7 +139,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <header className={styles.header}>
       <Link href="/" className={styles.logo} aria-label="1 Milhão de Influencer, início"><span className={styles.logoMark}>1M<span /></span><span>milhão de<br /><strong>influencer.</strong></span></Link>
       <nav className={styles.desktopNav} aria-label="Navegação principal">
-        <a href="#mapa">O mapa</a><a href="#comunidade">A comunidade</a><a href="#marcas">Para marcas</a>
+        <a href="#mapa">O mapa</a><a href="#comunidade">A comunidade</a><Link href="/ferramentas">Ferramentas grátis</Link><a href="#marcas">Para marcas</a>
       </nav>
       <div className={styles.headerActions}><Link href="/entrar" className={styles.login}>Entrar</Link><Link href="/criar" className={styles.headerCta}>Criar meu perfil <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <button className={styles.menuButton} type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-controls="home-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false) }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
@@ -152,7 +152,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <section id="conteudo" className={styles.hero}>
       <div className={styles.heroTop}>
         <h1><span data-title-line>Você cria<span className={styles.titlePortrait}><Image src="/images/home/style.jpg" alt="" width={100} height={100} priority sizes="100px" /></span></span><span data-title-line>A gente <em>conecta.</em></span></h1>
-        <div className={styles.heroIntro}><p>Um lugar para mostrar seu trabalho, encontrar sua turma e abrir conversas com marcas.</p></div>
+        <div className={styles.heroIntro}><p>Sua página grátis. Sua comunidade. E um lugar no mapa que você paga uma vez e fica para sempre.</p></div>
       </div>
       <nav className={styles.heroChoices} aria-label="Escolha por onde começar">
         <Action href="/comunidade/participar"><span className={styles.choiceCopy}>Entrar na comunidade<small>Inscrição grátis</small></span></Action>
@@ -170,15 +170,24 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     </section>
 
     <section id="mapa" className={styles.mapSection} aria-labelledby="mapa-titulo">
-      <div className={styles.mapHeading}><div><h2 id="mapa-titulo">Um milhão de pixels.<br /><span>O seu lugar no mapa.</span></h2><p>Cada bloco leva a um perfil. Explore quem já chegou ou escolha um espaço para apresentar seu trabalho.</p></div><Link href="/descobrir" className={styles.textLink}>Descobrir creators <ArrowUpRight size={20} aria-hidden="true" /></Link></div>
+      <div className={styles.mapHeading}><div><h2 id="mapa-titulo">Um milhão de pixels.<br /><span>Seu lugar para sempre.</span></h2><p>Cada bloco leva a um perfil. Garanta o seu a partir de R$ 0,99: você paga uma vez e continua no mapa. Sem mensalidade. Sem renovação.</p></div><Link href="/descobrir" className={styles.textLink}>Conhecer quem cria <ArrowUpRight size={20} aria-hidden="true" /></Link></div>
       <div className={styles.mapReveal} data-map-reveal>
         <span className={`${styles.mapMask} ${styles.mapMaskLeft}`} data-map-mask="left" aria-hidden="true" /><span className={`${styles.mapMask} ${styles.mapMaskRight}`} data-map-mask="right" aria-hidden="true" />
         <div id="grade" className={styles.mapCanvas}><div className={styles.mapToolbar}><span><span /> O mapa da 1M</span><a href="/comprar">Ocupar um espaço <ArrowUpRight size={14} aria-hidden="true" /></a></div><PixelGrid initialBlocks={blocks} stats={stats} highlight={highlight} instructionIcon={<MousePointer2 size={13} className={styles.mapInstructionIcon} aria-hidden="true" />} />{stats.active === 0 && <div className={styles.emptyMapNote}><span className={styles.emptyPixels} aria-hidden="true"><i /><i /><i /><i /></span><h4>O mapa está começando.</h4><p>Seu trabalho pode ocupar<br />um dos primeiros espaços.</p><span>Toque e arraste para escolher sua área.</span></div>}</div>
       </div>
       <div id="precos" className={styles.mapStory}>
-        <div><h3>Uma pequena parte de algo muito maior.</h3><p>O perfil é gratuito. O espaço no mapa é uma escolha à parte: R$ 0,99 por pixel, em pagamento único.</p><p className={styles.mapFine}>O tamanho do bloco representa a área escolhida, não o tamanho da audiência.</p></div>
+        <div><h3>Pague uma vez. Fique para sempre.</h3><p>Seu espaço custa R$ 0,99 por pixel, a partir de 1 pixel. Uma compra só, sem mensalidade e sem precisar renovar. Criar seu perfil continua sendo grátis.</p><p className={styles.mapFine}>O tamanho do bloco representa a área escolhida, não o tamanho da audiência.</p></div>
         <div className={styles.mapFigures}><span><strong>{stats.available.toLocaleString('pt-BR')}</strong> pixels disponíveis</span>{stats.active > 0 && <span><strong>{stats.active.toLocaleString('pt-BR')}</strong> perfis no mapa</span>}</div>
-        <Action href="/comprar">Escolher meu espaço</Action>
+        <Action href="/comprar">Garantir meu espaço</Action>
+      </div>
+    </section>
+
+    <section id="ferramentas" className={styles.toolsSection} aria-labelledby="ferramentas-titulo">
+      <div><h2 id="ferramentas-titulo">Seu primeiro vídeo.<br /><span>Um passo de cada vez.</span></h2><p>Não sabe o que postar ou como começar? Escolha uma ideia, monte o que vai falar e ensaie. Depois, compare suas tentativas e melhore a próxima.</p><Action href="/ferramentas">Começar de graça</Action><p className={styles.toolsFine}>Sem criar conta. Com o celular que você já tem.</p></div>
+      <div className={styles.toolsPaths}>
+        <Link href="/ferramentas?etapa=plano"><span><strong>Descubra seu próximo passo</strong><small>Um plano simples para sair da vontade e começar.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
+        <Link href="/ferramentas?etapa=roteiro"><span><strong>Saiba o que falar e mostrar</strong><small>Ideias, começos diferentes e um roteiro para adaptar.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
+        <Link href="/ferramentas?etapa=gravar"><span><strong>Ensaie, grave e aprenda</strong><small>Texto na tela, câmera e espaço para anotar seus resultados.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
       </div>
     </section>
 

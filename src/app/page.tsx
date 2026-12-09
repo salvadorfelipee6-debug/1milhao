@@ -7,7 +7,7 @@ const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', displa
 
 export const metadata: Metadata = {
   title: '1 Milhão de Influencer — você cria, a gente conecta',
-  description: 'Uma comunidade gratuita para creators mostrarem seu trabalho, reunirem suas redes e encontrarem caminhos para parcerias com marcas. Conheça a 1M.',
+  description: 'Seu lugar no mapa a partir de R$ 0,99 por pixel: pague uma vez e fique para sempre, sem mensalidade. Crie sua página grátis e participe da comunidade 1M.',
 }
 
 export const revalidate = 60
