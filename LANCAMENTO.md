@@ -2,6 +2,8 @@
 
 O produto está publicado em https://1milhao-sigma.vercel.app. A interface pronta não significa que a operação comercial esteja liberada. Esta é a referência atual; pendências antigas de julho em outros documentos são histórico.
 
+**Atualização do responsável:** nome comercial informado: **1M Influencer**. Ainda não possui domínio próprio nem dados oficiais de contato; a configuração de pagamento também permanece pendente. Manter esses itens em aberto, sem criar canais fictícios. A identificação do responsável legal é distinta do nome da marca.
+
 ## O que já existe
 
 | Frente | Entrega disponível |

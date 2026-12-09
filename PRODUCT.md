@@ -3,6 +3,12 @@
 ## Produto
 Hub brasileiro para conectar criadores de conteúdo e marcas, com um mapa de pixels como elemento distintivo. O perfil reúne redes sociais, apresentação, portfólio UGC e meios de contato.
 
+## Nome da marca
+
+O proprietário informou **1M Influencer** como nome comercial. Usar essa grafia na apresentação da marca, preservando a relação com o conceito do mapa de um milhão de pixels. O nome histórico do projeto é “1 Milhão de Influencer”. A comunicação deve deixar claro que iniciantes também podem participar: “1M” não é exigência de seguidores nem promessa de audiência.
+
+Domínio próprio e contatos oficiais ainda não foram definidos. Não inventar e-mail, WhatsApp ou perfil social. O nome comercial informado não identifica por si só o responsável legal pela operação; essa identificação continua pendente para os documentos comerciais.
+
 ## Pessoas
 - Criadores iniciantes precisam mostrar seu trabalho e encontrar caminhos para parcerias, inclusive sem grande audiência.
 - Influenciadores estabelecidos precisam apresentar sua presença e receber briefings de marcas.
