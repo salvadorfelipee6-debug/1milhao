@@ -1,0 +1,26 @@
+AULA 12: Exporte e confira o arquivo final
+Objetivo: Enviar um arquivo que abre e atende ao briefing.
+Tempo aproximado com prática: 15 minutos
+
+O briefing define a entrega
+Confirme formato, duração, resolução, legendas e quantidade de versões. Um ponto de partida frequente para vertical é MP4 em 1080 × 1920, mas prevalecem as especificações do projeto. Não aumente artificialmente a resolução esperando recuperar um detalhe que não foi gravado.
+
+Abra o arquivo que será enviado
+Assista ao exportado inteiro, do início ao fim. Confira se não há tela preta, áudio cortado, marca-d’água indesejada ou trecho de outra campanha. Teste o link sem sua conta. Envie versão, data e uma observação sobre o que precisa de revisão.
+
+EXEMPLO
+“Vídeo organizador, versão 2. Ajustei a legenda e acrescentei a medida pedida. Arquivo para revisão no link abaixo.”
+
+EXERCÍCIO
+1. Exporte conforme as especificações.
+2. Assista ao arquivo final no celular.
+3. Abra o link de entrega em uma janela sem login.
+
+CONFIRA SEU ENTENDIMENTO
+Qual arquivo precisa ser revisado antes do envio?
+1. Apenas o projeto do editor
+2. O exportado que a marca receberá
+3. Qualquer versão antiga
+
+GABARITO
+2. A exportação pode introduzir problemas que não aparecem no projeto.

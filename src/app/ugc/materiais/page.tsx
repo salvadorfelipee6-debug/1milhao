@@ -1,0 +1,14 @@
+import Link from 'next/link'
+import { Download } from 'lucide-react'
+import styles from '@/components/academy/academy.module.css'
+
+export const metadata = { title: 'Kit gratuito para creators UGC', description: 'Baixe roteiros, briefing, checklist, proposta e planilha para criar conteúdo para marcas.' }
+const downloads = [
+  { file: 'roteiros.txt', title: '12 roteiros para sair da página em branco', description: 'Estruturas com abertura, cenas, demonstração e chamada final. Adapte à sua experiência real.', type: 'TXT editável' },
+  { file: 'briefing-e-cenas.txt', title: 'Briefing e lista de gravação', description: 'Perguntas para alinhar escopo, produto, prazo, remuneração e o que precisa aparecer.', type: 'TXT editável' },
+  { file: 'checklist-entrega.txt', title: 'Revisão antes de entregar', description: 'Imagem, áudio, legendas, afirmações, permissões e acesso ao arquivo.', type: 'TXT editável' },
+  { file: 'proposta.txt', title: 'Modelo de proposta de produção', description: 'Organize entregas, revisões, preço, uso de imagem e condições a negociar. Não substitui um contrato.', type: 'TXT editável' },
+  { file: 'controle-conteudos.csv', title: 'Planilha de conteúdos e resultados', description: 'Registre versões, prazos, fonte e janela dos dados. Sem métricas preenchidas de exemplo.', type: 'CSV para planilhas' },
+  { file: 'plano-sete-dias.txt', title: 'Seu plano de prática de sete dias', description: 'Uma sequência flexível para sair da ideia e organizar três exemplos no portfólio.', type: 'TXT editável' },
+]
+export default function MaterialsPage() { return <main className={styles.page}><Link href="/ugc" className={styles.back}>Voltar para UGC Creators</Link><h1>Material para colocar a mão na massa.</h1><p className={styles.lead}>Baixe, preencha e adapte ao seu próximo vídeo. O kit é gratuito e não exige cadastro.</p><div className={styles.actions}><a className={styles.button} href="/materiais/ugc/kit-creator-1m.zip" download><Download size={18} aria-hidden="true" />Baixar o kit completo</a><Link className={styles.secondary} href="/aprender/tiktok-ugc">Acessar o curso gratuito</Link></div><section className={styles.downloads} aria-label="Arquivos do kit">{downloads.map(item => <article className={styles.download} key={item.file}><div><h2>{item.title}</h2><p>{item.description}</p></div><a href={`/materiais/ugc/${item.file}`} download className={styles.secondary}><Download size={17} aria-hidden="true" />{item.type}</a></article>)}</section><p className={styles.storageNote}>Os modelos são materiais educacionais. Preencha somente com informações verdadeiras e ajuste condições com a outra parte antes de começar um projeto. Curso e kit não garantem contratação ou renda.</p><Link className={styles.back} href="/comunidade/participar">Quero apresentar meu perfil à comunidade</Link></main> }

@@ -1,0 +1,26 @@
+AULA 20: Leia retenção, ação e venda separadamente
+Objetivo: Escolher uma melhoria a partir de dados contextualizados.
+Tempo aproximado com prática: 20 minutos
+
+Cada número responde a uma pergunta
+Retenção ajuda a observar se as pessoas continuaram. Cliques indicam uma ação, se medidos corretamente. Vendas atribuídas dependem do sistema e da janela utilizados. Curtidas não são receita; GMV não é lucro. Anote a definição de cada número e a fonte.
+
+Compare sem misturar tudo
+Use o mesmo período de observação e registre quando houve mídia paga, desconto ou mudança de produto. Quando a rede não fornecer uma métrica, deixe em branco. Se a base for pequena, trate a conclusão como hipótese e teste uma melhoria de cada vez.
+
+EXEMPLO
+CTR = cliques ÷ impressões × 100. Com 20 cliques e 1.000 impressões, o CTR é 2%. Sem impressões conhecidas, não calcule uma taxa inventada.
+
+EXERCÍCIO
+1. Preencha uma linha na planilha com a fonte dos dados.
+2. Separe alcance, cliques e vendas.
+3. Escreva uma hipótese e a próxima mudança.
+
+CONFIRA SEU ENTENDIMENTO
+R$ 1.000 de GMV significa R$ 1.000 de lucro?
+1. Sim
+2. Não; faltam custos e ajustes
+3. Sim, quando há muitas curtidas
+
+GABARITO
+2. Produto, mídia, comissões, frete, taxas, impostos e devoluções podem reduzir o resultado.

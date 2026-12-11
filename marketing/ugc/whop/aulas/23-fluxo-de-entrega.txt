@@ -1,0 +1,26 @@
+AULA 23: Do aceite à revisão, mantenha o histórico
+Objetivo: Organizar responsabilidades, versões e próximos passos.
+Tempo aproximado com prática: 15 minutos
+
+Uma etapa de cada vez
+Registre o aceite do escopo, o recebimento do produto, a confirmação de roteiro, a entrega e os ajustes. Se algo atrasar, avise antes do prazo e proponha uma nova data possível. Mudanças de escopo pedem novo combinado.
+
+Aprovação e pagamento são registros diferentes
+Aprovar um arquivo não comprova venda nem liquidação de comissão. Guarde contrato, versão aprovada e condição de pagamento. Na comunidade, convites e revisão ficam no painel quando disponibilizados; pagamentos e vendas seguem as condições do projeto e não são sincronizados automaticamente.
+
+EXEMPLO
+Status: briefing confirmado → produto recebido → roteiro → primeira versão → ajustes → aprovado → pagamento acompanhado conforme o contrato.
+
+EXERCÍCIO
+1. Preencha responsáveis e datas na planilha.
+2. Escreva como nomeará as versões.
+3. Confira onde acompanhar aprovação e pagamento.
+
+CONFIRA SEU ENTENDIMENTO
+Aprovação de conteúdo equivale a pagamento recebido?
+1. Sim
+2. Não; são etapas distintas
+3. Só em vídeo vertical
+
+GABARITO
+2. A condição financeira precisa ser acompanhada no sistema e no contrato correspondentes.

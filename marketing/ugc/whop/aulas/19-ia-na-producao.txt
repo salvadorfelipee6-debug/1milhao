@@ -1,0 +1,26 @@
+AULA 19: Use IA como apoio de produção
+Objetivo: Criar variações de roteiro a partir de fatos conferidos.
+Tempo aproximado com prática: 15 minutos
+
+Dê contexto e limites
+Uma ferramenta de texto pode organizar ideias, sugerir cenas e revisar clareza. Informe público, produto, fatos confirmados, duração e palavras que você usaria. Não envie dados privados de clientes. A qualidade da resposta depende do contexto e da sua revisão.
+
+Revise o que o sistema inventou
+Confira toda afirmação, detalhe visual e pronúncia. Ferramentas gratuitas da 1M usam modelos guiados locais; elas não executam uma IA externa. Se criar conteúdo sintético realista, confira as regras de identificação da rede e as licenças dos materiais. Preserve a autorização de imagem e voz.
+
+EXEMPLO
+Prompt: “Com estes três fatos conferidos, proponha três aberturas originais e uma lista de cenas. Não invente resultados, clientes, avaliações ou promoções.”
+
+EXERCÍCIO
+1. Escreva três fatos conferidos.
+2. Peça variações sem dados pessoais.
+3. Reescreva a melhor versão na sua voz e confira as afirmações.
+
+CONFIRA SEU ENTENDIMENTO
+Quem precisa revisar uma afirmação sugerida por IA?
+1. Ninguém
+2. Quem produz e aprova o conteúdo
+3. Somente o público depois
+
+GABARITO
+2. Uma resposta gerada não comprova a veracidade do que afirma.

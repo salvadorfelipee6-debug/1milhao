@@ -1,0 +1,849 @@
+{
+  "title": "TikTok e UGC: do primeiro vídeo ao portfólio",
+  "version": "2026-12-11",
+  "description": "Aprenda a pesquisar, escrever, gravar, editar e apresentar conteúdo para marcas. Termine com três exemplos seus e uma proposta organizada.",
+  "sources": [
+    {
+      "label": "TikTok Creative Center: referências e tendências",
+      "href": "https://ads.tiktok.com/business/creativecenter/pc/pt"
+    },
+    {
+      "label": "TikTok: identificar conteúdo comercial",
+      "href": "https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service"
+    },
+    {
+      "label": "TikTok: conteúdo gerado por IA",
+      "href": "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content"
+    },
+    {
+      "label": "TikTok: uso comercial de música",
+      "href": "https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/commercial-use-of-music-on-tiktok"
+    },
+    {
+      "label": "TikTok Shop Academy Brasil",
+      "href": "https://seller-br.tiktok.com/university/home"
+    },
+    {
+      "label": "YouTube: gravar com o celular",
+      "href": "https://support.google.com/youtube/answer/12948118?hl=pt-BR"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Comece com o que você tem",
+      "description": "Entenda o trabalho e escolha para quem criar.",
+      "lessons": [
+        {
+          "slug": "o-que-e-ugc",
+          "title": "UGC, influência e afiliação",
+          "minutes": 10,
+          "outcome": "Escolher o tipo de trabalho que você quer apresentar.",
+          "sections": [
+            {
+              "title": "Três trabalhos, três combinados",
+              "body": "UGC é conteúdo feito para uma marca usar. O trabalho pode ser produzir e entregar um vídeo, sem publicar no seu perfil. Influência envolve também sua audiência e distribuição. Afiliação remunera vendas elegíveis atribuídas a você. Uma campanha pode combinar esses modelos, mas cada pagamento precisa estar definido."
+            },
+            {
+              "title": "Seu primeiro exemplo já pode existir",
+              "body": "Escolha algo que você realmente usa e faça uma demonstração original. Identifique como exemplo de portfólio, sem parceria com a marca. Você não precisa esperar uma contratação para praticar, nem comprar um produto novo. O tamanho da sua audiência não comprova a qualidade da produção."
+            }
+          ],
+          "example": "“Gravo uma demonstração de 30 segundos para a marca publicar” é um serviço de produção. “Recebo por vendas atribuídas ao meu link” é afiliação.",
+          "exercise": [
+            "Escolha um objeto que você já usa.",
+            "Escreva se quer produzir, publicar ou recomendar por comissão.",
+            "Anote uma característica que consegue mostrar de verdade."
+          ],
+          "question": {
+            "prompt": "O que define um cachê de produção?",
+            "options": [
+              "O número de seguidores",
+              "O valor combinado pelas entregas",
+              "Uma porcentagem automática de toda venda"
+            ],
+            "answer": 1,
+            "explanation": "O cachê depende do escopo contratado. Comissão e publicação no seu perfil são condições adicionais."
+          }
+        },
+        {
+          "slug": "perfil-e-posicionamento",
+          "title": "Um perfil que explica seu trabalho",
+          "minutes": 12,
+          "outcome": "Escrever uma apresentação clara e útil para uma marca.",
+          "sections": [
+            {
+              "title": "Diga o que você produz",
+              "body": "Sua apresentação deve ajudar alguém a decidir se vale conhecer seus exemplos. Informe os temas que conhece, os formatos que consegue gravar e sua cidade quando isso for relevante. Evite uma lista de adjetivos. Uma frase sobre o trabalho é mais útil que se chamar de especialista sem experiência demonstrável."
+            },
+            {
+              "title": "Um caminho fácil para avaliar",
+              "body": "Reúna suas redes e um portfólio que abra sem pedir acesso. Na 1M, a página gratuita e a comunidade são caminhos independentes da compra de pixels. Use fotos suas ou autorizadas e confira cada link no celular. Dados de contato e informações pessoais devem ser compartilhados conscientemente."
+            }
+          ],
+          "example": "“Produzo vídeos de demonstração e rotina para marcas de casa e organização. Gravo com celular em Joinville e entrego versões verticais.”",
+          "exercise": [
+            "Escreva uma apresentação de duas frases.",
+            "Escolha dois temas e dois formatos.",
+            "Abra seus links em uma janela sem login."
+          ],
+          "question": {
+            "prompt": "Qual informação mais ajuda a avaliar um perfil?",
+            "options": [
+              "Uma promessa de viralização",
+              "Um exemplo acessível do trabalho",
+              "Uma lista de seguidores inventada"
+            ],
+            "answer": 1,
+            "explanation": "Um exemplo permite conhecer seu estilo e sua execução."
+          }
+        },
+        {
+          "slug": "publico-e-ideia",
+          "title": "Uma pessoa, uma situação, uma ideia",
+          "minutes": 12,
+          "outcome": "Definir um vídeo que resolve uma dúvida específica.",
+          "sections": [
+            {
+              "title": "Saia do público genérico",
+              "body": "“Pessoas que gostam de organização” ainda é amplo. Imagine uma situação observável: alguém tentando organizar uma gaveta pequena. Escreva o que essa pessoa quer entender antes de experimentar um produto. Uma boa pauta nasce dessa dúvida, não da obrigação de falar todos os benefícios."
+            },
+            {
+              "title": "Escolha o que dá para demonstrar",
+              "body": "Liste três cenas possíveis e verifique se elas sustentam a ideia. Se o vídeo depende de uma promessa que você não consegue comprovar, mude o recorte. Resultados de saúde, dinheiro ou aparência não podem ser inventados para tornar um exemplo mais persuasivo."
+            }
+          ],
+          "example": "Pessoa: quem mora em apartamento pequeno. Dúvida: “isso cabe na minha gaveta?”. Ideia: medir o espaço e mostrar o encaixe.",
+          "exercise": [
+            "Descreva uma pessoa por sua situação.",
+            "Escreva uma dúvida real dela.",
+            "Escolha uma cena que responda à dúvida."
+          ],
+          "question": {
+            "prompt": "Qual pauta é mais fácil de executar com clareza?",
+            "options": [
+              "Todos os benefícios em 15 segundos",
+              "Uma dúvida e uma demonstração",
+              "Uma promessa que não posso mostrar"
+            ],
+            "answer": 1,
+            "explanation": "Um recorte específico torna mais simples escrever, gravar e revisar."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pesquise e escreva",
+      "description": "Transforme referências em roteiros originais.",
+      "lessons": [
+        {
+          "slug": "pesquisa-de-referencias",
+          "title": "Pesquise a estrutura, crie sua versão",
+          "minutes": 15,
+          "outcome": "Montar uma pequena biblioteca de referências comentadas.",
+          "sections": [
+            {
+              "title": "Observe o mecanismo do vídeo",
+              "body": "Use a busca da rede e o Creative Center como pontos de partida. Registre o começo, a dúvida tratada, a demonstração, a duração e a ação final. Compare peças de contextos parecidos. Visualizações isoladas não revelam vendas, custo de mídia, devoluções ou lucro."
+            },
+            {
+              "title": "Originalidade é parte do trabalho",
+              "body": "Analise por que uma estrutura funciona, sem copiar falas, imagens ou a identidade de outra pessoa. Refaça a ideia com sua observação e gravação. Anote a data e o link da referência: tendências mudam e a biblioteca precisa continuar compreensível depois."
+            }
+          ],
+          "example": "Referência: começa mostrando um problema antes de revelar o objeto. Sua versão: mostrar sua própria mochila desorganizada e testar seu organizador.",
+          "exercise": [
+            "Separe três links públicos.",
+            "Anote abertura, demonstração e chamada final.",
+            "Proponha uma versão com imagens e fala suas."
+          ],
+          "question": {
+            "prompt": "Um vídeo com muitas visualizações comprova o quê?",
+            "options": [
+              "Que foi lucrativo",
+              "Que teve alcance observado",
+              "Que qualquer versão venderá"
+            ],
+            "answer": 1,
+            "explanation": "Alcance não revela receita líquida nem a causa do desempenho."
+          }
+        },
+        {
+          "slug": "aberturas",
+          "title": "Escreva três aberturas para a mesma ideia",
+          "minutes": 15,
+          "outcome": "Ter três começos para testar sem refazer o vídeo inteiro.",
+          "sections": [
+            {
+              "title": "O começo precisa orientar",
+              "body": "Nos primeiros segundos, mostre uma situação ou uma pergunta que a pessoa reconheça. Experimente uma demonstração direta, uma dificuldade concreta e uma comparação observável. Curiosidade funciona melhor quando o restante entrega a resposta prometida."
+            },
+            {
+              "title": "Mude uma coisa de cada vez",
+              "body": "Mantenha desenvolvimento e oferta iguais ao comparar aberturas. Isso ajuda a interpretar a diferença, embora publicações orgânicas não sejam um experimento perfeitamente controlado. Não use um resultado isolado como prova de uma fórmula universal."
+            }
+          ],
+          "example": "A: “Veja o que cabe nesta bolsa.” B: “Eu sempre esquecia onde guardava isto.” C: “A mesma bolsa, organizada de dois jeitos.” Use somente situações verdadeiras.",
+          "exercise": [
+            "Escreva uma abertura de demonstração.",
+            "Escreva outra baseada em uma dificuldade real.",
+            "Grave ambas com o mesmo desenvolvimento."
+          ],
+          "question": {
+            "prompt": "Para comparar duas aberturas, o que ajuda?",
+            "options": [
+              "Mudar produto, preço e roteiro ao mesmo tempo",
+              "Manter o restante semelhante",
+              "Escolher só pela quantidade de curtidas"
+            ],
+            "answer": 1,
+            "explanation": "Menos mudanças simultâneas tornam a comparação mais interpretável."
+          }
+        },
+        {
+          "slug": "roteiro-curto",
+          "title": "Monte um roteiro que dá para gravar",
+          "minutes": 15,
+          "outcome": "Escrever fala e cenas lado a lado.",
+          "sections": [
+            {
+              "title": "Organize em quatro partes",
+              "body": "Comece pela situação, mostre a demonstração, explique uma característica relevante e termine com uma ação compatível com o objetivo. Escreva como você fala. Leia em voz alta e corte repetições antes de ligar a câmera."
+            },
+            {
+              "title": "Cada frase encontra uma imagem",
+              "body": "Faça duas colunas: fala e imagem. Se você diz que algo cabe, mostre o encaixe; se fala sobre uma textura, filme o detalhe. Separe fatos do produto de opiniões e experiências. Use o modelo do kit para não depender de lembrar tudo no momento da gravação."
+            }
+          ],
+          "example": "Fala: “Esta divisória saiu daqui.” Imagem: retirar a peça. Fala: “Agora o carregador fica separado.” Imagem: colocar o carregador no compartimento.",
+          "exercise": [
+            "Preencha fala, imagem e duração aproximada.",
+            "Leia o roteiro em voz alta.",
+            "Retire uma frase que não acrescenta informação."
+          ],
+          "question": {
+            "prompt": "Qual é a função da lista de cenas?",
+            "options": [
+              "Substituir o briefing",
+              "Planejar o que comprova a fala",
+              "Garantir vendas"
+            ],
+            "answer": 1,
+            "explanation": "A lista transforma o roteiro em uma gravação executável."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Grave com o celular",
+      "description": "Prepare luz, som e cenas que explicam.",
+      "lessons": [
+        {
+          "slug": "luz-e-audio",
+          "title": "Luz e áudio antes de equipamento novo",
+          "minutes": 15,
+          "outcome": "Preparar um lugar simples e testar a captação.",
+          "sections": [
+            {
+              "title": "Faça o básico ficar legível",
+              "body": "Limpe a lente, estabilize o celular e teste uma posição perto de uma janela. Evite ficar com a janela forte atrás de você. Confira se o produto e seu rosto têm luz suficiente. A iluminação precisa ajudar a entender o que está sendo mostrado."
+            },
+            {
+              "title": "Escute o teste",
+              "body": "Grave dez segundos e ouça com fones. Reduza ruídos possíveis e aproxime a captação da fala. Confira espaço disponível, bateria e enquadramento. Um microfone pode ajudar depois, mas primeiro descubra o problema real da sua gravação."
+            }
+          ],
+          "example": "Grave a mesma frase a um metro e a trinta centímetros do celular, sem mudar o volume da voz. Compare a clareza.",
+          "exercise": [
+            "Teste duas posições em relação à janela.",
+            "Ouça um trecho com fones.",
+            "Escolha o cenário com melhor compreensão."
+          ],
+          "question": {
+            "prompt": "Antes de comprar um microfone, o que fazer?",
+            "options": [
+              "Testar distância e ruído do lugar",
+              "Aumentar a música",
+              "Gravar sem ouvir o resultado"
+            ],
+            "answer": 0,
+            "explanation": "O teste mostra se a dificuldade vem do ambiente, da distância ou do equipamento."
+          }
+        },
+        {
+          "slug": "enquadramento",
+          "title": "Enquadre pensando na tela do celular",
+          "minutes": 12,
+          "outcome": "Gravar uma fala e um detalhe com espaço para a interface.",
+          "sections": [
+            {
+              "title": "Deixe o assunto visível",
+              "body": "Para uma peça vertical, mantenha o que importa no enquadramento e confira o briefing antes de escolher o formato. Elementos da interface podem cobrir as bordas, especialmente a parte inferior e lateral. Evite colocar informações essenciais nessas áreas e confira a prévia no aplicativo."
+            },
+            {
+              "title": "Aproxime quando o detalhe importa",
+              "body": "Alter­ne uma tomada sua explicando e uma tomada do produto quando isso facilitar a compreensão. Não faça movimentos só para preencher tempo. Grave alguns segundos antes e depois da ação para ter espaço de corte."
+            }
+          ],
+          "example": "Plano aberto para mostrar a gaveta; detalhe das medidas; plano médio para explicar o que você observou.",
+          "exercise": [
+            "Grave a fala em um plano estável.",
+            "Grave dois detalhes da demonstração.",
+            "Confira se texto e produto continuam visíveis na prévia."
+          ],
+          "question": {
+            "prompt": "Onde conferir se a interface cobre a legenda?",
+            "options": [
+              "Só no roteiro escrito",
+              "Na prévia do aplicativo de destino",
+              "Pelo número de seguidores"
+            ],
+            "answer": 1,
+            "explanation": "A interface varia; a prévia ajuda a avaliar a peça no contexto real."
+          }
+        },
+        {
+          "slug": "lista-de-cenas",
+          "title": "Grave as imagens de apoio em uma sessão",
+          "minutes": 20,
+          "outcome": "Montar uma sequência com começo, ação e resultado observável.",
+          "sections": [
+            {
+              "title": "Grave por cenário",
+              "body": "Agrupe cenas feitas na mesma posição para evitar remontar tudo. Separe embalagem, produto, uso, detalhe e resultado visível. Conte uma pequena sequência em que a pessoa consiga acompanhar o que mudou. Não encene uma experiência que você não teve como se fosse real."
+            },
+            {
+              "title": "Organize os arquivos no mesmo dia",
+              "body": "Use nomes que indiquem produto, ideia, cena e versão. Guarde o original e uma cópia de trabalho. Arquivos enviados precisam ter acesso restrito ao que foi combinado; confirme quem pode abrir, baixar e reutilizar o conteúdo."
+            }
+          ],
+          "example": "organizador_encaixe_cena01_v1.mp4; organizador_detalhe_cena02_v1.mp4; organizador_fala_ganchoA_v1.mp4.",
+          "exercise": [
+            "Monte uma lista de seis cenas.",
+            "Grave todas as cenas de uma mesma posição.",
+            "Nomeie os arquivos e mantenha uma cópia."
+          ],
+          "question": {
+            "prompt": "Por que nomear versões?",
+            "options": [
+              "Para aumentar o alcance",
+              "Para evitar entregar o arquivo errado",
+              "Para substituir a revisão"
+            ],
+            "answer": 1,
+            "explanation": "Nomes consistentes ajudam a encontrar e revisar a versão correta."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Edite e entregue um arquivo claro",
+      "description": "Cortes, legendas, direitos e revisão.",
+      "lessons": [
+        {
+          "slug": "edicao",
+          "title": "Edite para a pessoa entender",
+          "minutes": 20,
+          "outcome": "Montar sua primeira versão sem distrações.",
+          "sections": [
+            {
+              "title": "Comece pela ordem das ideias",
+              "body": "No editor que você já usa, coloque a fala principal e retire pausas que atrapalham. Insira imagens de apoio onde elas explicam o que é dito. O ritmo deve permitir acompanhar a demonstração. Cortes rápidos não compensam informação confusa."
+            },
+            {
+              "title": "Faça uma revisão sem som",
+              "body": "Assista sem áudio para verificar se a ação e a legenda ajudam a compreender. Depois ouça sem olhar a tela para conferir a fala. Revise nomes de produto, palavras reconhecidas automaticamente e trechos que cortaram o sentido."
+            }
+          ],
+          "example": "Uma tomada de cinco segundos pode ser necessária para mostrar como fechar uma peça. Não corte antes da ação terminar só para acelerar.",
+          "exercise": [
+            "Monte fala e imagens de apoio.",
+            "Assista sem som e revise as legendas.",
+            "Ouça a fala e corrija cortes de sentido."
+          ],
+          "question": {
+            "prompt": "Qual corte deve ter prioridade?",
+            "options": [
+              "O que melhora a compreensão",
+              "O que tem o efeito mais chamativo",
+              "O que deixa tudo mais rápido"
+            ],
+            "answer": 0,
+            "explanation": "A edição deve servir à ideia e à demonstração."
+          }
+        },
+        {
+          "slug": "legendas-e-musica",
+          "title": "Legendas, música e autorização de uso",
+          "minutes": 15,
+          "outcome": "Revisar acessibilidade e as permissões dos materiais.",
+          "sections": [
+            {
+              "title": "A legenda precisa ser lida",
+              "body": "Use contraste, tamanho confortável e tempo suficiente. Corrija transcrições automáticas e não coloque texto importante sobre o produto ou sob a interface. Confira se alguém consegue compreender a mensagem sem depender apenas do som."
+            },
+            {
+              "title": "Disponível não significa liberado para anúncio",
+              "body": "Uma música disponível para uma publicação pessoal pode não ter licença para publicidade ou para uso em outra rede. Consulte a biblioteca comercial e as condições da campanha. Guarde a origem de música, imagem e voz. Não clone a voz ou o rosto de alguém sem autorização."
+            }
+          ],
+          "example": "Entregue uma versão com legenda e, se contratado, uma versão limpa para a equipe editar. Combine separadamente música e arquivos brutos.",
+          "exercise": [
+            "Confira contraste e tempo das legendas.",
+            "Anote a origem dos materiais usados.",
+            "Confira a autorização para o canal e a finalidade previstos."
+          ],
+          "question": {
+            "prompt": "Um áudio em alta está automaticamente liberado para anúncio?",
+            "options": [
+              "Sim, sempre",
+              "Não; é preciso conferir a licença",
+              "Só se o vídeo for curto"
+            ],
+            "answer": 1,
+            "explanation": "Uso comercial e distribuição em outros canais exigem conferir as permissões."
+          }
+        },
+        {
+          "slug": "exportacao-e-revisao",
+          "title": "Exporte e confira o arquivo final",
+          "minutes": 15,
+          "outcome": "Enviar um arquivo que abre e atende ao briefing.",
+          "sections": [
+            {
+              "title": "O briefing define a entrega",
+              "body": "Confirme formato, duração, resolução, legendas e quantidade de versões. Um ponto de partida frequente para vertical é MP4 em 1080 × 1920, mas prevalecem as especificações do projeto. Não aumente artificialmente a resolução esperando recuperar um detalhe que não foi gravado."
+            },
+            {
+              "title": "Abra o arquivo que será enviado",
+              "body": "Assista ao exportado inteiro, do início ao fim. Confira se não há tela preta, áudio cortado, marca-d’água indesejada ou trecho de outra campanha. Teste o link sem sua conta. Envie versão, data e uma observação sobre o que precisa de revisão."
+            }
+          ],
+          "example": "“Vídeo organizador, versão 2. Ajustei a legenda e acrescentei a medida pedida. Arquivo para revisão no link abaixo.”",
+          "exercise": [
+            "Exporte conforme as especificações.",
+            "Assista ao arquivo final no celular.",
+            "Abra o link de entrega em uma janela sem login."
+          ],
+          "question": {
+            "prompt": "Qual arquivo precisa ser revisado antes do envio?",
+            "options": [
+              "Apenas o projeto do editor",
+              "O exportado que a marca receberá",
+              "Qualquer versão antiga"
+            ],
+            "answer": 1,
+            "explanation": "A exportação pode introduzir problemas que não aparecem no projeto."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Organize seu trabalho para marcas",
+      "description": "Portfólio, briefing e orçamento.",
+      "lessons": [
+        {
+          "slug": "portfolio",
+          "title": "Monte um portfólio com três exemplos",
+          "minutes": 25,
+          "outcome": "Reunir três peças que mostram habilidades diferentes.",
+          "sections": [
+            {
+              "title": "Varie a habilidade demonstrada",
+              "body": "Escolha uma demonstração, uma peça de rotina e uma resposta a dúvida. Prefira poucos exemplos completos a uma coleção de links quebrados. Descreva sua participação: roteiro, gravação, edição e publicação, quando houver."
+            },
+            {
+              "title": "Identifique a natureza da peça",
+              "body": "Um exemplo autoral deve dizer que não houve parceria com a marca. Um projeto real precisa de autorização para aparecer no portfólio. Não invente clientes, resultados ou depoimentos. Separe métricas informadas por você de números verificados por um sistema."
+            }
+          ],
+          "example": "“Exemplo autoral de demonstração. Sem parceria com a marca. Roteiro, gravação e edição feitos por mim.”",
+          "exercise": [
+            "Escolha três formatos diferentes.",
+            "Escreva uma legenda de contexto para cada peça.",
+            "Adicione os links à sua página pública."
+          ],
+          "question": {
+            "prompt": "Como apresentar um vídeo de treino?",
+            "options": [
+              "Como campanha contratada",
+              "Como exemplo autoral identificado",
+              "Com resultado de venda inventado"
+            ],
+            "answer": 1,
+            "explanation": "O exemplo demonstra sua capacidade sem sugerir uma parceria inexistente."
+          }
+        },
+        {
+          "slug": "briefing",
+          "title": "Transforme o briefing em um combinado",
+          "minutes": 15,
+          "outcome": "Identificar informações que faltam antes de produzir.",
+          "sections": [
+            {
+              "title": "Esclareça antes de aceitar",
+              "body": "Confirme objetivo, público, produto, formato, quantidade de peças, prazo e canal. Pergunte quais afirmações têm comprovação e o que não deve aparecer. Confira se a marca espera só entrega de arquivo ou também publicação no seu perfil."
+            },
+            {
+              "title": "Amostra também precisa de regra",
+              "body": "Defina quem envia e paga o frete, o prazo após receber, se o produto precisa ser devolvido e o que acontece se chegar com problema. Permuta não equivale a cachê. Guarde o aceite das condições e resolva mudanças por escrito."
+            }
+          ],
+          "example": "“O prazo de entrega começa após o recebimento do produto e a confirmação do roteiro? O vídeo será usado em anúncio? Por quanto tempo?”",
+          "exercise": [
+            "Preencha o modelo de briefing do kit.",
+            "Marque três perguntas que ainda faltam responder.",
+            "Só então organize seu cronograma."
+          ],
+          "question": {
+            "prompt": "Se a marca pedir publicação no seu perfil além do arquivo?",
+            "options": [
+              "É sempre parte do mesmo serviço",
+              "Precisa constar no escopo",
+              "Não muda o trabalho"
+            ],
+            "answer": 1,
+            "explanation": "Produção e distribuição são entregas diferentes e devem estar combinadas."
+          }
+        },
+        {
+          "slug": "preco-e-direitos",
+          "title": "Orce produção e direitos de uso",
+          "minutes": 20,
+          "outcome": "Montar uma proposta com escopo e preço explicado.",
+          "sections": [
+            {
+              "title": "Calcule o trabalho inteiro",
+              "body": "Some pesquisa, roteiro, gravação, edição, atendimento, equipamento e tributos aplicáveis ao seu caso. Defina quantas revisões entram e o que conta como novo escopo. Não confunda o valor recebido com lucro. Uma comissão futura pode não cobrir o custo da produção."
+            },
+            {
+              "title": "Uso do conteúdo precisa de limites claros",
+              "body": "Converse sobre canais, prazo, anúncios pagos, edição pela marca, exclusividade, arquivos brutos e uso de imagem ou voz em IA. O modelo de proposta serve como roteiro de negociação, não substitui um contrato ajustado ao projeto. Toda ampliação de uso deve ser combinada."
+            }
+          ],
+          "example": "Exemplo de cálculo, sem referência de mercado: 4 horas × R$ 50 + R$ 30 de custos = R$ 230 antes de taxas e direitos adicionais.",
+          "exercise": [
+            "Estime suas horas e custos.",
+            "Defina entrega, revisões e prazo.",
+            "Escreva quais usos entram e quais precisam de negociação."
+          ],
+          "question": {
+            "prompt": "A marca pode usar o vídeo em qualquer anúncio para sempre?",
+            "options": [
+              "Sempre que pagar a produção",
+              "Somente se isso tiver sido acordado",
+              "Se retirar sua identificação"
+            ],
+            "answer": 1,
+            "explanation": "Prazo, canais e permissões de uso fazem parte do combinado."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Publique e entenda o TikTok Shop",
+      "description": "Distribuição, afiliação e identificação comercial.",
+      "lessons": [
+        {
+          "slug": "publicar-no-tiktok",
+          "title": "Publique com contexto e acompanhe",
+          "minutes": 15,
+          "outcome": "Preparar uma publicação e registrar a primeira observação.",
+          "sections": [
+            {
+              "title": "Ajude a pessoa a reconhecer o assunto",
+              "body": "Use uma capa e uma descrição que expliquem o vídeo. Uma frase com a dúvida principal costuma orientar melhor que uma lista de palavras genéricas. Confira a prévia, os links disponíveis na sua conta e a identificação comercial quando aplicável. Você publica pelo aplicativo da rede."
+            },
+            {
+              "title": "Construa sua própria rotina de observação",
+              "body": "Registre data, formato, assunto e resultados em janelas parecidas, como 24 horas e sete dias. Não existe horário universal garantido. Compare peças com contexto semelhante e mantenha uma frequência que consiga sustentar sem comprometer a qualidade."
+            }
+          ],
+          "example": "Descrição: “Testei como organizar cabos numa gaveta de 30 cm. Veja as medidas antes de escolher sua divisória.”",
+          "exercise": [
+            "Escreva capa e descrição coerentes.",
+            "Confira a prévia no aplicativo.",
+            "Anote quando fará a primeira revisão dos resultados."
+          ],
+          "question": {
+            "prompt": "Qual horário garante alcance para toda conta?",
+            "options": [
+              "Meio-dia",
+              "Nenhum horário garante isso",
+              "Sempre às 20 horas"
+            ],
+            "answer": 1,
+            "explanation": "Distribuição varia com público, conteúdo e contexto. Use seus próprios dados."
+          }
+        },
+        {
+          "slug": "tiktok-shop",
+          "title": "Afiliação no TikTok Shop sem confusão",
+          "minutes": 15,
+          "outcome": "Ler uma oportunidade de comissão e conferir sua elegibilidade.",
+          "sections": [
+            {
+              "title": "Confira as regras na sua conta",
+              "body": "A disponibilidade de recursos e os critérios de elegibilidade mudam por país e conta. Consulte o aplicativo e a TikTok Shop Academy Brasil. Não compre seguidores ou contas para tentar cumprir requisitos. A 1M não aprova sua conta no TikTok Shop e não importa suas vendas automaticamente."
+            },
+            {
+              "title": "Venda atribuída não é dinheiro disponível",
+              "body": "Leia percentual, base de cálculo, janela de atribuição, pedidos elegíveis, cancelamentos, devoluções e prazo de pagamento. Cachê, permuta e comissão têm condições diferentes. A afiliação de produtos no TikTok Shop é separada da eventual indicação de um curso na Whop."
+            }
+          ],
+          "example": "Hipótese: 10 pedidos elegíveis × R$ 80 × 15% = R$ 120 antes de ajustes. Isso não representa receita garantida nem uma regra atual da plataforma.",
+          "exercise": [
+            "Consulte a disponibilidade na sua conta.",
+            "Anote a regra de comissão de uma oferta real.",
+            "Confira o tratamento de devoluções e pagamento."
+          ],
+          "question": {
+            "prompt": "Um pedido cancelado gera necessariamente comissão?",
+            "options": [
+              "Sim",
+              "Depende das regras de elegibilidade",
+              "Sempre em dobro"
+            ],
+            "answer": 1,
+            "explanation": "A regra do programa define quais vendas geram comissão e quais ajustes se aplicam."
+          }
+        },
+        {
+          "slug": "publicidade-transparente",
+          "title": "Identifique publicidade e sustente as afirmações",
+          "minutes": 15,
+          "outcome": "Revisar uma peça antes de ela ir ao público.",
+          "sections": [
+            {
+              "title": "Explique a relação comercial",
+              "body": "Quando houver promoção comercial, confira o recurso de identificação e as regras do TikTok. A pessoa deve conseguir entender a relação com a marca. Não esconda a informação no meio de uma lista de hashtags. Combine no briefing a identificação aplicável, inclusive em permuta e afiliação."
+            },
+            {
+              "title": "Não transforme roteiro em depoimento falso",
+              "body": "Só diga que usou ou sentiu algo quando isso aconteceu. Um avatar não é um cliente real nem um profissional de saúde. Em produtos com alegações sensíveis, solicite revisão da marca e a comprovação adequada. Não invente antes e depois, prazo de promoção ou estoque."
+            }
+          ],
+          "example": "“Conteúdo publicitário para esta marca. Recebi o produto para demonstrar como funciona.” Ajuste a identificação à relação real e às regras aplicáveis.",
+          "exercise": [
+            "Identifique a relação comercial da peça.",
+            "Marque frases que exigem comprovação.",
+            "Revise a identificação e a prévia antes de publicar."
+          ],
+          "question": {
+            "prompt": "Um personagem sintético pode ser apresentado como cliente real?",
+            "options": [
+              "Sim, se vender mais",
+              "Não",
+              "Sim, se o roteiro for curto"
+            ],
+            "answer": 1,
+            "explanation": "A produção não deve criar uma experiência real ou uma identidade que não existe."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Use IA e aprenda com os resultados",
+      "description": "Acelere a preparação mantendo autoria e revisão.",
+      "lessons": [
+        {
+          "slug": "ia-na-producao",
+          "title": "Use IA como apoio de produção",
+          "minutes": 15,
+          "outcome": "Criar variações de roteiro a partir de fatos conferidos.",
+          "sections": [
+            {
+              "title": "Dê contexto e limites",
+              "body": "Uma ferramenta de texto pode organizar ideias, sugerir cenas e revisar clareza. Informe público, produto, fatos confirmados, duração e palavras que você usaria. Não envie dados privados de clientes. A qualidade da resposta depende do contexto e da sua revisão."
+            },
+            {
+              "title": "Revise o que o sistema inventou",
+              "body": "Confira toda afirmação, detalhe visual e pronúncia. Ferramentas gratuitas da 1M usam modelos guiados locais; elas não executam uma IA externa. Se criar conteúdo sintético realista, confira as regras de identificação da rede e as licenças dos materiais. Preserve a autorização de imagem e voz."
+            }
+          ],
+          "example": "Prompt: “Com estes três fatos conferidos, proponha três aberturas originais e uma lista de cenas. Não invente resultados, clientes, avaliações ou promoções.”",
+          "exercise": [
+            "Escreva três fatos conferidos.",
+            "Peça variações sem dados pessoais.",
+            "Reescreva a melhor versão na sua voz e confira as afirmações."
+          ],
+          "question": {
+            "prompt": "Quem precisa revisar uma afirmação sugerida por IA?",
+            "options": [
+              "Ninguém",
+              "Quem produz e aprova o conteúdo",
+              "Somente o público depois"
+            ],
+            "answer": 1,
+            "explanation": "Uma resposta gerada não comprova a veracidade do que afirma."
+          }
+        },
+        {
+          "slug": "metricas",
+          "title": "Leia retenção, ação e venda separadamente",
+          "minutes": 20,
+          "outcome": "Escolher uma melhoria a partir de dados contextualizados.",
+          "sections": [
+            {
+              "title": "Cada número responde a uma pergunta",
+              "body": "Retenção ajuda a observar se as pessoas continuaram. Cliques indicam uma ação, se medidos corretamente. Vendas atribuídas dependem do sistema e da janela utilizados. Curtidas não são receita; GMV não é lucro. Anote a definição de cada número e a fonte."
+            },
+            {
+              "title": "Compare sem misturar tudo",
+              "body": "Use o mesmo período de observação e registre quando houve mídia paga, desconto ou mudança de produto. Quando a rede não fornecer uma métrica, deixe em branco. Se a base for pequena, trate a conclusão como hipótese e teste uma melhoria de cada vez."
+            }
+          ],
+          "example": "CTR = cliques ÷ impressões × 100. Com 20 cliques e 1.000 impressões, o CTR é 2%. Sem impressões conhecidas, não calcule uma taxa inventada.",
+          "exercise": [
+            "Preencha uma linha na planilha com a fonte dos dados.",
+            "Separe alcance, cliques e vendas.",
+            "Escreva uma hipótese e a próxima mudança."
+          ],
+          "question": {
+            "prompt": "R$ 1.000 de GMV significa R$ 1.000 de lucro?",
+            "options": [
+              "Sim",
+              "Não; faltam custos e ajustes",
+              "Sim, quando há muitas curtidas"
+            ],
+            "answer": 1,
+            "explanation": "Produto, mídia, comissões, frete, taxas, impostos e devoluções podem reduzir o resultado."
+          }
+        },
+        {
+          "slug": "teste-de-versoes",
+          "title": "Organize testes que ensinam alguma coisa",
+          "minutes": 20,
+          "outcome": "Planejar uma comparação com critério de decisão.",
+          "sections": [
+            {
+              "title": "Comece por uma hipótese",
+              "body": "Escreva qual mudança deve ajudar e por quê. Escolha abertura, demonstração ou chamada final, mantendo as outras partes semelhantes. Defina de antemão a métrica e o período de observação. Uma publicação orgânica pode ter públicos diferentes; registre essa limitação."
+            },
+            {
+              "title": "Não escale só por visualizações",
+              "body": "Antes de investir em mídia, confira autorização de uso, oferta, estoque, qualidade da peça e custo por resultado. A 1M não publica anúncios automaticamente. Resultados sintéticos ou de exemplo nunca devem aparecer como vendas reais na apresentação a uma marca."
+            }
+          ],
+          "example": "Hipótese: mostrar a gaveta no primeiro quadro torna o assunto mais claro. Versão A começa pela fala; B pela gaveta. Compare retenção em períodos semelhantes.",
+          "exercise": [
+            "Escreva uma hipótese testável.",
+            "Nomeie A e B e escolha a métrica.",
+            "Registre conclusão e limitação, mesmo se não houver vencedor claro."
+          ],
+          "question": {
+            "prompt": "Quando não há evidência suficiente para escolher?",
+            "options": [
+              "Invente um vencedor",
+              "Registre a incerteza e planeje outra observação",
+              "Aumente o gasto sem conferir"
+            ],
+            "answer": 1,
+            "explanation": "Um teste sem conclusão ainda pode orientar a próxima pergunta."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Prepare sua primeira conversa",
+      "description": "Apresente, alinhe e entregue com organização.",
+      "lessons": [
+        {
+          "slug": "abordagem-de-marcas",
+          "title": "Apresente uma ideia específica a uma marca",
+          "minutes": 20,
+          "outcome": "Escrever uma abordagem curta com contexto e portfólio.",
+          "sections": [
+            {
+              "title": "Mostre que entendeu o produto",
+              "body": "Escolha uma marca compatível com seu tema. Proponha uma ideia de vídeo que responda a uma dúvida concreta. Inclua um link com poucos exemplos relevantes e peça um próximo passo simples. Respeite o canal de contato e não faça disparos insistentes."
+            },
+            {
+              "title": "Uma recusa não pede pressão",
+              "body": "Faça um acompanhamento breve quando houver contexto e respeite a ausência de interesse. Em plataformas freelance, mantenha conversa e contratação dentro das regras do serviço. Não envie contatos de terceiros nem peça senha, documento ou pagamento para liberar uma suposta vaga."
+            }
+          ],
+          "example": "“Vi que vocês mostram o tamanho externo da bolsa. Pensei em um vídeo mostrando o que cabe dentro. Estes são dois exemplos meus. Faz sentido conversar sobre esse formato?”",
+          "exercise": [
+            "Escolha uma marca e uma dúvida.",
+            "Escreva uma mensagem de até cinco linhas.",
+            "Confira o canal e o link antes de uma eventual abordagem."
+          ],
+          "question": {
+            "prompt": "Qual abordagem ajuda mais?",
+            "options": [
+              "Uma promessa de vendas sem base",
+              "Uma ideia específica com exemplo acessível",
+              "Várias mensagens idênticas insistentes"
+            ],
+            "answer": 1,
+            "explanation": "Contexto e demonstração tornam a conversa mais relevante."
+          }
+        },
+        {
+          "slug": "fluxo-de-entrega",
+          "title": "Do aceite à revisão, mantenha o histórico",
+          "minutes": 15,
+          "outcome": "Organizar responsabilidades, versões e próximos passos.",
+          "sections": [
+            {
+              "title": "Uma etapa de cada vez",
+              "body": "Registre o aceite do escopo, o recebimento do produto, a confirmação de roteiro, a entrega e os ajustes. Se algo atrasar, avise antes do prazo e proponha uma nova data possível. Mudanças de escopo pedem novo combinado."
+            },
+            {
+              "title": "Aprovação e pagamento são registros diferentes",
+              "body": "Aprovar um arquivo não comprova venda nem liquidação de comissão. Guarde contrato, versão aprovada e condição de pagamento. Na comunidade, convites e revisão ficam no painel quando disponibilizados; pagamentos e vendas seguem as condições do projeto e não são sincronizados automaticamente."
+            }
+          ],
+          "example": "Status: briefing confirmado → produto recebido → roteiro → primeira versão → ajustes → aprovado → pagamento acompanhado conforme o contrato.",
+          "exercise": [
+            "Preencha responsáveis e datas na planilha.",
+            "Escreva como nomeará as versões.",
+            "Confira onde acompanhar aprovação e pagamento."
+          ],
+          "question": {
+            "prompt": "Aprovação de conteúdo equivale a pagamento recebido?",
+            "options": [
+              "Sim",
+              "Não; são etapas distintas",
+              "Só em vídeo vertical"
+            ],
+            "answer": 1,
+            "explanation": "A condição financeira precisa ser acompanhada no sistema e no contrato correspondentes."
+          }
+        },
+        {
+          "slug": "desafio-final",
+          "title": "Seu desafio: três peças em sete dias",
+          "minutes": 30,
+          "outcome": "Finalizar um pequeno portfólio com um plano de continuidade.",
+          "sections": [
+            {
+              "title": "Transforme a formação em trabalho visível",
+              "body": "No dia 1, escolha tema e produto; no dia 2, pesquise e escreva; no dia 3, grave; no dia 4, edite; no dia 5, revise; no dia 6, organize o portfólio; no dia 7, prepare sua apresentação. Adapte o ritmo à sua disponibilidade. Você pode praticar com itens que já tem."
+            },
+            {
+              "title": "Avalie o que você realmente entregou",
+              "body": "Confira clareza da ideia, áudio, demonstração, legenda, direitos e acesso aos links. Escolha uma melhoria para a próxima semana. O registro de conclusão é pessoal: não é certificação profissional nem garantia de seleção. Quando quiser participar da comunidade, complete a inscrição separadamente."
+            }
+          ],
+          "example": "Peça 1: demonstração. Peça 2: rotina real de uso. Peça 3: resposta a uma dúvida. Todas originais e identificadas como exemplo quando não houver contratação.",
+          "exercise": [
+            "Finalize e revise três peças.",
+            "Publique sua página de portfólio quando estiver pronto.",
+            "Escreva seu próximo objetivo e, se quiser, inscreva-se na comunidade."
+          ],
+          "question": {
+            "prompt": "O que a formação oferece ao concluir?",
+            "options": [
+              "Uma contratação garantida",
+              "Preparação e um plano de portfólio",
+              "Comissão automática"
+            ],
+            "answer": 1,
+            "explanation": "O resultado depende da prática. Parcerias exigem oportunidade, avaliação e condições aceitas."
+          }
+        }
+      ]
+    }
+  ]
+}

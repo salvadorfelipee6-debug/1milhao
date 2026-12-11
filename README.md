@@ -1,5 +1,7 @@
 # 1 Milhão de Influencer
 
+Formação aberta de TikTok e UGC: `/aprender/tiktok-ugc`, 24 aulas originais com exercícios e progresso local; entrada em `/ugc`; kit gratuito em `/ugc/materiais`. Operação, custos e pacote de configuração Whop: `marketing/ugc/`. Para regenerar textos, aulas e ZIP público: `node scripts/build-creator-kit.mjs` (Node 24 e Python). O ZIP contém somente os oito arquivos públicos do kit. Não há criação automática de conta Whop, publicação de vagas ou contratação de creators.
+
 Página gratuita, ferramentas de criação, comunidade de creators e mapa com espaços opcionais em pagamento único. Um bloco pode reunir vários pixels; um pixel não significa um usuário cadastrado.
 
 **Lançamento:** veja [LANCAMENTO.md](LANCAMENTO.md) para entregas, impedimentos reais e verificação. O produto está publicado; pagamento, e-mail de produção, identidade de atendimento e credenciais ainda exigem as etapas registradas ali.

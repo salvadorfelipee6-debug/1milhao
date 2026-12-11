@@ -1,0 +1,26 @@
+AULA 21: Organize testes que ensinam alguma coisa
+Objetivo: Planejar uma comparação com critério de decisão.
+Tempo aproximado com prática: 20 minutos
+
+Comece por uma hipótese
+Escreva qual mudança deve ajudar e por quê. Escolha abertura, demonstração ou chamada final, mantendo as outras partes semelhantes. Defina de antemão a métrica e o período de observação. Uma publicação orgânica pode ter públicos diferentes; registre essa limitação.
+
+Não escale só por visualizações
+Antes de investir em mídia, confira autorização de uso, oferta, estoque, qualidade da peça e custo por resultado. A 1M não publica anúncios automaticamente. Resultados sintéticos ou de exemplo nunca devem aparecer como vendas reais na apresentação a uma marca.
+
+EXEMPLO
+Hipótese: mostrar a gaveta no primeiro quadro torna o assunto mais claro. Versão A começa pela fala; B pela gaveta. Compare retenção em períodos semelhantes.
+
+EXERCÍCIO
+1. Escreva uma hipótese testável.
+2. Nomeie A e B e escolha a métrica.
+3. Registre conclusão e limitação, mesmo se não houver vencedor claro.
+
+CONFIRA SEU ENTENDIMENTO
+Quando não há evidência suficiente para escolher?
+1. Invente um vencedor
+2. Registre a incerteza e planeje outra observação
+3. Aumente o gasto sem conferir
+
+GABARITO
+2. Um teste sem conclusão ainda pode orientar a próxima pergunta.

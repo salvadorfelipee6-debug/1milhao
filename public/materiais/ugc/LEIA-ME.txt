@@ -1,0 +1,15 @@
+1M INFLUENCER | KIT GRATUITO PARA CREATORS | 11/12/2026
+Materiais educacionais originais. Adapte a fatos, experiência e condições reais.
+
+O QUE TEM NESTE KIT
+roteiros.txt: 12 estruturas originais com cenas.
+briefing-e-cenas.txt: escopo e gravação.
+checklist-entrega.txt: revisão e envio.
+proposta.txt: roteiro de negociação, sem substituir contrato.
+plano-sete-dias.txt: desafio de portfólio.
+controle-conteudos.csv: cabeçalhos para preencher na sua planilha. Separador ponto e vírgula; UTF-8. Não há dados de alunos, leads nem resultados fictícios.
+formacao-completa.txt: as 24 aulas em texto, incluindo exercícios e gabaritos.
+
+Na planilha, use datas AAAA-MM-DD, registre a fonte e a janela de observação. Deixe métricas desconhecidas em branco. Não compare vendas de sistemas/janelas diferentes como se fossem o mesmo resultado. Este CSV não conecta suas redes, não contém fórmulas nem calcula comissões.
+Curso: /aprender/tiktok-ugc | Materiais: /ugc/materiais
+Este material original pode ser usado na sua preparação e em seus próprios projetos. Não inclui conteúdo proprietário de cursos de terceiros.

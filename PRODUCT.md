@@ -37,6 +37,12 @@ O proprietário aprovou a criação de ferramentas para um público iniciante, c
 
 O pacote é gratuito e funciona sem conta e sem API de IA. Rascunhos e progresso ficam no navegador, com backup exportável e importação validada. As gravações ficam na aba até o download e não são enviadas ao servidor. Redes, tendências, métricas e publicações não são conectadas automaticamente; a pessoa publica pelos aplicativos das redes. Modelos guiados não devem ser vendidos como uma IA em execução.
 
+## Formação aberta de TikTok e UGC
+
+Em 11/12/2026, o proprietário pediu uma página UGC Creators, materiais gratuitos e um curso integrado à 1M, usando a pesquisa internacional como referência operacional. `/ugc` apresenta o programa; `/aprender/tiktok-ugc` oferece 24 aulas originais de leitura e prática em oito módulos; `/ugc/materiais` entrega o kit editável e o manual integral. Não são videoaulas gravadas. O progresso é pessoal, salvo no navegador e exportável, sem sincronização com a trilha privada da comunidade. O curso original mencionado do Manus ainda não foi identificado; esta formação nova não deve ser apresentada como uma revisão do arquivo recuperado.
+
+Captação, onboarding, critérios, custos estimados e configuração preparada para Whop estão em `marketing/ugc/`. A referência Funnel of the Week está salva em `marketing/pesquisa-influenciadores/FUNNEL-OF-THE-WEEK-ROSABELLA-2026-12-11.md`. Nenhuma conta Whop, anúncio de vaga, contratação ou gasto foi realizado. Divulgações de banco de talentos precisam explicar a ausência de vaga imediata; projetos freelance pagos precisam de escopo, orçamento e condições reais.
+
 ## Contexto atual
 Aplicação Next.js com PostgreSQL, perfis vinculados a blocos de pixels pagos, descoberta, portfólio UGC, links sociais e briefings diretos. Integrações reais de redes sociais e um marketplace de campanhas ainda não foram confirmados.
 

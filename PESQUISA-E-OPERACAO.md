@@ -4,6 +4,8 @@ Pesquisa realizada em novembro de 2026. As descrições abaixo são das própria
 
 ## Referências
 
+- [Funnel of the Week / Rosabella — referência salva em 11/12/2026](marketing/pesquisa-influenciadores/FUNNEL-OF-THE-WEEK-ROSABELLA-2026-12-11.md): estudo comercial internacional, fontes complementares e limites dos números divulgados. Aplicação à rede da 1M em [Operação UGC](marketing/ugc/OPERACAO.md), com [custos estimados](marketing/ugc/CUSTOS.md) e [captação](marketing/ugc/CAPTACAO.md).
+
 - [MVM Creators](https://mvmcreators.com.br/): combina formação em TikTok Shop, comunidade, mentorias, amostras e acesso a produtos. O aprendizado é que creators iniciantes precisam de orientação e acesso a oportunidades, não apenas de uma página de perfil.
 - [Wake Creators](https://vidadeinfluencer.squidit.com.br/blog/as-marcas-conseguem-te-encontrar-garanta-que-seu-perfil-esta-atualizado): usa perfil, dados complementares e conexão de redes para seleção de campanhas. A nossa aplicação armazena links informados pelo usuário; não os autentica nem atualiza métricas automaticamente.
 - [Aspire](https://www.aspire.io/features/creator-marketplace): permite que marcas publiquem campanhas e creators se candidatem; também apresenta busca e gestão de relacionamento. A nova implementação inclui campanhas e candidaturas vinculadas a perfis ativos.

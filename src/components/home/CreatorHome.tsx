@@ -185,7 +185,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <section id="ferramentas" className={styles.toolsSection} aria-labelledby="ferramentas-titulo">
       <div><h2 id="ferramentas-titulo">Seu primeiro vídeo.<br /><span>Um passo de cada vez.</span></h2><p>Não sabe o que postar ou como começar? Escolha uma ideia, monte o que vai falar e ensaie. Depois, compare suas tentativas e melhore a próxima.</p><Action href="/ferramentas">Começar de graça</Action><p className={styles.toolsFine}>Sem criar conta. Com o celular que você já tem.</p></div>
       <div className={styles.toolsPaths}>
-        <Link href="/ferramentas?etapa=plano"><span><strong>Descubra seu próximo passo</strong><small>Um plano simples para sair da vontade e começar.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
+        <Link href="/aprender/tiktok-ugc"><span><strong>Aprenda TikTok e UGC de graça</strong><small>24 aulas práticas, exercícios e modelos para seu portfólio.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
         <Link href="/ferramentas?etapa=roteiro"><span><strong>Saiba o que falar e mostrar</strong><small>Ideias, começos diferentes e um roteiro para adaptar.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
         <Link href="/ferramentas?etapa=gravar"><span><strong>Ensaie, grave e aprenda</strong><small>Texto na tela, câmera e espaço para anotar seus resultados.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
       </div>

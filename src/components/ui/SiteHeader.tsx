@@ -14,6 +14,8 @@ const mainLinks = [
   { href: '/marcas', label: 'Para marcas' },
 ]
 const moreLinks = [
+  { href: '/ugc', label: 'UGC Creators' },
+  { href: '/aprender/tiktok-ugc', label: 'Curso gratuito de TikTok e UGC' },
   { href: '/campanhas', label: 'Campanhas' },
   { href: '/conteudos', label: 'Meu calendário' },
   { href: '/descobrir', label: 'Descobrir criadores' },
