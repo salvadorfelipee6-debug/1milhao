@@ -33,12 +33,12 @@ export function ProfileStrength({
   customLinksCount?: number
 }) {
   const checks = [
-    { done: !!fields.avatarUrl?.trim(),                       pts: 20, label: 'Foto de perfil',       tip: 'Blocos com foto chamam o olho no mapa e na roleta' },
-    { done: !!fields.bio?.trim(),                             pts: 15, label: 'Bio',                  tip: 'Quem lê uma bio boa clica em Seguir' },
+    { done: !!fields.avatarUrl?.trim(),                       pts: 20, label: 'Foto de perfil',       tip: 'Ajude a pessoa a reconhecer seu trabalho' },
+    { done: !!fields.bio?.trim(),                             pts: 15, label: 'Bio',                  tip: 'Explique o que você cria e para quem' },
     { done: EXTRA_SOCIALS.some(k => !!fields[k]?.trim()),     pts: 20, label: 'Outra rede social',    tip: 'YouTube, TikTok, X… mais portas de entrada' },
-    { done: !!fields.whatsappUrl?.trim(),                     pts: 15, label: 'WhatsApp de propostas', tip: 'Sem ele, marcas não têm como te chamar' },
+    { done: !!fields.whatsappUrl?.trim(),                     pts: 15, label: 'WhatsApp de propostas', tip: 'Contato público opcional; adicione se quiser' },
     { done: !!fields.city?.trim(),                            pts: 10, label: 'Cidade',               tip: 'Você entra nas buscas por região' },
-    { done: !!fields.followers?.trim(),                       pts: 10, label: 'Seguidores',           tip: 'Prova social no seu card' },
+    { done: !!fields.followers?.trim(),                       pts: 10, label: 'Seguidores',           tip: 'Informação opcional, declarada por você' },
     { done: customLinksCount > 0,                             pts: 10, label: 'Link personalizado',   tip: 'Loja, curso, portfólio… sua Vitrine completa' },
   ]
 
@@ -54,7 +54,7 @@ export function ProfileStrength({
   return (
     <div className="rounded-2xl border border-line bg-white p-4">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-        <p className="text-xs font-bold text-ink whitespace-nowrap"><ListChecks size={15} aria-hidden="true" /> Força do perfil</p>
+        <p className="text-xs font-bold text-ink whitespace-nowrap"><ListChecks size={15} aria-hidden="true" /> Dados do perfil</p>
         <p className="text-xs font-bold whitespace-nowrap" style={{ color: level.color }}>
           {score}% · {level.label}
         </p>
@@ -74,7 +74,7 @@ export function ProfileStrength({
       {missing.length > 0 ? (
         <div className="mt-3 space-y-1.5">
           <p className="text-xs uppercase tracking-normal text-muted">
-            Pra ficar mais forte
+            Sugestões para sua apresentação
           </p>
           {missing.slice(0, 3).map(m => (
             <div key={m.label} className="flex items-baseline gap-2 text-[11px]">
@@ -88,7 +88,7 @@ export function ProfileStrength({
         </div>
       ) : (
         <p className="mt-3 text-[11px] text-muted">
-          Perfil completo! Quem cair no seu card da roleta vê tudo — é assim que visita vira seguidor.
+          Seus dados de apresentação estão preenchidos. Esse indicador não mede qualidade, audiência ou chance de contratação.
         </p>
       )}
     </div>

@@ -49,3 +49,7 @@ Aplicação Next.js com PostgreSQL, perfis vinculados a blocos de pixels pagos, 
 ## Identidade em todo o produto
 
 Em 9 de dezembro de 2026, o proprietário pediu a revisão de todas as páginas ao mostrar a diferença entre compra e criação de perfil, e delegou a decisão profissional. A identidade aprovada da página inicial passa a orientar o produto: papel frio, tinta escura, azul cobalto, amarelo da marca, títulos Archivo e leitura/controles Inter. Cada área conserva a organização própria da sua tarefa, com navegação, controles e estados consistentes. O exemplo em `/exemplos/inicio` permanece arquivado com seu visual anterior. O mapa e as prévias espaciais mantêm a superfície escura necessária para mostrar os pixels; as cores reais de redes e as escolhas dos perfis não viram novas identidades da plataforma.
+
+## Jornada do creator (11/12/2026)
+
+`/comecar` conecta os recursos existentes com caminhos opcionais: primeiro vídeo, portfólio/testes e trabalho com marcas. Cinco missões por caminho; confirmações autodeclaradas, progresso local e backup JSON. Não valida experiência nem garante parcerias. Aulas, ferramentas e comunidade mantêm seus registros separados. A entrada aparece na home e o retorno, no curso, perfil e comunidade. `/referencias/stories` traz oito projetos internacionais com fontes e exercícios; as imagens de pesquisa ficam privadas em outputs. Publicação autorizada, aguardando acesso de escrita ao repositório ou ao projeto Vercel.

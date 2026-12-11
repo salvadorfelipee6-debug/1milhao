@@ -8,12 +8,14 @@ import { Brand } from './Brand'
 import { MobileNav } from './MobileNav'
 
 const mainLinks = [
+  { href: '/comecar', label: 'Por onde começar' },
   { href: '/#mapa', label: 'O mapa' },
   { href: '/comunidade', label: 'Comunidade' },
   { href: '/ferramentas', label: 'Ferramentas grátis' },
   { href: '/marcas', label: 'Para marcas' },
 ]
 const moreLinks = [
+  { href: '/referencias/stories', label: 'Referências de Stories' },
   { href: '/ugc', label: 'UGC Creators' },
   { href: '/aprender/tiktok-ugc', label: 'Curso gratuito de TikTok e UGC' },
   { href: '/campanhas', label: 'Campanhas' },

@@ -5,6 +5,7 @@ import { db, schema } from '@/lib/db'
 import { verifiedIdentity } from '@/lib/campaigns/identity'
 import { NICHE_LABELS } from '@/types'
 import { saveCreator } from './actions'
+import { JourneyNext } from '@/components/journey/Journey'
 import { TrackOnce } from '@/components/analytics/Measurement'
 
 export const dynamic = 'force-dynamic'
@@ -19,6 +20,7 @@ export default async function CreatorDashboard({ searchParams }: { searchParams:
   try { const links = profile?.customLinks ? JSON.parse(profile.customLinks) : []; if (Array.isArray(links)) customLinks = links.slice(0, 6) } catch { /* legado inválido */ }
   return <main className="market-page">{params.publicado === '1' && <TrackOnce event="profile_published" />}<div className="market-wrap"><nav className="market-nav"><Link href="/">Voltar ao início</Link><div><Link href="/campanhas">Campanhas</Link><Link href="/conteudos">Planejar conteúdo</Link><Link href="/minhas-candidaturas">Minhas candidaturas</Link></div></nav>
     <div className="market-heading"><h1>Seu trabalho, do seu jeito.</h1><p>Crie sua página gratuita para reunir suas redes, mostrar seu portfólio e se candidatar a campanhas. O espaço no mapa é opcional.</p>{profile && <Link className="market-button secondary" href={`/influencer/${profile.instagramHandle}`}>Ver meu perfil público</Link>}</div>
+    <JourneyNext />
     {params.erro && <p className="market-alert" role="alert">{params.erro === 'nome' ? 'Esse endereço de perfil já está em uso. Escolha outro.' : params.erro === 'email' ? 'Verifique seu e-mail na conta antes de criar um perfil.' : params.erro === 'jaexiste' ? 'Você já tem um perfil gratuito. Edite-o abaixo para preservar seus dados e links.' : params.erro === 'indisponivel' ? 'Este perfil está indisponível para edição.' : 'Confira os dados e os links HTTPS informados e tente novamente.'}</p>}{params.salvo && <p className="market-success" role="status">Seu perfil foi salvo.</p>}
     {!identity.emails.length ? <div className="market-empty">Verifique o e-mail da sua conta para continuar.</div> : profile && profile.status !== 'active' ? <div className="market-empty">Este perfil está indisponível. Entre em contato com o suporte.</div> : <section className="market-panel">
       <h2>{profile ? 'Editar meu perfil' : 'Criar perfil gratuito'}</h2>

@@ -1,0 +1,242 @@
+[
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "Undocumented color #4d586d is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "#4d586d",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-radius",
+    "name": "Radius outside DESIGN.md",
+    "description": "A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "border-radius: 10px is outside the DESIGN.md rounded scale",
+    "advisory": true,
+    "ignoreValue": "10px",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: clamp(2.7rem,6vw,4.8rem) has fluid endpoints 2.7rem and 4.8rem off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "2.7rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: 1.15rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "1.15rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: 1.6rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "1.6rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: 1.05rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "1.05rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: .93rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": ".93rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: clamp(1.8rem,3vw,2.4rem) has fluid endpoints 1.8rem and 2.4rem off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "1.8rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: 1.3rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "1.3rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: .92rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": ".92rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/components/journey/journey.module.css",
+    "line": 1,
+    "snippet": "font-size: 1.7rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "1.7rem",
+    "importedBy": [
+      "Journey.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/app/referencias/stories/stories.module.css",
+    "line": 1,
+    "snippet": "Undocumented color #4d586d is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "#4d586d",
+    "importedBy": [
+      "page.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/app/referencias/stories/stories.module.css",
+    "line": 1,
+    "snippet": "font-size: clamp(2.7rem,6vw,4.6rem) has fluid endpoints 2.7rem and 4.6rem off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "2.7rem",
+    "importedBy": [
+      "page.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/app/referencias/stories/stories.module.css",
+    "line": 1,
+    "snippet": "font-size: 1.15rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "1.15rem",
+    "importedBy": [
+      "page.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/app/referencias/stories/stories.module.css",
+    "line": 1,
+    "snippet": "font-size: clamp(1.9rem,3vw,2.6rem) has fluid endpoints 1.9rem and 2.6rem off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": "1.9rem",
+    "importedBy": [
+      "page.tsx"
+    ]
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "src/app/referencias/stories/stories.module.css",
+    "line": 1,
+    "snippet": "font-size: .94rem is off the DESIGN.md type ramp",
+    "advisory": true,
+    "ignoreValue": ".94rem",
+    "importedBy": [
+      "page.tsx"
+    ]
+  }
+]

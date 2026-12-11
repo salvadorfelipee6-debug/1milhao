@@ -8,6 +8,7 @@ export function CommunityShell({ children, admin = false, active = '', title, de
     { href: '/administracao/comunidade/oportunidades', label: 'Oportunidades', icon: ClipboardList },
     { href: '/administracao/comunidade/mural', label: 'Mural e atendimento', icon: MessageSquare },
   ] : [
+    { href: '/comecar', label: 'Meu próximo passo', icon: ArrowUpRight },
     { href: '/comunidade/painel', label: 'Minha comunidade', icon: LayoutDashboard },
     { href: '/comunidade/aprender', label: 'Trilha de preparação', icon: BookOpen },
     { href: '/aprender/tiktok-ugc', label: 'Curso TikTok e UGC', icon: BookOpen },

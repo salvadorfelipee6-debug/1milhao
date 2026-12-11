@@ -10,15 +10,15 @@ export default function TermosPage() {
   const sections = [
     {
       title: '1. Sobre o serviço',
-      content: `O 1 Milhão de Influencer é uma plataforma digital onde influencers brasileiros podem adquirir espaço permanente em um mapa de pixels de 1.000.000 de posições. Ao comprar pixels, o influencer garante visibilidade permanente para marcas e seguidores, sem qualquer cobrança recorrente.`,
+      content: `A 1M Influencer oferece páginas de perfil, ferramentas de criação, formação educacional e uma comunidade gratuita de creators. O espaço no mapa de 1.000.000 de pixels é opcional e vendido separadamente. Nenhum desses recursos garante audiência, contratação, vendas ou renda.`,
     },
     {
       title: '2. Pagamento e permanência',
-      content: `O pagamento é único e vitalício. Após a confirmação do pagamento, o bloco do influencer é ativado no mapa e permanece ativo indefinidamente, sem necessidade de renovação ou pagamento adicional. Não realizamos reembolsos após a ativação do bloco, exceto em casos de erro técnico comprovado de nossa parte.`,
+      content: `O espaço no mapa custa R$ 0,99 por pixel, a partir de 1 pixel, em pagamento único e sem renovação. Após a confirmação, o bloco é ativado e permanece no mapa. São preservados os direitos de arrependimento, cancelamento, reparação e reembolso previstos na legislação aplicável, inclusive o art. 49 do Código de Defesa do Consumidor quando aplicável. A ativação não elimina esses direitos. O processamento de estorno depende também do meio de pagamento utilizado.`,
     },
     {
       title: '3. Conteúdo do perfil',
-      content: `O influencer é inteiramente responsável pelo conteúdo inserido em seu perfil, incluindo foto, bio, links e redes sociais. É proibido inserir conteúdo ilegal, ofensivo, enganoso ou que viole direitos de terceiros. Reservamo-nos o direito de remover ou suspender perfis que violem estas diretrizes, sem reembolso.`,
+      content: `O creator responde pelas informações e materiais inseridos em seu perfil, incluindo foto, bio, links e redes sociais. Conteúdo ilegal, enganoso ou que viole direitos de terceiros pode ser removido ou ter o acesso suspenso, com análise das circunstâncias e preservação dos direitos previstos em lei. Métricas e experiência declaradas pelo creator não são verificadas automaticamente pela plataforma.`,
     },
     {
       title: '4. Imagens e direitos autorais',
@@ -46,7 +46,7 @@ export default function TermosPage() {
     },
     {
       title: '10. Contato',
-      content: `Para dúvidas, solicitações ou reclamações, entre em contato pelo Instagram da plataforma ou pelo e-mail de suporte. Respondemos em até 48 horas úteis.`,
+      content: `Membros da comunidade podem enviar dúvidas privadas à equipe pelo mural da sua área. O canal público de atendimento, a identificação do responsável pelo serviço e o procedimento de cancelamento devem ser informados antes da abertura das vendas. Não use a comunidade para enviar senhas ou dados completos de cartão.`,
     },
   ]
 

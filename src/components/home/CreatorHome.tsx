@@ -44,7 +44,7 @@ const photos = [
   { file: 'food', label: 'Histórias para contar.', alt: 'Produção de conteúdo de gastronomia com um celular' },
 ]
 
-const navigation = [['O mapa', '#mapa'], ['A comunidade', '#comunidade'], ['Ferramentas grátis', '/ferramentas'], ['Para marcas', '#marcas'], ['Parcerias', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
+const navigation = [['Por onde começar', '/comecar'], ['O mapa', '#mapa'], ['A comunidade', '#comunidade'], ['Ferramentas grátis', '/ferramentas'], ['Para marcas', '#marcas'], ['Parcerias', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
 
 const questions = [
   ['Preciso ter muitos seguidores para participar?', 'Não. A comunidade recebe quem está começando e quem já tem uma audiência. Em trabalhos UGC, seu portfólio e sua capacidade de produzir conteúdo podem ser mais relevantes que o número de seguidores. Cada oportunidade informa seus critérios.'],
@@ -139,7 +139,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <header className={styles.header}>
       <Link href="/" className={styles.logo} aria-label="1 Milhão de Influencer, início"><span className={styles.logoMark}>1M<span /></span><span>milhão de<br /><strong>influencer.</strong></span></Link>
       <nav className={styles.desktopNav} aria-label="Navegação principal">
-        <a href="#mapa">O mapa</a><a href="#comunidade">A comunidade</a><Link href="/ferramentas">Ferramentas grátis</Link><a href="#marcas">Para marcas</a>
+        <Link href="/comecar">Por onde começar</Link><a href="#mapa">O mapa</a><a href="#comunidade">A comunidade</a><Link href="/ferramentas">Ferramentas grátis</Link><a href="#marcas">Para marcas</a>
       </nav>
       <div className={styles.headerActions}><Link href="/entrar" className={styles.login}>Entrar</Link><Link href="/criar" className={styles.headerCta}>Criar meu perfil <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <button className={styles.menuButton} type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-controls="home-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false) }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
@@ -155,7 +155,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
         <div className={styles.heroIntro}><p>Sua página grátis. Sua comunidade. E um lugar no mapa que você paga uma vez e fica para sempre.</p></div>
       </div>
       <nav className={styles.heroChoices} aria-label="Escolha por onde começar">
-        <Action href="/comunidade/participar"><span className={styles.choiceCopy}>Entrar na comunidade<small>Inscrição grátis</small></span></Action>
+        <Action href="/comecar"><span className={styles.choiceCopy}>Encontrar meu caminho<small>Do primeiro vídeo às parcerias</small></span></Action>
         <Action href="/criar"><span className={styles.choiceCopy}>Criar página de links<small>Página gratuita</small></span></Action>
         <Action href="/comprar"><span className={styles.choiceCopy}>Escolher espaço no mapa<small>R$ 0,99/pixel</small></span></Action>
       </nav>
@@ -183,7 +183,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     </section>
 
     <section id="ferramentas" className={styles.toolsSection} aria-labelledby="ferramentas-titulo">
-      <div><h2 id="ferramentas-titulo">Seu primeiro vídeo.<br /><span>Um passo de cada vez.</span></h2><p>Não sabe o que postar ou como começar? Escolha uma ideia, monte o que vai falar e ensaie. Depois, compare suas tentativas e melhore a próxima.</p><Action href="/ferramentas">Começar de graça</Action><p className={styles.toolsFine}>Sem criar conta. Com o celular que você já tem.</p></div>
+      <div><h2 id="ferramentas-titulo">Seu primeiro vídeo.<br /><span>Um passo de cada vez.</span></h2><p>Não sabe o que postar ou como começar? Escolha uma ideia, monte o que vai falar e ensaie. Depois, compare suas tentativas e melhore a próxima.</p><Action href="/comecar">Ver meu próximo passo</Action><p className={styles.toolsFine}>Sem criar conta. Com o celular que você já tem.</p></div>
       <div className={styles.toolsPaths}>
         <Link href="/aprender/tiktok-ugc"><span><strong>Aprenda TikTok e UGC de graça</strong><small>24 aulas práticas, exercícios e modelos para seu portfólio.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
         <Link href="/ferramentas?etapa=roteiro"><span><strong>Saiba o que falar e mostrar</strong><small>Ideias, começos diferentes e um roteiro para adaptar.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>

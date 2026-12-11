@@ -156,3 +156,12 @@ Veja `.env.example` para a lista completa com instruções de onde obter cada um
 ## Licença
 
 MIT
+
+## Jornada e referências visuais
+
+- `/comecar`: caminhos por momento, próximo passo, confirmações locais e backup validado.
+- `/referencias/stories`: curadoria de oito projetos estrangeiros, fontes e exercícios originais.
+- `marketing/REVISAO-SITE-2026-12-11.md`: auditoria do fluxo, impedimentos comerciais e plano de continuidade.
+- `marketing/pesquisa-influenciadores/STORIES-INTERNACIONAIS-2026-12-11.md`: links e análise visual.
+
+As capturas dos cases estão em outputs para pesquisa privada, sem imagens de terceiros nos assets públicos. A jornada não exige conta e não sincroniza confirmações com a comunidade.
