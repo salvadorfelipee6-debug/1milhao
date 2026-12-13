@@ -1,6 +1,8 @@
-# Situação de lançamento — 9 de dezembro de 2026
+# Situação de lançamento — 13 de dezembro de 2026
 
 O produto está publicado em https://1milhao-sigma.vercel.app. A interface pronta não significa que a operação comercial esteja liberada. Esta é a referência atual; pendências antigas de julho em outros documentos são histórico.
+
+**Publicação conferida em 13/12/2026:** a integração da rede está em produção, deploy `dpl_4Vi5pMgTCGtA2yJ56cTP2j55bP6e`, código `0ced5e5`. Home, creators, marcas, editor, campanhas e ferramentas responderam HTTP 200; os quatro novos acessos privados levaram ao login; a conferência pública não encontrou erros JavaScript. O Clerk publicado ainda está na instância de desenvolvimento. Pagamentos e e-mails de produção continuam sem certificação; o download opcional de suas credenciais foi bloqueado pela revisão automática por risco de exposição local. A publicação não criou contas reais, cobranças ou mensagens. O GitHub permanece com permissão de leitura; a versão está salva no Git local e em patch de entrega.
 
 **Atualização do responsável:** nome comercial informado: **1M Influencer**. Ainda não possui domínio próprio nem dados oficiais de contato; a configuração de pagamento também permanece pendente. Manter esses itens em aberto, sem criar canais fictícios. A identificação do responsável legal é distinta do nome da marca.
 
