@@ -1,139 +1,24 @@
 'use client'
-
-import { useState } from 'react'
+import Link from 'next/link'
+import { createPortal } from 'react-dom'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, Check, X } from 'lucide-react'
 import { trackFunnel } from '@/lib/analytics/client'
+import styles from '@/components/network/proposal.module.css'
 
-interface Props {
-  blockId:         string
-  instagramHandle: string
-  onClose:         () => void
-}
-
-const CAMPAIGN_TYPES = [
-  'Post pago',
-  'Story pago',
-  'Reels / vídeo',
-  'Permuta (produto/serviço)',
-  'Embaixador de marca',
-  'Evento presencial',
-  'Outro',
-]
-
-export function BriefingModal({ blockId, instagramHandle, onClose }: Props) {
-  const [step,    setStep]    = useState<'form' | 'sent'>('form')
-  const [error,   setError]   = useState('')
-  const [sending, setSending] = useState(false)
-
-  const [brandForm, setBrandForm] = useState({
-    companyName: '', segment: '', contactName: '', contactEmail: '', contactWhatsapp: '',
-  })
-  const [briefing, setBriefing] = useState({
-    campaignType: CAMPAIGN_TYPES[0], budget: '', deadline: '', message: '',
-  })
-
-  async function submitBriefing() {
-    setError('')
-    if (!brandForm.companyName.trim() || !brandForm.contactName.trim() || !brandForm.contactEmail.trim()) {
-      setError('Preencha nome da empresa, contato e e-mail.')
-      return
-    }
-    if (briefing.message.trim().length < 10) {
-      setError('Escreva um pouco mais sobre a proposta (mínimo 10 caracteres).')
-      return
-    }
-    setSending(true)
+export function BriefingModal({ blockId, instagramHandle, onClose }: { blockId: string, instagramHandle: string, onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [sent, setSent] = useState(false), [sending, setSending] = useState(false), [error, setError] = useState(''), [destination, setDestination] = useState('')
+  useEffect(() => { const element = dialog.current; element?.showModal(); return () => { element?.close() } }, [])
+  async function send(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setError(''); setDestination(''); setSending(true)
+    const form = new FormData(event.currentTarget)
     try {
-      const res  = await fetch('/api/proposals', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ blockId, ...brandForm, ...briefing }),
-      })
-      const data = await res.json()
-      if (!res.ok) { setError(data.error ?? 'Erro ao enviar.'); return }
-      trackFunnel('briefing_sent')
-      setStep('sent')
-    } catch {
-      setError('Erro de conexão.')
-    } finally {
-      setSending(false)
-    }
+      const response = await fetch('/api/proposals', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ blockId, campaignType: form.get('campaignType'), budget: form.get('budget'), deadline: form.get('deadline'), message: form.get('message') }) })
+      const result = await response.json()
+      if (!response.ok) { setError(result.error || 'Não foi possível enviar. Tente novamente.'); if (response.status === 401) setDestination(`/entrar?redirect_url=${encodeURIComponent(`/influencer/${instagramHandle}`)}`); if (response.status === 409) setDestination('/marcas/painel?aba=empresa'); return }
+      setSent(true); trackFunnel('briefing_sent')
+    } catch { setError('Confira sua conexão e tente novamente.') } finally { setSending(false) }
   }
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
-      <div
-        className="popup-enter w-full max-w-sm overflow-hidden bg-white sm:rounded-2xl"
-        style={{ maxHeight: '90vh', overflowY: 'auto', borderRadius: '16px 16px 0 0' }}
-        onClick={e => e.stopPropagation()}
-      >
-        <div className="p-5">
-          <div className="mb-4 flex items-center justify-between">
-            <p className="app-availability inline-flex"><span className="mr-1.5">💼</span>Briefing pra @{instagramHandle}</p>
-            <button onClick={onClose} className="text-muted hover:text-ink">✕</button>
-          </div>
-
-          {step === 'form' && (
-            <div className="space-y-3">
-              <p className="text-xs text-muted">Sem cadastro — preencha seus dados e a campanha, a gente entrega direto pra ela.</p>
-
-              <div className="grid grid-cols-2 gap-2">
-                <input className="input-field" placeholder="Nome da empresa"
-                  value={brandForm.companyName} onChange={e => setBrandForm(f => ({ ...f, companyName: e.target.value }))} />
-                <input className="input-field" placeholder="Segmento (opcional)"
-                  value={brandForm.segment} onChange={e => setBrandForm(f => ({ ...f, segment: e.target.value }))} />
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <input className="input-field" placeholder="Seu nome"
-                  value={brandForm.contactName} onChange={e => setBrandForm(f => ({ ...f, contactName: e.target.value }))} />
-                <input className="input-field" type="email" placeholder="Seu e-mail"
-                  value={brandForm.contactEmail} onChange={e => setBrandForm(f => ({ ...f, contactEmail: e.target.value }))} />
-              </div>
-              <input className="input-field" placeholder="WhatsApp (opcional)"
-                value={brandForm.contactWhatsapp} onChange={e => setBrandForm(f => ({ ...f, contactWhatsapp: e.target.value }))} />
-
-              <div className="h-px bg-ink/8" />
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-muted">Tipo de campanha</label>
-                <select className="select-field" value={briefing.campaignType}
-                  onChange={e => setBriefing(b => ({ ...b, campaignType: e.target.value }))}>
-                  {CAMPAIGN_TYPES.map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-muted">Orçamento</label>
-                  <input className="input-field" placeholder="R$ 500 - 1.000"
-                    value={briefing.budget} onChange={e => setBriefing(b => ({ ...b, budget: e.target.value }))} />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-muted">Prazo</label>
-                  <input className="input-field" placeholder="até 30/07"
-                    value={briefing.deadline} onChange={e => setBriefing(b => ({ ...b, deadline: e.target.value }))} />
-                </div>
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-muted">Mensagem / briefing</label>
-                <textarea className="input-field resize-none" rows={4}
-                  placeholder="Conte sobre a campanha, o que espera do influencer, deliverables..."
-                  value={briefing.message} onChange={e => setBriefing(b => ({ ...b, message: e.target.value }))} />
-              </div>
-              {error && <p className="text-xs text-red-700">{error}</p>}
-              <button onClick={submitBriefing} disabled={sending} className="btn-primary w-full py-3.5 text-sm disabled:opacity-50">
-                {sending ? 'Enviando...' : 'Enviar briefing →'}
-              </button>
-            </div>
-          )}
-
-          {step === 'sent' && (
-            <div className="space-y-3 py-6 text-center">
-              <div className="text-3xl">✅</div>
-              <p className="font-bold text-ink">Briefing enviado!</p>
-              <p className="text-sm text-muted">@{instagramHandle} vai ver sua proposta no painel dela e pode aceitar ou recusar — a resposta chega no e-mail ou WhatsApp que você informou.</p>
-              <button onClick={onClose} className="btn-secondary w-full py-3 text-sm">Fechar</button>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  )
+  return createPortal(<dialog ref={dialog} className={styles.dialog} onCancel={event => { event.preventDefault(); onClose() }} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose() } }} aria-labelledby="proposal-heading"><div className={styles.heading}><h2 id="proposal-heading">{sent ? 'A conversa pode começar.' : `Uma proposta para /${instagramHandle}`}</h2><button type="button" aria-label="Fechar proposta" onClick={onClose}><X size={21} /></button></div>{sent ? <div className={styles.sent}><Check size={32} /><p>Sua proposta foi salva e está disponível no painel do creator. Você acompanha a resposta no espaço da sua marca.</p><Link href="/propostas?visao=marca" className="btn-primary">Ver propostas enviadas<ArrowUpRight size={16} /></Link></div> : <><p className={styles.intro}>Envie pelo cadastro da sua empresa. Conte o que precisa e combine as condições antes de começar a produção.</p><form onSubmit={send} className={styles.form}><label>O que você quer criar?<select name="campaignType"><option>Vídeos para a marca usar</option><option>Divulgação no perfil</option><option>Parceria de vendas</option><option>Outro projeto</option></select></label><div className={styles.two}><label>Orçamento ou condição<input name="budget" maxLength={50} placeholder="Ex.: R$ 500 por vídeo" /></label><label>Prazo desejado<input name="deadline" maxLength={50} placeholder="Ex.: até 20 de janeiro" /></label></div><label>Conte sua ideia<textarea name="message" required minLength={10} maxLength={1000} rows={5} placeholder="Qual é o produto, o que precisa ser feito e onde será usado?" /></label>{error && <div className={styles.error} role="alert">{error}{destination && <Link href={destination}>Continuar<ArrowUpRight size={15} /></Link>}</div>}<button className="btn-primary" disabled={sending}>{sending ? 'Enviando proposta…' : 'Enviar proposta'}<ArrowUpRight size={17} /></button></form><p className={styles.note}>A resposta depende do creator. Contrato e pagamento são alinhados diretamente entre vocês.</p></>}</dialog>, document.body)
 }

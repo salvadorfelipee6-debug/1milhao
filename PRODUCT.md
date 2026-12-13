@@ -44,7 +44,13 @@ Em 11/12/2026, o proprietário pediu uma página UGC Creators, materiais gratuit
 Captação, onboarding, critérios, custos estimados e configuração preparada para Whop estão em `marketing/ugc/`. A referência Funnel of the Week está salva em `marketing/pesquisa-influenciadores/FUNNEL-OF-THE-WEEK-ROSABELLA-2026-12-11.md`. Nenhuma conta Whop, anúncio de vaga, contratação ou gasto foi realizado. Divulgações de banco de talentos precisam explicar a ausência de vaga imediata; projetos freelance pagos precisam de escopo, orçamento e condições reais.
 
 ## Contexto atual
-Aplicação Next.js com PostgreSQL, perfis vinculados a blocos de pixels pagos, descoberta, portfólio UGC, links sociais e briefings diretos. Integrações reais de redes sociais e um marketplace de campanhas ainda não foram confirmados.
+Aplicação Next.js com PostgreSQL, perfis gratuitos e blocos de pixels pagos, descoberta, portfólio UGC, links sociais, propostas diretas, campanhas, candidaturas, conversas e revisão de entregas. Redes sociais e métricas não estão conectadas automaticamente; os pagamentos das parcerias são combinados diretamente entre empresa e creator.
+
+## Integração da rede (13/12/2026)
+
+O proprietário reafirmou a ordem de apresentação: mapa de pixels, página gratuita com mais recursos que uma lista de links, conexão entre marcas e creators e gestão de cada lado. `/creators` apresenta a página; `/marcas` combina objetivos e descoberta. `/painel` reúne os próximos passos do creator; `/marcas/painel` reúne empresa, campanha guiada, candidaturas, entregas e seleção salva. O editor gratuito aceita seis exemplos de trabalho e seis formatos/condições, além de redes e links. O mídia kit tem impressão/PDF e resumo em PNG.
+
+Propostas diretas exigem marca autenticada com e-mail verificado e cadastro de empresa. `/propostas` atende o creator e `?visao=marca`, a empresa. Confirmar interesse não é contrato; esse fluxo segue pelos contatos da marca. Campanhas são o fluxo com candidatura, conversa e revisão de entregas na 1M. `/administracao/rede` acrescenta visão operacional sem mudar a autorização administrativa pendente. Não há carteira, repasse automático ou nova taxa sobre campanhas. A gestão de listas/programas da comunidade continua separada. Manual: `REDE-1M-OPERACAO.md`.
 
 ## Identidade em todo o produto
 

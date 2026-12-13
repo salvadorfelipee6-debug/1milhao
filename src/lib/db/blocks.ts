@@ -78,7 +78,7 @@ export async function getGridStats() {
   const result = await db
     .select({
       sold:   sql<number>`COALESCE(SUM(${schema.blocks.pixelCount}), 0)`,
-      active: sql<number>`COUNT(*)`,
+      active: sql<number>`COUNT(*) FILTER (WHERE ${schema.blocks.pixelCount} >= 1)`,
     })
     .from(schema.blocks)
     .where(eq(schema.blocks.status, 'active'))

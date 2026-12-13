@@ -44,7 +44,7 @@ const photos = [
   { file: 'food', label: 'Histórias para contar.', alt: 'Produção de conteúdo de gastronomia com um celular' },
 ]
 
-const navigation = [['Por onde começar', '/comecar'], ['O mapa', '#mapa'], ['A comunidade', '#comunidade'], ['Ferramentas grátis', '/ferramentas'], ['Para marcas', '#marcas'], ['Parcerias', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
+const navigation = [['O mapa', '#mapa'], ['Para creators', '/creators'], ['Por onde começar', '/comecar'], ['A comunidade', '#comunidade'], ['Ferramentas grátis', '/ferramentas'], ['Para marcas', '#marcas'], ['Parcerias', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
 
 const questions = [
   ['Preciso ter muitos seguidores para participar?', 'Não. A comunidade recebe quem está começando e quem já tem uma audiência. Em trabalhos UGC, seu portfólio e sua capacidade de produzir conteúdo podem ser mais relevantes que o número de seguidores. Cada oportunidade informa seus critérios.'],
@@ -139,9 +139,9 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <header className={styles.header}>
       <Link href="/" className={styles.logo} aria-label="1 Milhão de Influencer, início"><span className={styles.logoMark}>1M<span /></span><span>milhão de<br /><strong>influencer.</strong></span></Link>
       <nav className={styles.desktopNav} aria-label="Navegação principal">
-        <Link href="/comecar">Por onde começar</Link><a href="#mapa">O mapa</a><a href="#comunidade">A comunidade</a><Link href="/ferramentas">Ferramentas grátis</Link><a href="#marcas">Para marcas</a>
+        <a href="#mapa">O mapa</a><Link href="/creators">Para creators</Link><a href="#comunidade">A comunidade</a><Link href="/ferramentas">Ferramentas grátis</Link><a href="#marcas">Para marcas</a>
       </nav>
-      <div className={styles.headerActions}><Link href="/entrar" className={styles.login}>Entrar</Link><Link href="/criar" className={styles.headerCta}>Criar meu perfil <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      <div className={styles.headerActions}><Link href="/painel" className={styles.login}>Meu painel</Link><Link href="/criar" className={styles.headerCta}>Criar meu perfil <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <button className={styles.menuButton} type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-controls="home-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false) }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
       </div>
       {menuOpen && <nav id="home-menu" className={styles.mobileMenu} aria-label="Navegação móvel" onKeyDown={event => { if (event.key === 'Escape') { setMenuOpen(false); root.current?.querySelector<HTMLButtonElement>('[aria-controls="home-menu"]')?.focus() } }}>
@@ -152,12 +152,12 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <section id="conteudo" className={styles.hero}>
       <div className={styles.heroTop}>
         <h1><span data-title-line>Você cria<span className={styles.titlePortrait}><Image src="/images/home/style.jpg" alt="" width={100} height={100} priority sizes="100px" /></span></span><span data-title-line>A gente <em>conecta.</em></span></h1>
-        <div className={styles.heroIntro}><p>Sua página grátis. Sua comunidade. E um lugar no mapa que você paga uma vez e fica para sempre.</p></div>
+        <div className={styles.heroIntro}><p>Um milhão de pixels. Seu lugar para sempre. Pague uma vez pelo espaço no mapa, crie sua página grátis e conecte seu trabalho a novas possibilidades.</p></div>
       </div>
       <nav className={styles.heroChoices} aria-label="Escolha por onde começar">
-        <Action href="/comecar"><span className={styles.choiceCopy}>Encontrar meu caminho<small>Do primeiro vídeo às parcerias</small></span></Action>
+        <Action href="#mapa"><span className={styles.choiceCopy}>Meu lugar para sempre<small>R$ 0,99/pixel · pagamento único</small></span></Action>
         <Action href="/criar"><span className={styles.choiceCopy}>Criar página de links<small>Página gratuita</small></span></Action>
-        <Action href="/comprar"><span className={styles.choiceCopy}>Escolher espaço no mapa<small>R$ 0,99/pixel</small></span></Action>
+        <Action href="/marcas"><span className={styles.choiceCopy}>Encontrar creators<small>Portfólio, campanhas e entregas</small></span></Action>
       </nav>
       <div className={styles.photoBand} data-photo-band>
         <div className={styles.bandNote}><span>O próximo encontro<br />pode mudar sua história.</span><ArrowDown size={28} strokeWidth={1.3} aria-hidden="true" /></div>
@@ -201,10 +201,10 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
       <div className={styles.communityFoot}><span>Começando agora ou criando há anos.</span><span>O espaço é seu também.</span></div>
     </section>
 
-    <section id="marcas" className={styles.brands} aria-label="Para marcas"><div className={styles.brandIntro}><h2>A próxima boa ideia<br />tem alguém<br /><span>para criar.</span></h2></div><div className={styles.brandCopy}><p>Encontre creators por nicho e cidade, conheça portfólios e publique um briefing. Do conteúdo UGC à campanha com uma comunidade, a conversa começa com o trabalho certo.</p><div className={styles.brandLinks}><Link href="/marcas">Encontrar creators <ArrowUpRight size={23} aria-hidden="true" /></Link><Link href="/marcas/painel">Publicar uma campanha <ArrowUpRight size={23} aria-hidden="true" /></Link></div><span>Os dados dos perfis são informados pelos próprios creators.</span></div></section>
+    <section id="marcas" className={styles.brands} aria-label="Para marcas"><div className={styles.brandIntro}><h2>A próxima boa ideia<br />tem alguém<br /><span>para criar.</span></h2></div><div className={styles.brandCopy}><p>Encontre creators por nicho e cidade, conheça portfólios e publique um briefing. Do conteúdo UGC à campanha com uma comunidade, a conversa começa com o trabalho certo.</p><div className={styles.brandLinks}><Link href="/marcas">Encontrar creators <ArrowUpRight size={23} aria-hidden="true" /></Link><Link href="/marcas/painel?aba=nova">Publicar uma campanha <ArrowUpRight size={23} aria-hidden="true" /></Link></div><span>Os dados dos perfis são informados pelos próprios creators.</span></div></section>
 
     <section className={styles.faqSection}><div><h2>Vamos tirar<br />do caminho<br /><span>as dúvidas.</span></h2><p>Para começar com o combinado claro.</p></div><div className={styles.faqList}>{questions.map(([question, answer]) => <details key={question}><summary>{question}<Plus size={21} strokeWidth={1.5} aria-hidden="true" /></summary><p>{answer}</p></details>)}</div></section>
 
-    <footer className={styles.footer}><div className={styles.footerTop}><h2>Seu próximo capítulo<br />começa com gente.</h2><Action href="/comunidade/participar">Quero fazer parte</Action></div><div className={styles.footerGrid}><Link href="/" className={styles.footerBrand}>1 milhão de<br />influencer<span>.</span></Link><div><span>Para quem cria</span><Link href="/criar">Criar meu perfil</Link><Link href="/comunidade">Comunidade</Link><Link href="/campanhas">Campanhas</Link><Link href="/conteudos">Planejar conteúdo</Link></div><div><span>Explore</span><Link href="/marcas">Para marcas</Link><Link href="/descobrir">Descobrir creators</Link><Link href="/dicas">Dicas de crescimento</Link><Link href="/vitrine">Vitrine 1M</Link></div><div><span>Vamos conversar</span><Link href="/entrar">Entrar na minha conta</Link><Link href="/comunidade/regras">Regras da comunidade</Link><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></div></div><div className={styles.footerBottom}><p>Feito para quem tem algo a criar.</p><a href="#conteudo">Voltar ao topo <ArrowUpRight size={16} aria-hidden="true" /></a></div></footer>
+    <footer className={styles.footer}><div className={styles.footerTop}><h2>Seu próximo capítulo<br />começa com gente.</h2><Action href="/comunidade/participar">Quero fazer parte</Action></div><div className={styles.footerGrid}><Link href="/" className={styles.footerBrand}>1 milhão de<br />influencer<span>.</span></Link><div><span>Para quem cria</span><Link href="/creators">Para creators</Link><Link href="/painel">Meu painel</Link><Link href="/criar">Criar meu perfil</Link><Link href="/comunidade">Comunidade</Link><Link href="/campanhas">Campanhas</Link><Link href="/conteudos">Planejar conteúdo</Link></div><div><span>Explore</span><Link href="/marcas">Para marcas</Link><Link href="/descobrir">Descobrir creators</Link><Link href="/dicas">Dicas de crescimento</Link><Link href="/vitrine">Vitrine 1M</Link></div><div><span>Vamos conversar</span><Link href="/entrar">Entrar na minha conta</Link><Link href="/comunidade/regras">Regras da comunidade</Link><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></div></div><div className={styles.footerBottom}><p>Feito para quem tem algo a criar.</p><a href="#conteudo">Voltar ao topo <ArrowUpRight size={16} aria-hidden="true" /></a></div></footer>
   </main>
 }

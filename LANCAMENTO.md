@@ -4,6 +4,8 @@ O produto está publicado em https://1milhao-sigma.vercel.app. A interface pront
 
 **Atualização do responsável:** nome comercial informado: **1M Influencer**. Ainda não possui domínio próprio nem dados oficiais de contato; a configuração de pagamento também permanece pendente. Manter esses itens em aberto, sem criar canais fictícios. A identificação do responsável legal é distinta do nome da marca.
 
+**Atualização de produto em 13/12/2026:** mapa continua como segundo bloco em largura total e primeira ação da home. Novas entradas `/creators` e `/marcas`, espaço do creator em `/painel`, gestão de marca reorganizada, seleção de creators salva no banco, portfólio e formatos ampliados, mídia kit imprimível e propostas diretas para os dois lados. A operação está documentada em `REDE-1M-OPERACAO.md`. As propostas exigem conta da empresa; não são mais formulários anônimos com nome/e-mail livre. A nova integração não habilita pagamentos nem altera os requisitos de abertura abaixo. A auditoria local sem alterações de 13/12/2026 encontrou os mesmos bloqueios de serviços e confirmou a integridade do checkout no banco, sem reservas antigas para conciliar.
+
 ## O que já existe
 
 | Frente | Entrega disponível |

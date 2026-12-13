@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { db, schema } from '@/lib/db'
 import { verifiedIdentity } from '@/lib/campaigns/identity'
-import { creatorInput, creatorLinkInput } from '@/lib/creators/validation'
+import { creatorInput, creatorLinkInput, creatorCollections } from '@/lib/creators/validation'
 import { invalidateBlocksCache } from '@/lib/db/blocks'
 import { rateLimit, redis } from '@/lib/cache'
 import { NICHE_COLORS } from '@/types'
@@ -22,6 +22,9 @@ export async function saveCreator(form: FormData) {
   const links = rawLinks.map(link => creatorLinkInput.safeParse(link))
   if (links.some(link => !link.success)) redirect(`${destination}?erro=dados`)
   const { handle, portfolioUrl, ...data } = parsed.data
+  const collections = creatorCollections(form)
+  if (!collections.success) redirect(`${destination}?erro=dados`)
+  const works = form.has('portfolioUrl0') ? collections.data.works : portfolioUrl ? [{ label: 'Meu portfólio', url: portfolioUrl }] : []
   const existing = await db.select({ id: schema.blocks.id, handle: schema.blocks.instagramHandle }).from(schema.blocks).where(and(eq(schema.blocks.userId, identity.userId), eq(schema.blocks.pixelCount, 0))).limit(1)
   // O construtor não contém todos os campos do editor. Não sobrescreva um
   // perfil existente com um rascunho possivelmente antigo ou incompleto.
@@ -32,7 +35,8 @@ export async function saveCreator(form: FormData) {
     youtubeUrl: data.youtubeUrl || null, websiteUrl: data.websiteUrl || null,
     isUgcCreator: data.isUgcCreator === 'yes',
     customLinks: links.length ? JSON.stringify(links.map(link => link.success ? link.data : null)) : null,
-    ugcPortfolio: portfolioUrl ? JSON.stringify([{ label: 'Meu portfólio', url: portfolioUrl }]) : null,
+    ugcPortfolio: works.length ? JSON.stringify(works) : null,
+    ugcRateCard: collections.data.rates.length ? JSON.stringify(collections.data.rates) : null,
     colorHex: NICHE_COLORS[data.niche] ?? '#E1306C', contactEmail: identity.emails[0]!, updatedAt: new Date(),
   }
   if (existing[0]) {
@@ -49,5 +53,7 @@ export async function saveCreator(form: FormData) {
   await redis.del('grid:stats')
   revalidatePath('/marcas')
   revalidatePath(`/influencer/${existing[0]?.handle ?? handle}`)
+  revalidatePath(`/influencer/${existing[0]?.handle ?? handle}/midia-kit`)
+  revalidatePath('/painel')
   redirect(existing[0] ? '/meu-perfil?salvo=1' : '/meu-perfil?salvo=1&publicado=1')
 }

@@ -9,7 +9,7 @@ import { rateLimit } from '@/lib/cache'
 
 const uuid = z.string().uuid()
 const deliveryInput = z.object({ id: uuid, title: z.string().trim().min(3).max(120), url: z.string().trim().max(500).url().refine(value => { try { return new URL(value).protocol === 'https:' } catch { return false } }), notes: z.string().trim().max(2000) })
-const reviewInput = z.object({ id: uuid, deliverableId: uuid, decision: z.enum(['changes', 'approved']), notes: z.string().trim().max(2000) })
+const reviewInput = z.object({ id: uuid, deliverableId: uuid, decision: z.enum(['changes', 'approved']), notes: z.string().trim().max(2000) }).refine(data => data.decision !== 'changes' || data.notes.length >= 10)
 
 export async function submitDelivery(form: FormData) {
   const input = deliveryInput.safeParse(Object.fromEntries(form))
@@ -25,7 +25,10 @@ export async function submitDelivery(form: FormData) {
 
 export async function reviewDelivery(form: FormData) {
   const input = reviewInput.safeParse(Object.fromEntries(form))
-  if (!input.success) redirect('/marcas/painel')
+  if (!input.success) {
+    const id = uuid.safeParse(form.get('id'))
+    redirect(id.success ? `/entregas/${id.data}?erro=comentario` : '/marcas/painel')
+  }
   const identity = await verifiedIdentity()
   if (!identity) redirect('/entrar?redirect_url=%2Fmarcas%2Fpainel')
   const conversation = await getConversation(input.data.id, identity)

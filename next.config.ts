@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
         ],
       },
-      ...['/meu-painel', '/meu-perfil', '/marcas/painel', '/marcas/painel/:path*', '/minhas-candidaturas', '/conversas/:path*', '/entregas/:path*', '/conteudos', '/conteudos/:path*', '/administracao', '/administracao/:path*', '/comunidade/:path*'].map(source => ({
+      ...['/painel', '/propostas', '/meu-painel', '/meu-perfil', '/marcas/painel', '/marcas/painel/:path*', '/minhas-candidaturas', '/conversas/:path*', '/entregas/:path*', '/conteudos', '/conteudos/:path*', '/administracao', '/administracao/:path*', '/comunidade/:path*'].map(source => ({
         source,
         headers: [{ key: 'Cache-Control', value: 'private, no-store' }],
       })),

@@ -1,46 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { getOrCreateBrandByEmail } from '@/lib/db/brands'
+import { eq } from 'drizzle-orm'
+import { db, schema } from '@/lib/db'
 import { createProposal } from '@/lib/db/proposals'
 import { getBlockById } from '@/lib/db/blocks'
+import { verifiedIdentity } from '@/lib/campaigns/identity'
 import { rateLimit } from '@/lib/cache'
 
-const bodySchema = z.object({
-  blockId:         z.string().uuid(),
-  companyName:     z.string().min(1).max(150),
-  segment:         z.string().max(80).optional(),
-  contactName:     z.string().min(1).max(150),
-  contactEmail:    z.string().email(),
-  contactWhatsapp: z.string().max(30).optional(),
-  message:         z.string().min(10).max(1000),
-  budget:          z.string().max(50).optional(),
-  campaignType:    z.string().max(80).optional(),
-  deadline:        z.string().max(50).optional(),
-})
+const bodySchema = z.object({ blockId: z.string().uuid(), message: z.string().trim().min(10).max(1000), budget: z.string().trim().max(50).optional(), campaignType: z.string().trim().max(80).optional(), deadline: z.string().trim().max(50).optional() }).strict()
 
 export async function POST(req: NextRequest) {
+  const origin = req.headers.get('origin')
+  if (!origin || origin !== new URL(req.url).origin) return NextResponse.json({ error: 'Origem inválida.' }, { status: 403 })
   try {
-    const ip = req.headers.get('x-forwarded-for') ?? 'anonymous'
-    const { success } = await rateLimit(`proposal:${ip}`)
-    if (!success) {
-      return NextResponse.json({ error: 'Muitas tentativas. Aguarde 1 minuto.' }, { status: 429 })
-    }
-
-    const parsed = bodySchema.safeParse(await req.json())
-    if (!parsed.success) {
-      return NextResponse.json({ error: 'Preencha os dados da empresa e a mensagem do briefing (mínimo 10 caracteres).' }, { status: 400 })
-    }
-
-    const { blockId, companyName, segment, contactName, contactEmail, contactWhatsapp, ...briefing } = parsed.data
-
-    const block = await getBlockById(blockId)
-    if (!block || block.status !== 'active') return NextResponse.json({ error: 'Influencer não encontrado.' }, { status: 404 })
-
-    const brand = await getOrCreateBrandByEmail({ companyName, segment, contactName, contactEmail, contactWhatsapp })
-    const proposal = await createProposal({ brandId: brand.id, blockId, ...briefing })
-    return NextResponse.json({ ok: true, proposal })
-  } catch (err) {
-    console.error('POST /api/proposals:', err)
-    return NextResponse.json({ error: 'Erro interno.' }, { status: 500 })
-  }
+    const identity = await verifiedIdentity()
+    if (!identity) return NextResponse.json({ error: 'Entre com sua conta de marca para enviar a proposta.' }, { status: 401 })
+    if (!identity.emails.length) return NextResponse.json({ error: 'Verifique o e-mail da sua conta.' }, { status: 403 })
+    if (!(await rateLimit(`proposal:${identity.userId}`)).success) return NextResponse.json({ error: 'Aguarde um minuto antes de enviar outra proposta.' }, { status: 429 })
+    const parsed = bodySchema.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) return NextResponse.json({ error: 'Confira os campos e escreva pelo menos 10 caracteres na proposta.' }, { status: 400 })
+    const [brand] = await db.select({ id: schema.brands.id }).from(schema.brands).where(eq(schema.brands.clerkUserId, identity.userId)).limit(1)
+    if (!brand) return NextResponse.json({ error: 'Cadastre sua empresa no espaço da marca para enviar propostas.' }, { status: 409 })
+    const block = await getBlockById(parsed.data.blockId)
+    if (!block || block.status !== 'active') return NextResponse.json({ error: 'Este perfil está indisponível.' }, { status: 404 })
+    if (block.userId === identity.userId || (block.contactEmail && identity.emails.includes(block.contactEmail.toLowerCase()))) return NextResponse.json({ error: 'Escolha outro creator para enviar uma proposta.' }, { status: 400 })
+    const proposal = await createProposal({ brandId: brand.id, ...parsed.data })
+    if (!proposal) throw new Error('Proposta não persistida.')
+    return NextResponse.json({ ok: true, id: proposal.id }, { status: 201 })
+  } catch { return NextResponse.json({ error: 'Não foi possível enviar. Tente novamente em instantes.' }, { status: 503 }) }
 }

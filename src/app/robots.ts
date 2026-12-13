@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*', allow: '/',
-      disallow: ['/api/', '/administracao', '/meu-painel', '/meu-perfil', '/minhas-candidaturas', '/conversas/', '/entregas/', '/conteudos', '/marcas/painel', '/comunidade/painel', '/comunidade/aprender', '/comunidade/mural', '/comunidade/oportunidades/', '/comprar/sucesso', '/exemplos/'],
+      disallow: ['/api/', '/administracao', '/painel', '/propostas', '/meu-painel', '/meu-perfil', '/minhas-candidaturas', '/conversas/', '/entregas/', '/conteudos', '/marcas/painel', '/comunidade/painel', '/comunidade/aprender', '/comunidade/mural', '/comunidade/oportunidades/', '/comprar/sucesso', '/exemplos/'],
     },
     sitemap: `${base}/sitemap.xml`,
   }

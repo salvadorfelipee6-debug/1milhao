@@ -1,0 +1,12 @@
+.git
+.agents
+.claude
+.vercel
+.env
+.env.*
+.impeccable
+outputs
+node_modules
+.next
+*.tsbuildinfo
+get-token.mjs
