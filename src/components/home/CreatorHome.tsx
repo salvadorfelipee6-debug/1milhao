@@ -69,26 +69,41 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
 
   useGSAP(() => {
     const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    media.add({ motion: '(prefers-reduced-motion: no-preference)', phone: '(max-width: 800px)', desktop: '(min-width: 801px)' }, context => {
+      if (!context.conditions?.motion) return
+      const phone = Boolean(context.conditions.phone)
       const title = root.current?.querySelectorAll('[data-title-line]')
       if (title) gsap.from(title, { y: 35, duration: 1.25, stagger: 0.1, ease: 'expo.out', clearProps: 'transform' })
       const frames = gsap.utils.toArray<HTMLElement>('[data-photo-frame]', root.current)
-      // 21st.dev Container Scroll / Zoom Parallax, adapted to the existing GSAP stack.
-      // Spatial effects stay on photography; the interactive map keeps stable geometry.
-      gsap.fromTo('[data-photo-band]', { rotationX: 12, scale: 0.96, transformPerspective: 1200 }, {
+      const band = root.current?.querySelector<HTMLElement>('[data-photo-band]')
+      if (!band) return
+      // The same photographic fan now resolves while its content is still visible.
+      // Arrival, scroll and pointer tilt use separate layers; map geometry stays stable.
+      const sceneEnd = () => gsap.utils.clamp(250, 400, window.innerHeight * .4)
+      const scrollScene = () => ({ trigger: band, start: 0, end: sceneEnd, scrub: .35, invalidateOnRefresh: true })
+      gsap.fromTo(band, { rotationX: phone ? 10 : 20, scale: phone ? .94 : .9, transformPerspective: 1200 }, {
         rotationX: 0, scale: 1, ease: 'none',
-        scrollTrigger: { trigger: '[data-photo-band]', start: 'top 78%', end: 'bottom 35%', scrub: 0.7 },
+        scrollTrigger: scrollScene(),
       })
+      const fanRotations = [-14, 9, -11, 14]
       frames.forEach((frame, i) => {
-        gsap.from(frame, { y: 36 + i * 8, duration: 1.4, delay: 0.12 + i * 0.06, ease: 'expo.out' })
-        gsap.to(frame, {
-          rotation: 0, yPercent: i % 2 ? -8 : 5, ease: 'none',
-          scrollTrigger: { trigger: '[data-photo-band]', start: 'top 48%', end: 'bottom top', scrub: 0.7 },
+        gsap.fromTo(frame, {
+          x: !phone && i === 0 ? 24 : ((i - 1.5) / 1.5) * (phone ? 20 : 48),
+          y: phone ? (i % 2 ? 18 : -24) : (i % 2 ? 44 : -44),
+          yPercent: 0, rotation: fanRotations[i],
+        }, {
+          x: 0, y: 0, rotation: 0, yPercent: i % 2 ? -8 : 5, ease: 'none',
+          scrollTrigger: scrollScene(),
+        })
+        const arrival = frame.querySelector('[data-photo-arrival]')
+        if (arrival) gsap.fromTo(arrival, { y: phone ? 20 : 36, clipPath: 'inset(0 0 24% 0)' }, {
+          y: 0, clipPath: 'inset(0 0 0% 0)', duration: .85, delay: i * .07, ease: 'expo.out', clearProps: 'transform,clipPath',
+          scrollTrigger: { trigger: band, start: 'top 95%', once: true },
         })
         const photo = frame.querySelector('img')
         if (photo) gsap.fromTo(photo, { scale: 1.12, yPercent: -3 }, {
           scale: 1.04, yPercent: 3, ease: 'none',
-          scrollTrigger: { trigger: '[data-photo-band]', start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+          scrollTrigger: scrollScene(),
         })
       })
       // Only the decorative edge masks are clipped, so mobile fixed selection stays free.
@@ -162,7 +177,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
       <div className={styles.photoBand} data-photo-band>
         <div className={styles.bandNote}><span>O próximo encontro<br />pode mudar sua história.</span><ArrowDown size={28} strokeWidth={1.3} aria-hidden="true" /></div>
         {photos.map((photo, index) => <figure className={`${styles.photoFrame} ${styles[`frame${index}`]}`} key={photo.file} data-photo-frame>
-          <div className={styles.photoSurface} data-photo-surface><Image src={`/images/home/${photo.file}.jpg`} alt={photo.alt} width={900} height={1200} priority sizes="(max-width: 600px) 45vw, (max-width: 1000px) 25vw, 310px" /><figcaption>{photo.label}</figcaption></div>
+          <div className={styles.photoSurface} data-photo-surface><div className={styles.photoArrival} data-photo-arrival><Image src={`/images/home/${photo.file}.jpg`} alt={photo.alt} width={900} height={1200} priority sizes="(max-width: 600px) 45vw, (max-width: 1000px) 25vw, 310px" /><figcaption>{photo.label}</figcaption></div></div>
         </figure>)}
         <a href="#comunidade" className={styles.roundLink} aria-label="Conhecer os caminhos da comunidade"><span>Vem fazer<br />parte.</span><ArrowDown size={23} aria-hidden="true" /></a>
       </div>

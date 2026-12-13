@@ -331,13 +331,13 @@
       },
       {
         "name": "photo-entrance",
-        "value": "1.4s expo.out; delay 0.12s + index * 0.06s",
-        "purpose": "Already-visible photographic fan entrance."
+        "value": "0.85s expo.out; delay index * 0.07s; y 36px desktop / 20px at <=800px to 0; bottom clip 24% to 0; band top 95%, once; clear transform and clipPath",
+        "purpose": "One-time inner photographic arrival, isolated from reversible frame alignment and fine-pointer surface tilt."
       },
       {
         "name": "fan-scroll",
-        "value": "scrub 0.7; rotation 0; yPercent -8 or 5; ease none",
-        "purpose": "Fan alignment from top 48% to bottom top."
+        "value": "scroll 0 to clamp(250px, 40vh, 400px); scrub 0.35; ease none; band rotationX 20deg / scale 0.9 desktop, 10deg / 0.94 at <=800px to 0deg / 1; frame rotation -14/9/-11/14deg to 0; desktop x +24/-16/+16/+48px, phone x -20/-6.667/+6.667/+20px to 0; desktop y -44/+44px, phone y -24/+18px to 0; yPercent 0 to +5/-8; image scale 1.12 to 1.04 and yPercent -3 to +3",
+        "purpose": "Perceptible, reversible fan-to-contact-sheet alignment while the photographs remain onscreen; preserves the settled placement and desktop band-note clearance."
       },
       {
         "name": "pointer-tilt",
