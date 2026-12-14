@@ -18,6 +18,7 @@
 .brand { display: flex; gap: 12px; align-items: center; font-size: 14px; line-height: 1.25; }
 .brand > span { display: grid; place-items: center; width: 43px; height: 43px; background: var(--yellow); border-radius: 12px; font-family: var(--font-archivo), sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -.04em; }
 .brand strong { max-width: 130px; font-weight: 650; }
+.sectionHome { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 650; }
 .header nav { display: flex; align-items: center; gap: 28px; font-size: 13px; }
 .header nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .header nav a:hover { text-decoration: underline; }

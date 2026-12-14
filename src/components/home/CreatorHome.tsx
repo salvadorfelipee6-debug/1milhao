@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { ArrowDown, ArrowUpRight, Check, Menu, MousePointer2, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, MousePointer2, Plus } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -44,7 +44,6 @@ const photos = [
   { file: 'food', label: 'Histórias para contar.', alt: 'Produção de conteúdo de gastronomia com um celular' },
 ]
 
-const navigation = [['O mapa', '#mapa'], ['Para creators', '/creators'], ['Por onde começar', '/comecar'], ['A comunidade', '#comunidade'], ['Ferramentas grátis', '/ferramentas'], ['Para marcas', '#marcas'], ['Parcerias', '/campanhas'], ['Meu perfil', '/meu-perfil'], ['Entrar', '/entrar']] as const
 
 const questions = [
   ['Preciso ter muitos seguidores para participar?', 'Não. A comunidade recebe quem está começando e quem já tem uma audiência. Em trabalhos UGC, seu portfólio e sua capacidade de produzir conteúdo podem ser mais relevantes que o número de seguidores. Cada oportunidade informa seus critérios.'],
@@ -151,18 +150,6 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
 
   return <main ref={root} className={styles.home}>
     <a className={styles.skipLink} href="#conteudo">Pular para o conteúdo</a>
-    <header className={styles.header}>
-      <Link href="/" className={styles.logo} aria-label="1 Milhão de Influencer, início"><span className={styles.logoMark}>1M<span /></span><span>milhão de<br /><strong>influencer.</strong></span></Link>
-      <nav className={styles.desktopNav} aria-label="Navegação principal">
-        <a href="#mapa">O mapa</a><Link href="/creators">Para creators</Link><a href="#comunidade">A comunidade</a><Link href="/ferramentas">Ferramentas grátis</Link><a href="#marcas">Para marcas</a>
-      </nav>
-      <div className={styles.headerActions}><Link href="/painel" className={styles.login}>Meu painel</Link><Link href="/criar" className={styles.headerCta}>Criar meu perfil <ArrowUpRight size={16} aria-hidden="true" /></Link>
-        <button className={styles.menuButton} type="button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-controls="home-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false) }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
-      </div>
-      {menuOpen && <nav id="home-menu" className={styles.mobileMenu} aria-label="Navegação móvel" onKeyDown={event => { if (event.key === 'Escape') { setMenuOpen(false); root.current?.querySelector<HTMLButtonElement>('[aria-controls="home-menu"]')?.focus() } }}>
-        {navigation.map(([label, href]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight size={20} aria-hidden="true" /></Link>)}
-      </nav>}
-    </header>
 
     <section id="conteudo" className={styles.hero}>
       <div className={styles.heroTop}>
