@@ -200,7 +200,7 @@ Broad, assertive display forms meet compact reading text. Headings use balanced 
 - **Headline:** community statement; other section-heading clamp bounds range from 34–62px according to content.
 - **Title:** community tab-panel heading; the compact map story uses 24px / 1.2, increasing to 25px on phones.
 - **Body:** recurring 14px / 1.8 copy. Hero introduction uses 15px / 1.65; supporting text ranges from 12–14px. Observed compact measures are roughly 30–54ch, with FAQ answers up to 65ch.
-- **Label / Navigation:** homepage action text uses the label role; desktop navigation has its own lighter role. Homepage header outline text is 12px at weight 600. Supplementary notes use 9–11px without replacing the main offer.
+- **Label / Navigation:** homepage action text uses the label role; desktop navigation has its own lighter role. Shared header action text is 12px, with weight 650 on the outlined start action. Supplementary notes use 9–11px without replacing the main offer.
 
 - **Operation titles:** fixed sizes support task recognition: community 36px / 1.15 (30px on phones), tools 34px / 1.2, builder 44px / 1.1 (34px on phones), and purchase/market 48px / 1.08-1.1 (34px on phones). These local roles do not inherit the homepage hero clamp.
 - **Read mode:** articles use a contained measure, 14-15px body copy and generous line-height; privacy caps its container at 780px with 15px / 1.8 copy. Community lessons use a 72ch article and 15px / 1.85 copy. Reading metadata follows the title.
@@ -211,7 +211,7 @@ Broad, assertive display forms meet compact reading text. Headings use balanced 
 
 ## Layout
 
-One identity supports different tasks. Shared route navigation uses the same yellow 1M mark, paper background, fine rule and Inter links. Its centered maximum width is 1540px, desktop minimum height 88px and side padding 4.5%. At 850px it becomes a compact 76px header with the main link row hidden; the menu keeps destinations available. At 640px padding becomes 20px. The homepage and tools retain their own on-brand headers; a second global header is not inserted there.
+One identity supports different tasks. The shared header serves the homepage, audience pages, tools and working routes with one yellow 1M mark, paper background, fine rule and Inter links. Its centered inner frame has a maximum width (1540px), desktop minimum height (106px) and side padding (4.5%); the homepage variant uses a minimum height (110px) and a transparent bottom rule. The header adds its 1px border outside those inner heights. At 1350px, gaps and control padding tighten. At 1100px, contextual desktop links move into the full menu while common links remain. At 900px, the header forms two rows: mark and actions above the labelled audience switch; the full menu carries navigation. At 360px, side padding becomes 20px and gaps tighten without removing the audience choice.
 
 Operate routes keep usable fixed-size titles and native forms. Purchase uses a 1120px container with a 750px working column and 280px explanatory aside, stacking at 850px. Builder uses a 1170px shell, form/preview columns and a sticky preview, stacking at 800px. Community uses a 1440px frame with a 235px contextual sidebar; its narrow-screen layout preserves access to local navigation and lets tables scroll inside their own region. Tools use their existing 250px sidebar/work area. Reading pages keep contained text rather than stretching legal or lesson prose across a dashboard grid.
 
@@ -221,7 +221,7 @@ Homepage header and hero share a centered maximum width (1540px) and desktop sid
 
 Desktop pairs the flexible hero title with a 300px introduction column. A full-width strip of three equally weighted primary actions follows the title/introduction row before the four-photo band and its narrow note column. The map is the second section, immediately after the hero: its dark field spans the viewport without a sidebar, while the complete square canvas remains available through ordinary page scrolling. Compact pricing, real availability and an action sit below it. Header navigation and the hero-bottom link lead to this map section. Community uses three tabs over two equal copy/photo columns, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
 
-Responsive thresholds are 1150px, 800px and 540px, plus a 1600px wide-photo adjustment. At 800px the menu replaces desktop navigation and the hero stacks; the below-map story spans a row above its availability and action. At 540px the three hero actions stack before photography; the map story, community, brands and FAQ also stack. The map field stays full width at every breakpoint; lower text padding is usually 6%, with section entry around 50–58px. The compact photo band intentionally extends beyond the text grid; text and controls remain contained. Photo captions hide at this smallest size. Section anchor margins are 25px; the map wrapper uses 24px.
+Responsive thresholds are 1150px, 800px and 540px, plus a 1600px wide-photo adjustment. At 800px the hero stacks; the below-map story spans a row above its availability and action. At 540px the three hero actions stack before photography; the map story, community, brands and FAQ also stack. The map field stays full width at every breakpoint; lower text padding is usually 6%, with section entry around 50–58px. The compact photo band intentionally extends beyond the text grid; text and controls remain contained. Photo captions hide at this smallest size. Section anchor margins are 25px; the map wrapper uses 24px.
 
 ## Elevation & Depth
 
@@ -253,9 +253,11 @@ Homepage actions retain 14px by 21px padding and a 52px minimum height, with a L
 
 ### Navigation
 
-The shared responsive header uses the yellow 1M mark, compact Inter links, a visible current-page underline/cobalt treatment and outlined profile action. A 44px menu button exposes all destinations; the menu closes on navigation, outside pointer input and Escape, with Escape returning focus to its trigger. Contextual account/community links and the community sidebar remain below the shared brand header; selected sidebar rows use cobalt/white.
+The shared responsive header keeps O mapa and Ferramentas grátis as common destinations. A visible Comece aqui label introduces pill-shaped Creator/Empresa links to their own audience pages; the active audience uses cobalt/white. Compact Inter navigation retains the current-page cobalt underline. Each audience adds its own Plataforma disclosure, Como funciona anchor, Entrar destination and outlined start action. The neutral homepage presents role choices for Começar and Entrar.
 
-The homepage keeps its own fine-underline navigation and white mobile overlay below 800px. Tools keep their local workspace header/navigation. The saved example keeps its archived navigation. No route should display a duplicate platform mark merely to repeat the brand.
+The 44px menu button becomes available when contextual navigation collapses. White, ruled popovers use the panel radius, menu shadow, bounded height and internal scrolling. Menus close on link/route navigation, outside pointer input and Escape; Escape restores focus to the opening trigger. The selected audience is a session-only navigation preference on shared pages; known audience routes override it, the homepage stays neutral, and unavailable storage is safe. Navigation preference does not grant account permissions.
+
+The same header serves the homepage and tools. Tools retain a subordinate task toolbar with a section icon/title and local shortcuts, without a second 1M mark. Contextual account/community navigation remains below the shared header. Public creator-owned pages retain their own presentation and archived examples retain their existing navigation. No route should display a duplicate platform mark merely to repeat the brand.
 
 ### Inputs / Fields
 
