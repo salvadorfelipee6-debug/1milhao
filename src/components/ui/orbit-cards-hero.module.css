@@ -1,0 +1,138 @@
+/* Palco fixo de 1440 x 781, escalado por --oh-s (definido no JS a partir da largura do bloco).
+   Até 999 px, o recorte mostra só o miolo: x 290–1150, y 220–781. */
+.root {
+  --oh-s: .88;
+  --oh-x: 0;
+  --oh-y: 0;
+  --oh-ink: #161b26;
+  --oh-blue: #2544d8;
+  --oh-yellow: #ffe24b;
+  --oh-muted: #586071;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 781;
+  margin-top: calc(var(--oh-s) * var(--oh-pull, 0) * -1px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 781px;
+  transform: scale(var(--oh-s)) translate(calc(var(--oh-x) * -1px), calc(var(--oh-y) * -1px));
+  transform-origin: 0 0;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  color: var(--oh-ink);
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foto central, em arco, e o anel 3D em volta */
+.scene { position: absolute; inset: 0; perspective: 1980px; perspective-origin: 907px 547px; }
+.world { position: absolute; inset: 0; transform-style: preserve-3d; }
+.center { position: absolute; left: 550px; top: 255px; width: 340px; height: 526px; border-radius: 170px 170px 0 0; overflow: hidden; background: #d5dce9; transform: translateZ(0); box-shadow: 0 30px 60px -40px rgba(23, 46, 98, .45); }
+.centerPixel, .centerPixelSmall { position: absolute; transform: translateZ(1px) rotate(10deg); }
+.centerPixel { left: 846px; top: 282px; width: 30px; height: 30px; background: var(--oh-yellow); border-radius: 5px; box-shadow: 0 10px 18px -10px rgba(22, 27, 38, .35); }
+.centerPixelSmall { left: 880px; top: 266px; width: 12px; height: 12px; background: var(--oh-blue); border-radius: 2px; }
+.ringWrap { position: absolute; left: 729px; top: 489px; width: 0; height: 0; transform-style: preserve-3d; }
+.orb { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(15.7deg) rotateZ(-2.8deg); }
+.spin, .panel { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.path { position: absolute; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(22, 27, 38, .16); clip-path: inset(0 0 50% 0); transform: translateY(-52px) rotateX(90deg); }
+.strip { position: absolute; overflow: hidden; }
+.stripInner { position: absolute; top: 0; }
+
+.face { position: absolute; left: 0; top: 0; border-radius: 14px; overflow: hidden; }
+.glass { background: linear-gradient(100deg, #eceff6, #fafbfd 42%, #e1e5ee); box-shadow: inset 0 0 0 1px #fff, inset 0 -14px 24px rgba(22, 27, 38, .04); }
+.highlight { background: linear-gradient(100deg, #fff4b0, #fffbe4 46%, #eef0f6); }
+.deep { background: linear-gradient(90deg, #161b26, #2544d8 62%, #bac6ff); }
+.photo { background-color: #d5dce9; background-size: cover; background-repeat: no-repeat; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); }
+.faceContent { position: absolute; inset: 0; transition: opacity .35s; }
+.faceContent i { position: absolute; left: 20px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 8px; display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55); }
+.faceContent i svg { width: 14px; height: 14px; stroke-width: 2.2; }
+.faceContent b { position: absolute; left: 59px; font-family: var(--font-archivo), sans-serif; font-size: 19.5px; font-weight: 650; letter-spacing: -.03em; line-height: 20px; color: var(--oh-ink); white-space: nowrap; }
+.faceContent small { position: absolute; left: 59px; font-size: 11px; color: var(--oh-muted); letter-spacing: -.005em; white-space: nowrap; }
+.toneYellow { background: linear-gradient(150deg, #fff3a3, #ffd60a); color: var(--oh-ink); }
+.toneCobalt { background: linear-gradient(150deg, #7189ff, #2544d8); color: #fff; }
+.toneLilac { background: linear-gradient(150deg, #e4e9ff, #9fb0f5); color: var(--oh-ink); }
+.toneInk { background: linear-gradient(150deg, #3d465c, #161b26); color: #fff; }
+.back .face { background: #e7eaf2 !important; box-shadow: none; }
+.back .faceContent { opacity: 0; }
+
+/* Linhas que ligam os cartões ao anel */
+.lines { position: absolute; left: 0; top: 0; width: 1440px; height: 781px; overflow: visible; }
+.lines path { fill: none; stroke: #cdd3e1; stroke-width: 1.1; }
+.lines .pulse { stroke: var(--oh-blue); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 26 600; animation: pulse 5.5s cubic-bezier(.45, 0, .3, 1) 2.6s infinite both; }
+.lines .pulseLate { animation-delay: 4.4s; }
+
+/* Cartões flutuantes */
+.card { position: absolute; border-radius: 24px; background: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(22, 27, 38, .05), 0 22px 40px -22px rgba(23, 46, 98, .3); }
+.cardL { left: 104px; top: 60px; width: 216px; height: 206px; transform: rotate(-6deg); }
+.cardR { left: 1132px; top: 162px; width: 204px; height: 196px; border-radius: 22px; transform: rotate(8deg); }
+.float { position: absolute; inset: 0; padding: 28px 28px 0 30px; display: flex; flex-direction: column; align-items: flex-start; }
+.cardIcon { display: flex; min-height: 36px; align-items: center; }
+.cardTitle { margin: 18px 0 0; font-family: var(--font-archivo), sans-serif; font-size: 20px; line-height: 23px; font-weight: 650; letter-spacing: -.035em; color: var(--oh-ink); }
+.cardText { margin: 12px 0 0; font-size: 14.5px; line-height: 19px; color: var(--oh-muted); letter-spacing: -.01em; }
+
+/* Selo redondo (link) */
+.badge { position: absolute; left: 1236px; top: 20px; width: 116px; height: 116px; border-radius: 50%; background: var(--oh-yellow); color: var(--oh-ink); display: grid; place-items: center; pointer-events: auto; box-shadow: 0 16px 30px -18px rgba(22, 27, 38, .45); transition: scale .3s cubic-bezier(.3, 1.4, .5, 1), rotate .3s cubic-bezier(.3, 1.4, .5, 1); }
+.badge:hover { scale: 1.06; rotate: -6deg; }
+.badge:focus-visible { outline: 3px solid #de5c13; outline-offset: 5px; }
+.badgeRing { position: absolute; inset: 2px; width: 112px; height: 112px; animation: spin 22s linear infinite; }
+.badgeRing text { font-size: 9.2px; font-weight: 650; letter-spacing: .16em; fill: var(--oh-ink); }
+.badgeArrow { width: 26px; height: 26px; }
+
+/* Cantos */
+.corner { position: absolute; font-size: 16px; line-height: 20px; color: var(--oh-muted); letter-spacing: -.01em; }
+.corner p { margin: 0; }
+.cornerLeft { left: 84px; top: 531px; }
+.cornerLeft > .cornerLine { display: block; margin-bottom: 15px; }
+.cornerRight { right: 84px; top: 566px; display: flex; flex-direction: column; align-items: flex-start; }
+.cornerRow { display: flex; align-items: center; gap: 18px; }
+.cornerLine { width: 29px; height: 2px; border-radius: 1px; background: #d1d6e2; flex-shrink: 0; }
+.star { width: 22px; height: 24px; margin: 0 0 16px 47px; fill: var(--oh-blue); }
+
+/* Movimento */
+@keyframes rise { from { opacity: 0; translate: 0 18px; filter: blur(10px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+@keyframes centerIn { from { opacity: 0; transform: translateY(70px) scale(.96); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes popL { from { opacity: 0; transform: rotate(-16deg) translate(-30px, 20px) scale(.86); filter: blur(8px); } to { opacity: 1; transform: rotate(-6deg); filter: none; } }
+@keyframes popR { from { opacity: 0; transform: rotate(18deg) translate(30px, 20px) scale(.86); filter: blur(8px); } to { opacity: 1; transform: rotate(8deg); filter: none; } }
+@keyframes floatA { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -9px; rotate: -1.2deg; } }
+@keyframes floatB { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -8px; rotate: 1.4deg; } }
+@keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@keyframes pulse { 0% { stroke-dashoffset: 26; opacity: 0; } 8% { opacity: 1; } 55% { opacity: 1; } 70%, 100% { stroke-dashoffset: -330; opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(.78) rotate(45deg); } }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes ringIn { from { transform: translateY(60px) scale(.72); } to { transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.center { animation: centerIn 1.5s cubic-bezier(.2, .8, .2, 1) .35s both; }
+.centerPixel, .centerPixelSmall { animation: fadeIn .8s ease 1.3s both; }
+.ringWrap { animation: ringIn 1.8s cubic-bezier(.2, .8, .2, 1) .6s both; }
+.strip, .path { animation: fadeIn 1.2s ease .8s both; }
+.cardL { animation: popL 1.1s cubic-bezier(.2, 1.25, .35, 1) .95s both; }
+.cardR { animation: popR 1.1s cubic-bezier(.2, 1.25, .35, 1) 1.1s both; }
+.cardL .float { animation: floatA 6s ease-in-out 2.2s infinite; }
+.cardR .float { animation: floatB 6.8s ease-in-out 2.6s infinite; }
+.lineBase { stroke-dasharray: var(--len); animation: draw 1.3s cubic-bezier(.5, 0, .2, 1) 1.4s both; }
+.badge { animation: pop .9s cubic-bezier(.2, 1.3, .4, 1) .9s both; }
+.star { animation: twinkle 4s ease-in-out 2s infinite; }
+.corner { animation: rise 1s cubic-bezier(.2, .8, .2, 1) 1.15s both; }
+
+/* Capturas de tela, ?still e movimento reduzido: o desenho já assentado */
+.still *, .still *::before { animation: none !important; }
+.still .pulse { display: none; }
+
+/* Até 999 px os cartões laterais somem: mostra só o miolo, ampliado. */
+@media (max-width: 999px) {
+  .root { --oh-s: .45; --oh-x: 290; --oh-y: 220; aspect-ratio: 860 / 561; }
+  .card, .lines, .corner, .badge { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *, .root *::before { animation: none !important; transition: none !important; }
+  .pulse { display: none; }
+}

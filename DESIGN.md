@@ -160,7 +160,7 @@ The owner extended the approved homepage identity across the product on 9 Decemb
 - Broad Archivo headings pair with compact Inter reading copy and controls.
 - Persuasion, exploration, operation and reading use different density within one brand.
 - Thin rules, native forms, visible focus and restrained panels establish usable hierarchy.
-- The homepage retains its photographic choreography; workspaces do not inherit that motion.
+- The homepage hero carries the orbit scene (owner request, 15 December 2026); workspaces do not inherit that motion.
 
 ## Colors
 
@@ -219,9 +219,9 @@ The following choreography is specific to the homepage and remains pinned by the
 
 Homepage header and hero share a centered maximum width (1540px) and desktop side padding (4.5%). Lower fields use `max(4.5%, calc((100% - 1400px) / 2))` side padding. Most section entries use the generous section-spacing token; brand and footer use 90px and 70px entries. Gaps recur around 8px, 12px, 20px and 24px, with percent gaps and larger compositional values retained where observed.
 
-Desktop pairs the flexible hero title with a 300px introduction column. A full-width strip of three equally weighted primary actions follows the title/introduction row before the four-photo band and its narrow note column. The map is the second section, immediately after the hero: its dark field spans the viewport without a sidebar, while the complete square canvas remains available through ordinary page scrolling. Compact pricing, real availability and an action sit below it. Header navigation and the hero-bottom link lead to this map section. Community uses three tabs over two equal copy/photo columns, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
+Since 15 December 2026 (owner request) the hero is centered: a two-line title, a short introduction (16px, 44ch) and two pill actions, an ink "Garantir meu lugar" that leads to the map and a white "Criar página grátis" with a yellow icon disc that leads to `/criar`. The orbit scene (`src/components/ui/orbit-cards-hero.tsx`) follows and rises under the title through `--oh-pull` (236 on desktop), so its side cards flank the headline. The map is the second section, immediately after the hero: its dark field spans the viewport without a sidebar, while the complete square canvas remains available through ordinary page scrolling. Compact pricing, real availability and an action sit below it. Header navigation and the hero-bottom link lead to this map section. Community uses three tabs over two equal copy/photo columns, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
 
-Responsive thresholds are 1150px, 800px and 540px, plus a 1600px wide-photo adjustment. At 800px the hero stacks; the below-map story spans a row above its availability and action. At 540px the three hero actions stack before photography; the map story, community, brands and FAQ also stack. The map field stays full width at every breakpoint; lower text padding is usually 6%, with section entry around 50–58px. The compact photo band intentionally extends beyond the text grid; text and controls remain contained. Photo captions hide at this smallest size. Section anchor margins are 25px; the map wrapper uses 24px.
+Responsive thresholds are 1150px, 800px and 540px, plus the 999px orbit-scene crop. At 800px the hero stacks; the below-map story spans a row above its availability and action. Up to 999px the orbit scene shows a centered crop of the arch and ring; side cards, connecting lines, corner notes and the badge hide. At 540px the two hero pills stack (up to 340px wide); the map story, community, brands and FAQ also stack. The map field stays full width at every breakpoint; lower text padding is usually 6%, with section entry around 50–58px. Section anchor margins are 25px; the map wrapper uses 24px.
 
 ## Elevation & Depth
 
@@ -233,7 +233,9 @@ Flat fields, white panels and fine rules provide most structure. Depth belongs t
 
 **The Soft Depth Rule.** Use soft depth for photographic frames and temporary navigation/consent overlays. Ordinary work panels, sections, tabs and FAQ rows rely on flat color and fine rules. Both the authentication card and its outer provider wrapper have no shadow.
 
-Homepage-only motion: in full-motion mode, the photographic band uses 1200px perspective and resolves from 20 degrees on the X axis / 0.9 scale on desktop, or 10 degrees / 0.94 scale at widths up to 800px, to a level, full-size composition. One reversible, linear scroll scene runs from scroll 0 through 40% of viewport height, clamped to 250–400px (scrub 0.35). Frames retain 900px perspective and start at rotations of -14, 9, -11 and 14 degrees. Desktop horizontal starts are +24, -16, +16 and +48px, preserving the band note; phone starts span -20 to +20px. Vertical starts alternate -44/+44px on desktop and -24/+18px on phones. Frames settle at zero horizontal/vertical translation and rotation, with alternating +5%/-8% vertical offsets. Cropped images share that scene, moving from -3% to +3% vertically while scaling from 1.12 to 1.04. A separate inner arrival layer moves 36px on desktop or 20px on phones and removes a 24% bottom crop (0.85s `expo.out`, index × 0.07s delay), once the band enters at the viewport's 95% line, then clears its transform and crop. Fine pointers alone retain bounded inner-surface tilt (approximately ±6 degrees) with 0.6s `power3.out` recovery. Title entrances retain `expo.out`; the community statement reads from a cobalt tint into white. These coordinated GSAP adaptations follow the 21st.dev Container Scroll Animation and Zoom Parallax references recorded in `.impeccable/home-redesign-sources.md`.
+Homepage-only motion: the hero orbit scene is a fixed 1440×781 stage scaled to its container. Fourteen panels, each sliced into strips of at most 3.4 degrees, sit on a 339px cylinder tilted by rotateX(15.7deg) rotateZ(-2.8deg) under 1980px perspective. requestAnimationFrame turns it once every 46s and pauses it off-screen (IntersectionObserver); faces turned away show as blank glass. Side cards float, connecting lines pulse and the badge text circles every 22s. Reduced motion, automated browsers (`navigator.webdriver`) and `?still` render it still at its starting angle. The scene adapts the 21st.dev orbit-cards-hero the owner supplied; its embedded fonts and images were not used. Title entrances retain `expo.out`; the community statement reads from a cobalt tint into white.
+
+The former photographic band (replaced on 15 December 2026) used 1200px perspective and resolves from 20 degrees on the X axis / 0.9 scale on desktop, or 10 degrees / 0.94 scale at widths up to 800px, to a level, full-size composition. One reversible, linear scroll scene runs from scroll 0 through 40% of viewport height, clamped to 250–400px (scrub 0.35). Frames retain 900px perspective and start at rotations of -14, 9, -11 and 14 degrees. Desktop horizontal starts are +24, -16, +16 and +48px, preserving the band note; phone starts span -20 to +20px. Vertical starts alternate -44/+44px on desktop and -24/+18px on phones. Frames settle at zero horizontal/vertical translation and rotation, with alternating +5%/-8% vertical offsets. Cropped images share that scene, moving from -3% to +3% vertically while scaling from 1.12 to 1.04. A separate inner arrival layer moves 36px on desktop or 20px on phones and removes a 24% bottom crop (0.85s `expo.out`, index × 0.07s delay), once the band enters at the viewport's 95% line, then clears its transform and crop. Fine pointers alone retain bounded inner-surface tilt (approximately ±6 degrees) with 0.6s `power3.out` recovery. Title entrances retain `expo.out`; the community statement reads from a cobalt tint into white. These coordinated GSAP adaptations follow the 21st.dev Container Scroll Animation and Zoom Parallax references recorded in `.impeccable/home-redesign-sources.md`.
 
 The map reveal clips only two decorative white edge masks (4.5% wide, scrub 0.5). The canvas and its containing geometry stay untransformed and unclipped by authored scroll motion, preserving pointer coordinates and the mobile fixed selection panel. Reduced-motion preferences disable authored GSAP behavior, CSS animation and transitions; the decorative masks remain hidden and the map stays fully open.
 
@@ -241,7 +243,7 @@ The map reveal clips only two decorative white edge masks (4.5% wide, scrub 0.5)
 
 Controls and form fields use the gently rounded control radius; shared work panels, mark and menu use the panel radius, and photographic frames use the photo radius. Filter chips retain their observed pill silhouette; statuses and ruled learning rows need not become rounded cards. Builder preview/reading callouts also use 16px corners without making that the standard work-panel radius. Phone frames adapt to 11px. The tab-stage photograph uses 14px corners; its caption uses 9px. These are component forms, not a requirement to round every container.
 
-Photographs stay rectangular with ordinary cropping. The embedded hero portrait uses 25% corners. A circular yellow invitation (97px desktop) is hidden below 800px. Precise square pixel geometry remains in the mark and map motifs.
+Photographs stay rectangular with ordinary cropping. The hero photograph sits in an arch (170px top corners). A circular yellow badge (116px on the 1440 stage) with circling text leads to the community and hides at 999px and below. Precise square pixel geometry remains in the mark and map motifs.
 
 ## Components
 
@@ -249,7 +251,7 @@ Photographs stay rectangular with ordinary cropping. The embedded hero portrait 
 
 Compact, confident controls share cobalt/white primary and neutral outlined secondary treatments. The common action uses 12px by 21px padding, a 46px minimum height and the action type role. Secondary hover adds surface tint with a cobalt border. Disabled controls lower opacity and retain their actual unavailable state. Community and market actions keep local 46-48px working heights and compact padding. State transitions are brief color/border changes (0.16-0.18s ease-out); operating controls do not inherit the photographic montage.
 
-Homepage actions retain 14px by 21px padding and a 52px minimum height, with a Lucide up-right arrow across a 24px gap. Yellow/ink actions contrast with cobalt and dark fields. Hover changes fill, lifts 2px and shifts the arrow 2px right/up over 0.22s. Header/text actions retain their local outlined/ruled forms. Shared keyboard focus is a 3px orange outline with 3px offset; homepage focus keeps its 5px offset.
+Homepage actions retain 14px by 21px padding and a 52px minimum height, with a Lucide up-right arrow across a 24px gap. Yellow/ink actions contrast with cobalt and dark fields. Hover changes fill, lifts 2px and shifts the arrow 2px right/up over 0.22s. The hero uses pill actions instead (52px minimum height, 14px label): ink with a right arrow that turns cobalt on hover, and white with a yellow icon disc. Header/text actions retain their local outlined/ruled forms. Shared keyboard focus is a 3px orange outline with 3px offset; homepage focus keeps its 5px offset.
 
 ### Navigation
 
@@ -275,9 +277,9 @@ Dicas category filters use small pill controls: cobalt/white when selected, neut
 
 Shared operation panels are white with a thin neutral rule and the panel radius, normally flat at rest. Builder/market cards use 28px interior padding, reducing to 22px on small screens. Community uses ruled rows, sections and task grids rather than wrapping every item in a card. The layout keeps real empty states, actual counts and an appropriate next action.
 
-### Photographic Frames
+### Orbit Scene
 
-Four individually rotated homepage editorial frames use cropped images, soft depth and white inset captions with 10px padding. These are not profile cards or links. Pointer tilt and scroll alignment belong to one coordinated montage. Every raster retains its verified origin in `.impeccable/home-redesign-sources.md`.
+The homepage ring mixes cards for real 1M features (pixel, free page, proposals, media kit, ranking, community, UGC videos) with cropped editorial photographs and blank glass panels. Photographs are not profile cards or links and never stand in for members; the scene carries no member counts or testimonials. Two floating side cards state the map offer (R$ 0,99 per pixel, paid once) and the free link page. Every raster retains its verified origin in `.impeccable/home-redesign-sources.md`.
 
 ### Community Tabs
 
@@ -303,12 +305,12 @@ Not-found, loading and error pages use paper, ink, Archivo purpose headings and 
 - **Do** use the cobalt/yellow action pair according to the surrounding field.
 - **Do** preserve keyboard focus, native forms, semantic tabs, disclosure and reduced-motion behavior.
 - **Do** retain raster attribution and distinguish editorial imagery from actual profiles.
-- **Do** keep the homepage's three equal entry actions and full-width map as its second section.
+- **Do** keep the homepage hero's two pill actions (map place, free page) and the full-width map as its second section.
 - **Do** preserve the explicitly archived example and functional map/camera/content-color exceptions.
 
 ### Don't:
 - **Don't** give purchase, creation, community or account pages independent platform palettes or display faces.
-- **Don't** apply the homepage's photographic choreography or hero sizing to working forms and reading pages.
+- **Don't** apply the homepage's orbit scene or hero sizing to working forms and reading pages.
 - **Don't** turn the old emoji feature-tile layout or glowing pricing funnel into reusable product patterns.
 - **Don't** treat editorial photographs as members, endorsements, testimonials or campaign results.
 - **Don't** replace real map records or truthful empty states with invented profiles or counts.

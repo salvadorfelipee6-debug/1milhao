@@ -3,12 +3,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { ArrowDown, ArrowUpRight, Check, MousePointer2, Plus } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clapperboard, FileText, Grid2X2, Link2, Mail, MousePointer2, Plus, Trophy, Users } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import type { GridBlock, GridStats } from '@/types'
 import { PixelGrid } from '@/components/grid/PixelGrid'
+import { OrbitScene, type OrbitPanel } from '@/components/ui/orbit-cards-hero'
+import { SOCIAL_CONFIG } from '@/lib/socialConfig'
 import styles from './home.module.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -37,12 +39,26 @@ const paths = [
   },
 ]
 
-const photos = [
-  { file: 'photographer', label: 'Um olhar próprio.', alt: 'Fotógrafo com câmera em frente a uma porta azul' },
-  { file: 'style', label: 'Seu jeito de ser.', alt: 'Retrato editorial de mulher com cabelo cacheado' },
-  { file: 'portrait', label: 'Ideias sem molde.', alt: 'Retrato de moda com cabelos coloridos sobre fundo coral' },
-  { file: 'food', label: 'Histórias para contar.', alt: 'Produção de conteúdo de gastronomia com um celular' },
+// Anel do hero: o que a 1M oferece, girando em volta de quem cria.
+// angle/arc em graus no anel; y e height em px do palco (ver orbit-cards-hero.tsx).
+const orbitPanels: OrbitPanel[] = [
+  { kind: 'card', angle: -18, arc: 34, y: -34, height: 84, tone: 'yellow', icon: <Grid2X2 />, title: 'Seu pixel', text: 'Para sempre no mapa.', highlight: true },
+  { kind: 'card', angle: -2, arc: 34, y: 102, height: 74, tone: 'cobalt', icon: <Link2 />, title: 'Página grátis', text: 'Todos os seus links.' },
+  { kind: 'card', angle: 47, arc: 38, y: 44, height: 74, tone: 'lilac', icon: <Mail />, title: 'Propostas', text: 'Direto no seu painel.' },
+  { kind: 'photo', angle: -42, arc: 29.6, y: 86, height: 90, src: '/images/home/portrait.jpg', position: '50% 26%' },
+  { kind: 'photo', angle: 44, arc: 29, y: 158, height: 76, src: '/images/home/photographer.jpg', position: '50% 30%' },
+  { kind: 'card', angle: -104, arc: 34, y: -30, height: 92, tone: 'ink', icon: <FileText />, title: 'Mídia kit', text: 'Gerado do seu perfil.' },
+  { kind: 'deep', angle: 112, arc: 21, y: -22, height: 90 },
+  { kind: 'photo', angle: -105, arc: 21, y: 91, height: 73, src: '/images/home/food.jpg', position: '50% 45%' },
+  { kind: 'glass', angle: -127, arc: 16, y: 72, height: 78 },
+  { kind: 'card', angle: 118, arc: 34, y: 120, height: 70, tone: 'yellow', icon: <Trophy />, title: 'Ranking', text: 'Seu nicho, sua posição.' },
+  { kind: 'card', angle: 152, arc: 34, y: -30, height: 92, tone: 'cobalt', icon: <Users />, title: 'Comunidade', text: 'Aprenda junto, grátis.' },
+  { kind: 'photo', angle: 178, arc: 26, y: 70, height: 84, src: '/images/home/creator.jpg' },
+  { kind: 'glass', angle: -150, arc: 22, y: -25, height: 100 },
+  { kind: 'card', angle: -175, arc: 34, y: 150, height: 62, tone: 'lilac', icon: <Clapperboard />, title: 'Vídeos UGC', text: 'Crie para marcas.' },
 ]
+
+const heroSocials = [SOCIAL_CONFIG[0], SOCIAL_CONFIG[2], SOCIAL_CONFIG[1]]
 
 
 const questions = [
@@ -68,43 +84,11 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
 
   useGSAP(() => {
     const media = gsap.matchMedia()
-    media.add({ motion: '(prefers-reduced-motion: no-preference)', phone: '(max-width: 800px)', desktop: '(min-width: 801px)' }, context => {
+    media.add({ motion: '(prefers-reduced-motion: no-preference)' }, context => {
       if (!context.conditions?.motion) return
-      const phone = Boolean(context.conditions.phone)
       const title = root.current?.querySelectorAll('[data-title-line]')
       if (title) gsap.from(title, { y: 35, duration: 1.25, stagger: 0.1, ease: 'expo.out', clearProps: 'transform' })
-      const frames = gsap.utils.toArray<HTMLElement>('[data-photo-frame]', root.current)
-      const band = root.current?.querySelector<HTMLElement>('[data-photo-band]')
-      if (!band) return
-      // The same photographic fan now resolves while its content is still visible.
-      // Arrival, scroll and pointer tilt use separate layers; map geometry stays stable.
-      const sceneEnd = () => gsap.utils.clamp(250, 400, window.innerHeight * .4)
-      const scrollScene = () => ({ trigger: band, start: 0, end: sceneEnd, scrub: .35, invalidateOnRefresh: true })
-      gsap.fromTo(band, { rotationX: phone ? 10 : 20, scale: phone ? .94 : .9, transformPerspective: 1200 }, {
-        rotationX: 0, scale: 1, ease: 'none',
-        scrollTrigger: scrollScene(),
-      })
-      const fanRotations = [-14, 9, -11, 14]
-      frames.forEach((frame, i) => {
-        gsap.fromTo(frame, {
-          x: !phone && i === 0 ? 24 : ((i - 1.5) / 1.5) * (phone ? 20 : 48),
-          y: phone ? (i % 2 ? 18 : -24) : (i % 2 ? 44 : -44),
-          yPercent: 0, rotation: fanRotations[i],
-        }, {
-          x: 0, y: 0, rotation: 0, yPercent: i % 2 ? -8 : 5, ease: 'none',
-          scrollTrigger: scrollScene(),
-        })
-        const arrival = frame.querySelector('[data-photo-arrival]')
-        if (arrival) gsap.fromTo(arrival, { y: phone ? 20 : 36, clipPath: 'inset(0 0 24% 0)' }, {
-          y: 0, clipPath: 'inset(0 0 0% 0)', duration: .85, delay: i * .07, ease: 'expo.out', clearProps: 'transform,clipPath',
-          scrollTrigger: { trigger: band, start: 'top 95%', once: true },
-        })
-        const photo = frame.querySelector('img')
-        if (photo) gsap.fromTo(photo, { scale: 1.12, yPercent: -3 }, {
-          scale: 1.04, yPercent: 3, ease: 'none',
-          scrollTrigger: scrollScene(),
-        })
-      })
+      gsap.from('[data-hero-fade]', { y: 18, autoAlpha: 0, duration: 1, stagger: 0.08, delay: 0.25, ease: 'expo.out', clearProps: 'transform,opacity,visibility' })
       // Only the decorative edge masks are clipped, so mobile fixed selection stays free.
       gsap.fromTo('[data-map-mask]', { clipPath: 'inset(0 0% 0 0%)', autoAlpha: 1 }, {
         clipPath: (_, target) => (target as HTMLElement).dataset.mapMask === 'left' ? 'inset(0 100% 0 0%)' : 'inset(0 0% 0 100%)', ease: 'none',
@@ -114,24 +98,6 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
         color: '#ffffff', stagger: 0.2, ease: 'none',
         scrollTrigger: { trigger: '[data-statement]', start: 'top 82%', end: 'bottom 48%', scrub: true },
       })
-      const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches
-      const cleanups: (() => void)[] = []
-      if (finePointer) frames.forEach(frame => {
-        const surface = frame.querySelector<HTMLElement>('[data-photo-surface]')
-        if (!surface) return
-        const rotateX = gsap.quickTo(surface, 'rotationX', { duration: 0.6, ease: 'power3.out' })
-        const rotateY = gsap.quickTo(surface, 'rotationY', { duration: 0.6, ease: 'power3.out' })
-        const move = (event: PointerEvent) => {
-          const rect = frame.getBoundingClientRect()
-          rotateX(-((event.clientY - rect.top) / rect.height - 0.5) * 12)
-          rotateY(((event.clientX - rect.left) / rect.width - 0.5) * 12)
-        }
-        const leave = () => { rotateX(0); rotateY(0) }
-        frame.addEventListener('pointermove', move)
-        frame.addEventListener('pointerleave', leave)
-        cleanups.push(() => { frame.removeEventListener('pointermove', move); frame.removeEventListener('pointerleave', leave) })
-      })
-      return () => cleanups.forEach(cleanup => cleanup())
     })
     return () => media.revert()
   }, { scope: root })
@@ -152,22 +118,32 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     <a className={styles.skipLink} href="#conteudo">Pular para o conteúdo</a>
 
     <section id="conteudo" className={styles.hero}>
-      <div className={styles.heroTop}>
-        <h1><span data-title-line>Você cria<span className={styles.titlePortrait}><Image src="/images/home/style.jpg" alt="" width={100} height={100} priority sizes="100px" /></span></span><span data-title-line>A gente <em>conecta.</em></span></h1>
-        <div className={styles.heroIntro}><p>Um milhão de pixels. Seu lugar para sempre. Pague uma vez pelo espaço no mapa, crie sua página grátis e conecte seu trabalho a novas possibilidades.</p></div>
+      <div className={styles.heroCopy}>
+        <h1><span data-title-line>Você cria</span><span data-title-line>A gente <em>conecta.</em></span></h1>
+        <p className={styles.heroLead} data-hero-fade>Um milhão de pixels. Seu lugar para sempre, a partir de R$ 0,99, pago uma vez. Crie sua página grátis e leve seu trabalho a novas conversas.</p>
+        <div className={styles.heroActions} data-hero-fade>
+          <a href="#mapa" className={styles.pillPrimary}>Garantir meu lugar<ArrowRight size={17} strokeWidth={2} aria-hidden="true" /></a>
+          <Link href="/criar" className={styles.pillSecondary}><i aria-hidden="true"><Link2 size={14} strokeWidth={2.2} /></i>Criar página grátis</Link>
+        </div>
       </div>
-      <nav className={styles.heroChoices} aria-label="Escolha por onde começar">
-        <Action href="#mapa"><span className={styles.choiceCopy}>Meu lugar para sempre<small>R$ 0,99/pixel · pagamento único</small></span></Action>
-        <Action href="/criar"><span className={styles.choiceCopy}>Criar página de links<small>Página gratuita</small></span></Action>
-        <Action href="/marcas"><span className={styles.choiceCopy}>Encontrar creators<small>Portfólio, campanhas e entregas</small></span></Action>
-      </nav>
-      <div className={styles.photoBand} data-photo-band>
-        <div className={styles.bandNote}><span>O próximo encontro<br />pode mudar sua história.</span><ArrowDown size={28} strokeWidth={1.3} aria-hidden="true" /></div>
-        {photos.map((photo, index) => <figure className={`${styles.photoFrame} ${styles[`frame${index}`]}`} key={photo.file} data-photo-frame>
-          <div className={styles.photoSurface} data-photo-surface><div className={styles.photoArrival} data-photo-arrival><Image src={`/images/home/${photo.file}.jpg`} alt={photo.alt} width={900} height={1200} priority sizes="(max-width: 600px) 45vw, (max-width: 1000px) 25vw, 310px" /><figcaption>{photo.label}</figcaption></div></div>
-        </figure>)}
-        <a href="#comunidade" className={styles.roundLink} aria-label="Conhecer os caminhos da comunidade"><span>Vem fazer<br />parte.</span><ArrowDown size={23} aria-hidden="true" /></a>
-      </div>
+      <OrbitScene
+        className={styles.orbitScene}
+        center={{ src: '/images/home/style.jpg', position: '50% 22%' }}
+        panels={orbitPanels}
+        leftCard={{
+          icon: <span className={styles.pixelMark} aria-hidden="true"><i /><i /><i /><i /></span>,
+          title: <>Seu lugar<br />para sempre.</>,
+          text: <>R$ 0,99 por pixel,<br />pago uma vez.</>,
+        }}
+        rightCard={{
+          icon: <span className={styles.socialStack} aria-hidden="true">{heroSocials.map(social => <i key={social.key} style={{ background: social.bg, color: social.fg }}>{social.icon}</i>)}<i className={styles.socialMore}>+</i></span>,
+          title: <>Todos os links.<br />Uma página.</>,
+          text: <>Grátis, pronta<br />para a bio.</>,
+        }}
+        badge={{ href: '#comunidade', label: 'Vem fazer parte: conhecer a comunidade', ring: 'VEM FAZER PARTE • COMUNIDADE GRÁTIS • ' }}
+        cornerLeft={<p>O próximo encontro<br />pode mudar sua história.</p>}
+        cornerRight={<p>Do primeiro seguidor<br />ao próximo milhão.</p>}
+      />
       <div className={styles.heroBottom}><p>CREATORS, IDEIAS E MARCAS. NO MESMO LUGAR.</p><a href="#mapa">Explore o mapa <ArrowDown size={15} aria-hidden="true" /></a></div>
     </section>
 
