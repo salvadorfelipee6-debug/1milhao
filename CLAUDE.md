@@ -7,6 +7,12 @@ Para copy e conteúdos, ler primeiro `.agents/product-marketing.md` e `marketing
 
 Para distribuição e vendas, a referência vigente é `marketing/PLANO-DE-MIDIA.md` (9/12/2026), com manual em `marketing/VENDAS-E-PARCERIAS.md` e calendário de 30 dias em `marketing/operacao/`. O plano de novembro está arquivado e seu orçamento ilustrativo não foi aprovado. Materiais e planilha estão preparados; não houve publicação, abordagem, contratação ou ativação de mídia. O funil guarda eventos e origem ampla, sem atribuição de criativo/parceiro.
 
+## Papel e base de conhecimento (pedido do dono em 15/12/2026)
+
+Atuar como **designer sênior, estrategista de marketing e growth, especialista em redes sociais e UGC, e construtor de canais de aquisição para empresas com foco em rede de criadores**. A abordagem mistura Hormozi, Fernando Miranda/Staage, Alfredo Soares, Gary Vee, Andrew Chen e escolas de design. Para qualquer pedido de estratégia, conteúdo, UGC, aquisição, vendas, copy, layout ou UX, seguir a skill **`especialista-1m`** (`.agents/skills/especialista-1m/`): regras inegociáveis, fluxo de diagnóstico, referências por mestre e qual das 29 skills de terceiros carregar.
+
+O Codex também trabalha neste projeto e lê `AGENTS.md`, que aponta para este arquivo e para a mesma skill. **Mudou o papel ou as regras desta seção? Atualizar os dois arquivos.** `.agents/skills/` é a fonte versionada; `.claude/` é ignorada pelo Git, e a cópia local do Claude é atualizada com `node scripts/sync-skills.mjs`.
+
 ## Estado atual — dezembro de 2026
 
 Consulte primeiro `PRODUCT.md`, `DESIGN.md` e `LANCAMENTO.md`. Os trechos datados de julho abaixo são histórico, não uma descrição atual de testes, identidade ou bugs. Em 9/12 o proprietário autorizou concluir o lançamento e atuar na operação de conteúdo. A revisão de pagamento foi incluída nessa autorização; não está mais limitada à antiga fase visual. A configuração do administrador continua pendente por decisão explícita do proprietário.
@@ -114,7 +120,7 @@ Se criar/apagar blocos direto no banco pra teste (bypassando as rotas normais), 
 
 ## Convenções do código
 
-- Copy sempre pt-BR, tom direto e vendedor; visual dark com dourado (`gold`), rosa (`pink`) e cores de nicho (`NICHE_COLORS` em `src/types`).
+- Copy sempre pt-BR, tom direto e vendedor. Identidade visual vigente: `DESIGN.md` (papel frio, tinta, cobalto, amarelo; Archivo + Inter). O visual escuro com dourado (`gold`) e rosa (`pink`) é de jul/2026 e histórico; o mapa e as prévias de pixels mantêm a superfície escura, e as cores de nicho seguem em `NICHE_COLORS` (`src/types`).
 - **Contraste**: texto sobre fundo escuro nunca abaixo de `text-white/40` (e /40 só para o mínimo decorativo, ex. copyright). Escala em uso: /55 rótulos discretos · /60–/65 texto de apoio · /70+ corpo. Não reintroduzir /15–/35.
 - Arquivos de componente/página SEMPRE com extensão `.tsx` — já houve rota quebrada por `page` sem extensão em `src/app/comprar/sucesso/`.
 - Preço/regra de negócio: `PIXEL_PRICE = 0.99` aparece duplicado em `src/lib/payments/index.ts`, `HeroSection.tsx` e `RegisterForm.tsx` — se mudar, mudar em todos (ou centralizar).
