@@ -221,7 +221,7 @@ Homepage header and hero share a centered maximum width (1540px) and desktop sid
 
 Since 15 December 2026 (owner request) the hero is centered: a two-line title, a short introduction (16px, 44ch) and two pill actions, an ink "Garantir meu lugar" that leads to the map and a white "Criar página grátis" with a yellow icon disc that leads to `/criar`. The orbit scene (`src/components/ui/orbit-cards-hero.tsx`) follows and rises under the title through `--oh-pull` (236 on desktop), so its side cards flank the headline. The map is the second section, immediately after the hero: its dark field spans the viewport without a sidebar, while the complete square canvas remains available through ordinary page scrolling. Compact pricing, real availability and an action sit below it. Header navigation and the hero-bottom link lead to this map section. Community uses three tabs over two equal copy/photo columns, brands equal columns and FAQ a 0.8fr / 1.2fr split. Fine rules divide rows without putting all content into cards.
 
-Responsive thresholds are 1150px, 800px and 540px, plus the 999px orbit-scene crop. At 800px the hero stacks; the below-map story spans a row above its availability and action. Up to 999px the orbit scene shows a centered crop of the arch and ring; side cards, connecting lines, corner notes and the badge hide. At 540px the two hero pills stack (up to 340px wide); the map story, community, brands and FAQ also stack. The map field stays full width at every breakpoint; lower text padding is usually 6%, with section entry around 50–58px. Section anchor margins are 25px; the map wrapper uses 24px.
+Responsive thresholds are 1150px, 800px and 540px, plus the 999px orbit-scene crop. At 800px the hero stacks; the below-map story spans a row above its availability and action. Up to 999px the orbit scene shows a centered crop of the portrait and ring; side cards, connecting lines, corner notes and the badge hide. At 540px the two hero pills stack (up to 340px wide); the map story, community, brands and FAQ also stack. The map field stays full width at every breakpoint; lower text padding is usually 6%, with section entry around 50–58px. Section anchor margins are 25px; the map wrapper uses 24px.
 
 ## Elevation & Depth
 
@@ -243,7 +243,7 @@ The map reveal clips only two decorative white edge masks (4.5% wide, scrub 0.5)
 
 Controls and form fields use the gently rounded control radius; shared work panels, mark and menu use the panel radius, and photographic frames use the photo radius. Filter chips retain their observed pill silhouette; statuses and ruled learning rows need not become rounded cards. Builder preview/reading callouts also use 16px corners without making that the standard work-panel radius. Phone frames adapt to 11px. The tab-stage photograph uses 14px corners; its caption uses 9px. These are component forms, not a requirement to round every container.
 
-Photographs stay rectangular with ordinary cropping. The hero photograph sits in an arch (170px top corners). A circular yellow badge (116px on the 1440 stage) with circling text leads to the community and hides at 999px and below. Precise square pixel geometry remains in the mark and map motifs.
+Photographs stay rectangular with ordinary cropping. Since 16 December 2026 the hero center is a cut-out portrait with no background: black and white, with only the brown irises kept in color. The ring passes behind and in front of the head, and the shoulders fade out toward the base of the scene. A circular yellow badge (116px on the 1440 stage) with circling text leads to the community and hides at 999px and below. Precise square pixel geometry remains in the mark and map motifs.
 
 ## Components
 
@@ -279,7 +279,7 @@ Shared operation panels are white with a thin neutral rule and the panel radius,
 
 ### Orbit Scene
 
-The homepage ring mixes cards for real 1M features (pixel, free page, proposals, media kit, ranking, community, UGC videos) with cropped editorial photographs and blank glass panels. Photographs are not profile cards or links and never stand in for members; the scene carries no member counts or testimonials. Two floating side cards state the map offer (R$ 0,99 per pixel, paid once) and the free link page. Every raster retains its verified origin in `.impeccable/home-redesign-sources.md`.
+The homepage ring is one band of eleven panels in sequence, without angular overlap: cards for real 1M features (pixel, free page, proposals, media kit, ranking, community, UGC videos), two cropped editorial photographs, a deep gradient and a blank glass panel. Panel heights stay between y -40 and 6 so front panels cross the forehead and hair and never cover the portrait's eyes; verify with a full turn after changing panels or the portrait position. Photographs are not profile cards or links and never stand in for members; the scene carries no member counts or testimonials. Two floating side cards state the map offer (R$ 0,99 per pixel, paid once) and the free link page. Every raster retains its verified origin in `.impeccable/home-redesign-sources.md`.
 
 ### Community Tabs
 

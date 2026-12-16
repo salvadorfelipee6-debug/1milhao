@@ -37,7 +37,8 @@ export type OrbitPanel = PanelPlace & (
 export type OrbitSideCard = { icon: ReactNode, title: ReactNode, text: ReactNode }
 
 export interface OrbitSceneProps {
-  center: { src: string, alt?: string, position?: string }
+  /** cutout: retrato recortado sem fundo (PNG/WebP com transparência); o anel passa por trás e pela frente da cabeça. Sem ele, a foto entra no arco. */
+  center: { src: string, alt?: string, position?: string, cutout?: boolean }
   panels: OrbitPanel[]
   leftCard?: OrbitSideCard
   rightCard?: OrbitSideCard
@@ -166,7 +167,7 @@ export function OrbitScene({ center, panels, leftCard, rightCard, badge, cornerL
     return () => { watcher.disconnect(); cancelAnimationFrame(frame) }
   }, [panels, ringSeconds])
 
-  return <div ref={root} className={`${styles.root} ${className ?? ''}`}>
+  return <div ref={root} className={`${styles.root} ${center.cutout ? styles.withCutout : ''} ${className ?? ''}`}>
     <div className={styles.stage}>
       {(leftCard || rightCard) && <svg className={styles.lines} viewBox="0 0 1440 781" aria-hidden="true">
         {leftCard && <><path className={styles.lineBase} style={{ '--len': 240 } as CSSProperties} d="M219 246C219 320 262 398 420 412" /><path className={styles.pulse} d="M219 246C219 320 262 398 420 412" /></>}
@@ -175,9 +176,13 @@ export function OrbitScene({ center, panels, leftCard, rightCard, badge, cornerL
 
       <div className={styles.scene} aria-hidden="true">
         <div className={styles.world}>
-          <div className={styles.center}>
-            <Image src={center.src} alt={center.alt ?? ''} fill priority sizes="(max-width: 999px) 45vw, 360px" style={{ objectFit: 'cover', objectPosition: center.position ?? '50% 30%' }} />
-          </div>
+          {center.cutout
+            ? <div className={`${styles.center} ${styles.cutout}`}>
+                <Image src={center.src} alt={center.alt ?? ''} fill priority sizes="(max-width: 999px) 80vw, 700px" style={{ objectFit: 'contain', objectPosition: center.position ?? '50% 100%' }} />
+              </div>
+            : <div className={styles.center}>
+                <Image src={center.src} alt={center.alt ?? ''} fill priority sizes="(max-width: 999px) 45vw, 360px" style={{ objectFit: 'cover', objectPosition: center.position ?? '50% 30%' }} />
+              </div>}
           <span className={styles.centerPixel} />
           <span className={styles.centerPixelSmall} />
           <div className={styles.ringWrap}>
