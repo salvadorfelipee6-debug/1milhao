@@ -74,7 +74,27 @@ A promessa para a empresa: **"montamos um canal de aquisição feito com creator
 4. **Casos autorizados** alimentando conteúdo e LinkedIn.
 5. **Mídia paga** só com funil validado, atribuição mínima e orçamento aprovado.
 
+## Referências de mercado observadas (15/12/2026)
+
+Leitura dos sites públicos, pedida pelo dono. Os itens registram estrutura e argumento; não são dados de resultado verificados.
+
+**Mundo Ótico** (omundootico.com.br, "a empresa de aquisição das óticas"):
+- Método com ordem fixa: "Quatro decisões, nessa ordem": Canal (de onde vem o cliente), Oferta (por que compra de você), Jornada (como atende até fechar), Monetização (quanto gasta e quando volta).
+- Isca principal: planejamento gratuito de 12 meses dos canais. Formulário de 6 perguntas ("leva 2 minutos") e a equipe chama para marcar. O CTA do topo é "Estruturar meu planejamento".
+- "Mais de 20 canais; estes são os 6 principais": prospecção ativa com lista e roteiro, vendas por DM do Instagram, anúncios Meta/Google levando ao WhatsApp, grupos de WhatsApp com oferta da semana, reativação de clientes antigos e lives. Os outros 14 são escolhidos no planejamento conforme o tamanho da loja.
+- Cada canal aparece como **conversa real em mockup** (DM, WhatsApp, busca no Google, CRM), não como ícone.
+- Prova: logos de redes, "+1.200 óticas" e depoimentos em vídeo "sem roteiro". Criadores/UGC **não** aparecem entre os canais (lacuna observada).
+
+**Ventura Web** (venturaweb.com.br, agência de Blumenau com cinco frentes):
+- Tráfego pago em três camadas: Google Ads (quem já procura), Meta Ads (quem ainda não conhece), remarketing (quem já visitou). A combinação depende do que a empresa vende.
+- Fluxo "tudo conectado" em 4 passos: anúncio ou rede → site (pede orçamento) → sistema/CRM (lembrete do próximo contato) → IA apoiando a equipe.
+- Cards de dor ("Quais são os seus desafios?"), cada um com um "Caminho recomendado" para a solução certa.
+- Frases de honestidade como argumento de confiança: "ninguém sério pode garantir o primeiro lugar" (SEO), "Não existe prazo garantido para resultado" (tráfego). Preço só na proposta.
+
+**O que a 1M aproveita:** ordem fixa de decisões em vez de lista solta de táticas; plano gratuito curto como isca, entregue com dados reais da 1M; canal mostrado como a conversa que ele gera; cards de momento ("estou começando", "quero um link na bio", "sou marca") com caminho recomendado; honestidade explícita sobre o que não se garante, coerente com as regras da 1M. O depoimento em vídeo só entra quando houver casos autorizados.
+
 ## Fontes
 
 - *Traction* (Weinberg e Mares, 2015); "Four Fits" (Brian Balfour, Reforge); *$100M Leads* (Hormozi); *Traffic Secrets* (Russell Brunson, 2020).
 - Plataformas e dados de UGC/afiliados: ver `ugc.md`.
+- Sites públicos lidos em 15/12/2026: https://omundootico.com.br/ (home, /scale-os, /educacao, /planejamento, /newsletter) e https://venturaweb.com.br/ (home, /trafego-pago, /criacao-de-sites, /sistemas-personalizados, /gestao-de-redes-sociais, /consultoria-inteligencia-artificial).
