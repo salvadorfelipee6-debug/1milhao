@@ -170,8 +170,8 @@ export function OrbitScene({ center, panels, leftCard, rightCard, badge, cornerL
   return <div ref={root} className={`${styles.root} ${center.cutout ? styles.withCutout : ''} ${className ?? ''}`}>
     <div className={styles.stage}>
       {(leftCard || rightCard) && <svg className={styles.lines} viewBox="0 0 1440 781" aria-hidden="true">
-        {leftCard && <><path className={styles.lineBase} style={{ '--len': 240 } as CSSProperties} d="M219 246C219 320 262 398 420 412" /><path className={styles.pulse} d="M219 246C219 320 262 398 420 412" /></>}
-        {rightCard && <><path className={styles.lineBase} style={{ '--len': 230 } as CSSProperties} d="M1216 348C1214 404 1176 446 1016 462" /><path className={`${styles.pulse} ${styles.pulseLate}`} d="M1216 348C1214 404 1176 446 1016 462" /></>}
+        {leftCard && <><path className={styles.lineBase} style={{ '--len': 240 } as CSSProperties} d="M219 246C219 340 262 459 420 473" /><path className={styles.pulse} d="M219 246C219 340 262 459 420 473" /></>}
+        {rightCard && <><path className={styles.lineBase} style={{ '--len': 230 } as CSSProperties} d="M1216 348C1214 430 1176 507 1016 523" /><path className={`${styles.pulse} ${styles.pulseLate}`} d="M1216 348C1214 430 1176 507 1016 523" /></>}
       </svg>}
 
       <div className={styles.scene} aria-hidden="true">

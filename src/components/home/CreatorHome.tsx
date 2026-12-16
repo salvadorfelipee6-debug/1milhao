@@ -41,20 +41,26 @@ const paths = [
 
 // Anel do hero: o que a 1M oferece, girando em volta de quem cria.
 // angle/arc em graus no anel; y e height em px do palco (ver orbit-cards-hero.tsx).
-// Faixa única: cartões em sequência, sem sobreposição (folga de ~3°), y entre -40 e 6.
-// Assim os cartões da frente cruzam testa e cabelo e os olhos do retrato ficam livres.
+// Duas camadas, como no componente original: a de cima (y perto de -58) cruza testa e cabelo;
+// a de baixo (y de 128 em diante) cruza bochechas e boca. O vão entre elas fica na linha dos olhos
+// do retrato, então nenhum cartão cobre os olhos. Mudou y, height ou a posição do retrato? Medir uma volta inteira.
 const orbitPanels: OrbitPanel[] = [
-  { kind: 'card', angle: -18, arc: 34, y: -36, height: 84, tone: 'yellow', icon: <Grid2X2 />, title: 'Seu pixel', text: 'Para sempre no mapa.', highlight: true },
-  { kind: 'card', angle: 19, arc: 34, y: -4, height: 74, tone: 'cobalt', icon: <Link2 />, title: 'Página grátis', text: 'Todos os seus links.' },
-  { kind: 'photo', angle: 53, arc: 29, y: -26, height: 80, src: '/images/home/photographer.jpg', position: '50% 30%' },
-  { kind: 'card', angle: 87, arc: 34, y: 2, height: 72, tone: 'lilac', icon: <Mail />, title: 'Propostas', text: 'Direto no seu painel.' },
-  { kind: 'deep', angle: 117, arc: 21, y: -38, height: 88 },
-  { kind: 'card', angle: 148, arc: 34, y: -8, height: 70, tone: 'yellow', icon: <Trophy />, title: 'Ranking', text: 'Seu nicho, sua posição.' },
-  { kind: 'photo', angle: 180, arc: 26, y: -30, height: 84, src: '/images/home/creator.jpg' },
-  { kind: 'card', angle: -147, arc: 34, y: -2, height: 78, tone: 'cobalt', icon: <Users />, title: 'Comunidade', text: 'Aprenda junto, grátis.' },
-  { kind: 'glass', angle: -119, arc: 16, y: -40, height: 92 },
-  { kind: 'card', angle: -92, arc: 34, y: 6, height: 64, tone: 'lilac', icon: <Clapperboard />, title: 'Vídeos UGC', text: 'Crie para marcas.' },
-  { kind: 'card', angle: -55, arc: 34, y: -28, height: 86, tone: 'ink', icon: <FileText />, title: 'Mídia kit', text: 'Gerado do seu perfil.' },
+  // camada de cima
+  { kind: 'card', angle: -18.1, arc: 34, y: -62, height: 84, tone: 'yellow', icon: <Grid2X2 />, title: 'Seu pixel', text: 'Para sempre no mapa.', highlight: true },
+  { kind: 'card', angle: -103.8, arc: 30, y: -58, height: 92, tone: 'ink', icon: <FileText />, title: 'Mídia kit', text: 'Gerado do seu perfil.' },
+  { kind: 'deep', angle: 112.6, arc: 20.8, y: -50, height: 90 },
+  { kind: 'card', angle: 148, arc: 34, y: -58, height: 84, tone: 'cobalt', icon: <Users />, title: 'Comunidade', text: 'Aprenda junto, grátis.' },
+  { kind: 'glass', angle: -146, arc: 22, y: -53, height: 92 },
+  { kind: 'card', angle: -177, arc: 34, y: -58, height: 80, tone: 'lilac', icon: <Clapperboard />, title: 'Vídeos UGC', text: 'Crie para marcas.' },
+  // camada de baixo
+  { kind: 'card', angle: -4.9, arc: 34, y: 128, height: 74, tone: 'cobalt', icon: <Link2 />, title: 'Página grátis', text: 'Todos os seus links.' },
+  { kind: 'card', angle: 47.3, arc: 38.9, y: 128, height: 72, tone: 'lilac', icon: <Mail />, title: 'Propostas', text: 'Direto no seu painel.' },
+  { kind: 'photo', angle: -41.5, arc: 29.6, y: 136, height: 84, src: '/images/home/portrait.jpg', position: '50% 26%' },
+  { kind: 'photo', angle: 44.3, arc: 29, y: 208, height: 74, src: '/images/home/photographer.jpg', position: '50% 30%' },
+  { kind: 'photo', angle: -105.2, arc: 21, y: 132, height: 73, src: '/images/home/food.jpg', position: '50% 45%' },
+  { kind: 'glass', angle: -127.3, arc: 16, y: 134, height: 78 },
+  { kind: 'card', angle: 115.5, arc: 34, y: 142, height: 70, tone: 'yellow', icon: <Trophy />, title: 'Ranking', text: 'Seu nicho, sua posição.' },
+  { kind: 'photo', angle: 178, arc: 26, y: 132, height: 84, src: '/images/home/creator.jpg' },
 ]
 
 const heroSocials = [SOCIAL_CONFIG[0], SOCIAL_CONFIG[2], SOCIAL_CONFIG[1]]
