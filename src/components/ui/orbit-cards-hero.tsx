@@ -36,12 +36,18 @@ export type OrbitPanel = PanelPlace & (
 
 export type OrbitSideCard = { icon: ReactNode, title: ReactNode, text: ReactNode }
 
+/** Chip pequeno ligado por um galho à linha de um cartão lateral (ex.: o painel do creator). */
+export type OrbitBranch = { icon: ReactNode, title: ReactNode, text: ReactNode }
+
 export interface OrbitSceneProps {
   /** cutout: retrato recortado sem fundo (PNG/WebP com transparência); o anel passa por trás e pela frente da cabeça. Sem ele, a foto entra no arco. */
   center: { src: string, alt?: string, position?: string, cutout?: boolean }
   panels: OrbitPanel[]
   leftCard?: OrbitSideCard
   rightCard?: OrbitSideCard
+  /** Galho que sai da linha do cartão da esquerda/direita até um chip. Só aparece com o cartão correspondente. */
+  leftBranch?: OrbitBranch
+  rightBranch?: OrbitBranch
   badge?: { href: string, label: string, ring: string }
   cornerLeft?: ReactNode
   cornerRight?: ReactNode
@@ -105,6 +111,19 @@ function RingPanel({ panel }: { panel: OrbitPanel }) {
   </div>
 }
 
+// Linhas no palco de 1440 x 781. Cada galho sai de um ponto da curva principal (t ≈ 0,35).
+const LINE_LEFT = 'M219 246C219 340 262 459 420 473'
+const LINE_RIGHT = 'M1216 348C1214 430 1176 507 1016 523'
+const BRANCH_LEFT = 'M238 348C238 398 226 425 196 425'
+const BRANCH_RIGHT = 'M1197 430C1198 466 1210 487 1238 487'
+
+function BranchChip({ branch, side }: { branch: OrbitBranch, side: 'left' | 'right' }) {
+  return <div className={`${styles.branch} ${side === 'left' ? styles.branchL : styles.branchR}`}>
+    <span className={styles.branchIcon}>{branch.icon}</span>
+    <span className={styles.branchCopy}><b>{branch.title}</b><small>{branch.text}</small></span>
+  </div>
+}
+
 function SideCard({ card, side }: { card: OrbitSideCard, side: 'left' | 'right' }) {
   return <div className={`${styles.card} ${side === 'left' ? styles.cardL : styles.cardR}`}>
     <div className={styles.float}>
@@ -115,7 +134,7 @@ function SideCard({ card, side }: { card: OrbitSideCard, side: 'left' | 'right' 
   </div>
 }
 
-export function OrbitScene({ center, panels, leftCard, rightCard, badge, cornerLeft, cornerRight, ringSeconds = 46, className }: OrbitSceneProps) {
+export function OrbitScene({ center, panels, leftCard, rightCard, leftBranch, rightBranch, badge, cornerLeft, cornerRight, ringSeconds = 46, className }: OrbitSceneProps) {
   const root = useRef<HTMLDivElement>(null)
   const spinRef = useRef<HTMLDivElement>(null)
 
@@ -170,8 +189,10 @@ export function OrbitScene({ center, panels, leftCard, rightCard, badge, cornerL
   return <div ref={root} className={`${styles.root} ${center.cutout ? styles.withCutout : ''} ${className ?? ''}`}>
     <div className={styles.stage}>
       {(leftCard || rightCard) && <svg className={styles.lines} viewBox="0 0 1440 781" aria-hidden="true">
-        {leftCard && <><path className={styles.lineBase} style={{ '--len': 240 } as CSSProperties} d="M219 246C219 340 262 459 420 473" /><path className={styles.pulse} d="M219 246C219 340 262 459 420 473" /></>}
-        {rightCard && <><path className={styles.lineBase} style={{ '--len': 230 } as CSSProperties} d="M1216 348C1214 430 1176 507 1016 523" /><path className={`${styles.pulse} ${styles.pulseLate}`} d="M1216 348C1214 430 1176 507 1016 523" /></>}
+        {leftCard && <><path className={styles.lineBase} style={{ '--len': 240 } as CSSProperties} d={LINE_LEFT} /><path className={styles.pulse} d={LINE_LEFT} /></>}
+        {rightCard && <><path className={styles.lineBase} style={{ '--len': 230 } as CSSProperties} d={LINE_RIGHT} /><path className={`${styles.pulse} ${styles.pulseLate}`} d={LINE_RIGHT} /></>}
+        {leftCard && leftBranch && <><path className={`${styles.lineBase} ${styles.branchLine}`} style={{ '--len': 110 } as CSSProperties} d={BRANCH_LEFT} /><path className={`${styles.pulse} ${styles.branchPulse}`} d={BRANCH_LEFT} /><circle className={styles.knot} cx="238" cy="348" r="4" /></>}
+        {rightCard && rightBranch && <><path className={`${styles.lineBase} ${styles.branchLine}`} style={{ '--len': 90 } as CSSProperties} d={BRANCH_RIGHT} /><path className={`${styles.pulse} ${styles.branchPulse} ${styles.branchPulseLate}`} d={BRANCH_RIGHT} /><circle className={styles.knot} cx="1197" cy="430" r="4" /></>}
       </svg>}
 
       <div className={styles.scene} aria-hidden="true">
@@ -198,6 +219,8 @@ export function OrbitScene({ center, panels, leftCard, rightCard, badge, cornerL
 
       {leftCard && <SideCard card={leftCard} side="left" />}
       {rightCard && <SideCard card={rightCard} side="right" />}
+      {leftCard && leftBranch && <BranchChip branch={leftBranch} side="left" />}
+      {rightCard && rightBranch && <BranchChip branch={rightBranch} side="right" />}
 
       {badge && <a className={styles.badge} href={badge.href} aria-label={badge.label}>
         <svg className={styles.badgeRing} viewBox="0 0 112 112" aria-hidden="true">

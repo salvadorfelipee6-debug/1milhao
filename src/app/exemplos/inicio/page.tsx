@@ -27,7 +27,7 @@ export default async function HomeExamplePage({ searchParams }: { searchParams: 
           <div className="hub-overline"><span /> CRIADORES + MARCAS + POSSIBILIDADES</div>
           <h1>Seu talento merece <em>ser descoberto.</em></h1>
           <p>Reúna TikTok, Instagram, portfólio e seus links em uma página para apresentar seu trabalho a marcas e ao seu público.</p>
-          <div className="hub-actions"><Link href="/criar" className="hub-button">Montar minha página grátis</Link><Link href="/marcas" className="hub-button-outline">Encontrar creators</Link></div>
+          <div className="hub-actions"><Link href="/criar" className="hub-button">Garantir meu link na bio</Link><Link href="/marcas" className="hub-button-outline">Encontrar creators</Link></div>
           <p className="hub-intro-note">Para quem está começando e para quem já alcança milhões.</p>
         </div>
         <div className="hub-intro-aside" aria-label="Como funciona a plataforma">
@@ -50,7 +50,7 @@ export default async function HomeExamplePage({ searchParams }: { searchParams: 
         <div className="hub-path"><Search aria-hidden="true" /><div><h3>Para marcas</h3><p>Busque creators por nicho e cidade, conheça seus perfis e envie um briefing para iniciar uma conversa.</p><Link href="/marcas" className="hub-text-link">Encontrar creators <ArrowUpRight size={17} aria-hidden="true" /></Link></div></div>
         <div className="hub-path"><Link2 aria-hidden="true" /><div><h3>Seu link, suas redes</h3><p>Compartilhe uma página com seus canais e links para que seu público encontre tudo em um só lugar.</p><Link href="/vitrine" className="hub-text-link">Conhecer a vitrine <ArrowUpRight size={17} aria-hidden="true" /></Link></div></div>
       </section>
-      <section className="hub-close"><div><h2>Crie com mais<br /><em>gente ao seu lado.</em></h2><p>Entre na comunidade gratuita de creators. Prepare seu trabalho e acompanhe convites para parcerias e programas de afiliados.</p></div><Link href="/comunidade" className="hub-button">Conhecer a comunidade</Link></section><section id="precos" className="hub-close"><div><h2>Seu trabalho tem<br /><em>um lugar aqui.</em></h2><p>Crie seu perfil gratuito ou escolha um espaço opcional no mapa a partir de R$ 0,99 por pixel.</p></div><Link href="/criar" className="hub-button">Criar meu perfil</Link></section>
+      <section className="hub-close"><div><h2>Crie com mais<br /><em>gente ao seu lado.</em></h2><p>Entre na comunidade gratuita de creators. Prepare seu trabalho e acompanhe convites para parcerias e programas de afiliados.</p></div><Link href="/comunidade" className="hub-button">Conhecer a comunidade</Link></section><section id="precos" className="hub-close"><div><h2>Seu trabalho tem<br /><em>um lugar aqui.</em></h2><p>Garanta seu link na bio grátis ou escolha um espaço opcional no mapa a partir de R$ 0,99 por pixel.</p></div><Link href="/criar" className="hub-button">Comece grátis</Link></section>
       <footer className="hub-footer"><Link href="/" className="hub-logo"><span>1M</span><span>INFLUENCER</span></Link><p>Feito para conectar criatividade e oportunidades.</p><div><Link href="/comunidade">Comunidade</Link><Link href="/termos">Termos</Link><Link href="/privacidade">Privacidade</Link><Link href="/login">Acessar meu painel</Link></div></footer>
     </main>
   )

@@ -9,7 +9,7 @@ export function CreatorEditor({ profile }: { profile?: Block }) {
   const portfolio = portfolioItems(profile?.ugcPortfolio)
   const links = profileLinks(profile?.customLinks)
   const rates = rateItems(profile?.ugcRateCard)
-  return <section className={styles.panel}><h2>{profile ? 'Seu trabalho, bem apresentado.' : 'Crie sua página gratuita.'}</h2><p>Comece pelo essencial. Depois, reúna exemplos e explique o que sua marca pode contratar.</p><form action={saveCreator} className={styles.form}>
+  return <section className={styles.panel}><h2>{profile ? 'Seu trabalho, bem apresentado.' : 'Garanta seu link na bio grátis.'}</h2><p>Comece pelo essencial. Depois, reúna exemplos e explique o que sua marca pode contratar.</p><form action={saveCreator} className={styles.form}>
     <input type="hidden" name="portfolioUrl" value="" />
     <div className={styles.twoFields}><label>Seu nome<input name="displayName" minLength={2} maxLength={150} required defaultValue={profile?.displayName} autoComplete="name" /></label><label>Endereço da sua página<input name="handle" required minLength={2} maxLength={30} pattern="[a-zA-Z0-9._]+" defaultValue={profile?.instagramHandle} readOnly={!!profile} /><small>Letras, números, ponto ou sublinhado. Depois de publicado, o endereço é mantido.</small></label></div>
     <div className={styles.twoFields}><label>O que você gosta de criar?<select name="niche" defaultValue={profile?.niche ?? 'outros'}>{Object.entries(NICHE_LABELS).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label><label>Cidade<input name="city" maxLength={80} defaultValue={profile?.city ?? ''} autoComplete="address-level2" /></label></div>

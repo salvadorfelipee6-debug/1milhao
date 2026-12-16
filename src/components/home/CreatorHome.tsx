@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clapperboard, FileText, Grid2X2, Link2, Mail, MousePointer2, Plus, Trophy, Users } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clapperboard, FileText, Grid2X2, LayoutDashboard, Link2, Mail, MousePointer2, Plus, Trophy, Users } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -11,6 +11,7 @@ import type { GridBlock, GridStats } from '@/types'
 import { PixelGrid } from '@/components/grid/PixelGrid'
 import { OrbitScene, type OrbitPanel } from '@/components/ui/orbit-cards-hero'
 import { TextReveal } from '@/components/ui/text-reveal'
+import { ScrollRibbon, type RibbonPoint, type RibbonRect } from '@/components/ui/scroll-ribbon'
 import { SOCIAL_CONFIG } from '@/lib/socialConfig'
 import styles from './home.module.css'
 
@@ -25,11 +26,11 @@ const paths = [
     imageText: 'Uma boa ideia fica maior quando encontra companhia.',
   },
   {
-    label: 'Sua página', title: 'Seu trabalho merece mais que um @.',
-    description: 'Monte uma página gratuita com suas redes, portfólio e links. Um endereço para mostrar o que você faz, na bio e nas conversas com marcas.',
-    points: ['TikTok, Instagram, YouTube e seus outros links', 'Sua apresentação e seus melhores trabalhos juntos', 'Perfil gratuito, independente do espaço no mapa'],
-    action: 'Montar minha página', href: '/criar', image: 'style', alt: 'Retrato editorial de uma mulher de cabelo cacheado e blusa amarela',
-    imageText: 'Todas as suas versões. Um lugar que é seu.',
+    label: 'Seu link na bio', title: 'Seu trabalho merece mais que um @.',
+    description: 'Garanta seu link na bio grátis: suas redes, seu portfólio e seus links em um endereço só. Para mostrar o que você faz na bio e nas conversas com marcas.',
+    points: ['TikTok, Instagram, YouTube e seus outros links', 'Sua apresentação e seus melhores trabalhos juntos', 'Link na bio gratuito, independente do espaço no mapa'],
+    action: 'Garantir meu link na bio', href: '/criar', image: 'style', alt: 'Retrato editorial de uma mulher de cabelo cacheado e blusa amarela',
+    imageText: 'Tudo o que você cria. Em um link só.',
   },
   {
     label: 'Suas parcerias', title: 'Conteúdo bom encontra novos caminhos.',
@@ -54,7 +55,7 @@ const orbitPanels: OrbitPanel[] = [
   { kind: 'glass', angle: -146, arc: 22, y: -53, height: 92 },
   { kind: 'card', angle: -177, arc: 34, y: -58, height: 80, tone: 'lilac', icon: <Clapperboard />, title: 'Vídeos UGC', text: 'Crie para marcas.' },
   // camada de baixo
-  { kind: 'card', angle: -4.9, arc: 34, y: 128, height: 74, tone: 'cobalt', icon: <Link2 />, title: 'Página grátis', text: 'Todos os seus links.' },
+  { kind: 'card', angle: -4.9, arc: 34, y: 128, height: 74, tone: 'cobalt', icon: <Link2 />, title: 'Link na bio', text: 'Grátis, com seus links.' },
   { kind: 'card', angle: 47.3, arc: 38.9, y: 128, height: 72, tone: 'lilac', icon: <Mail />, title: 'Propostas', text: 'Direto no seu painel.' },
   { kind: 'photo', angle: -41.5, arc: 29.6, y: 136, height: 84, src: '/images/home/portrait.jpg', position: '50% 26%' },
   { kind: 'photo', angle: 44.3, arc: 29, y: 208, height: 74, src: '/images/home/photographer.jpg', position: '50% 30%' },
@@ -65,6 +66,36 @@ const orbitPanels: OrbitPanel[] = [
 ]
 
 const heroSocials = [SOCIAL_CONFIG[0], SOCIAL_CONFIG[2], SOCIAL_CONFIG[1]]
+
+// Trajeto da fita de rolagem (só no desktop). Ela sai da seta "Explore o mapa", passa ao lado do título
+// do mapa, mergulha por baixo do mapa, desce pela margem direita, cruza o vão entre as colunas de
+// Ferramentas e das dúvidas e some sob a comunidade, as marcas e o rodapé (que ficam por cima dela).
+// Mudou a ordem ou o layout das seções? Conferir se a fita continua passando só por áreas vazias.
+function ribbonRoute({ width }: { width: number }, rect: RibbonRect): RibbonPoint[] | null {
+  const start = rect('[data-ribbon-start]'), heading = rect('#mapa-titulo'), map = rect('#grade'), story = rect('#precos')
+  const tools = rect('#ferramentas'), toolsCopy = rect('#ferramentas > div:first-child'), toolsPaths = rect('[data-ribbon-tools]')
+  const faq = rect('#duvidas'), faqCopy = rect('#duvidas > div:first-child'), faqList = rect('[data-ribbon-faq]'), footer = rect('footer')
+  if (!start || !heading || !map || !story || !tools || !toolsCopy || !toolsPaths || !faq || !faqCopy || !faqList || !footer) return null
+  const pad = Math.max(width * 0.045, (width - 1400) / 2)
+  // Margem direita: no meio do respiro, mas nunca longe do conteúdo (em telas largas a curva viraria um grampo).
+  const gutter = Math.min(width - pad / 2, width - pad + 64)
+  const toolsGap = (toolsCopy.right + toolsPaths.left) / 2
+  const faqGap = (faqCopy.right + faqList.left) / 2
+  return [
+    { x: start.right - 7, y: start.bottom + 6 },
+    { x: Math.max(heading.right + 160, width * 0.8), y: heading.top + heading.height * 0.62 },
+    { x: width * 0.72, y: map.top + 160 },
+    { x: gutter, y: map.bottom - 90 },
+    { x: gutter, y: story.bottom - 70 },
+    { x: gutter - 90, y: tools.top + 34 },
+    { x: toolsGap + 150, y: tools.top + 44 },
+    { x: toolsGap, y: Math.min(toolsCopy.top, toolsPaths.top) + 60 },
+    { x: toolsGap, y: tools.bottom + 160 },
+    { x: faqGap, y: faq.top - 160 },
+    { x: faqGap, y: faq.top + faq.height * 0.6 },
+    { x: faqGap + 40, y: footer.top + 180 },
+  ]
+}
 
 
 const questions = [
@@ -122,14 +153,15 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
 
   return <main ref={root} className={styles.home}>
     <a className={styles.skipLink} href="#conteudo">Pular para o conteúdo</a>
+    <ScrollRibbon className={styles.ribbon} route={ribbonRoute} />
 
     <section id="conteudo" className={styles.hero}>
       <div className={styles.heroCopy}>
         <h1><span data-title-line>Você cria</span><span data-title-line>A gente <em>conecta.</em></span></h1>
-        <p className={styles.heroLead} data-hero-fade>Um milhão de pixels. Seu lugar para sempre, a partir de R$ 0,99, pago uma vez. Crie sua página grátis e leve seu trabalho a novas conversas.</p>
+        <p className={styles.heroLead} data-hero-fade>Um milhão de pixels. Seu lugar para sempre, a partir de R$ 0,99, pago uma vez. E seu link na bio é grátis, com tudo o que você cria.</p>
         <div className={styles.heroActions} data-hero-fade>
           <a href="#mapa" className={styles.pillPrimary}>Garantir meu lugar<ArrowRight size={17} strokeWidth={2} aria-hidden="true" /></a>
-          <Link href="/criar" className={styles.pillSecondary}><i aria-hidden="true"><Link2 size={14} strokeWidth={2.2} /></i>Criar página grátis</Link>
+          <Link href="/criar" className={styles.pillSecondary}><i aria-hidden="true"><Link2 size={14} strokeWidth={2.2} /></i>Garantir meu link na bio</Link>
         </div>
       </div>
       <OrbitScene
@@ -138,19 +170,21 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
         panels={orbitPanels}
         leftCard={{
           icon: <span className={styles.pixelMark} aria-hidden="true"><i /><i /><i /><i /></span>,
-          title: <>Seu lugar<br />para sempre.</>,
-          text: <>R$ 0,99 por pixel,<br />pago uma vez.</>,
+          title: <>Apareça<br />para sempre.</>,
+          text: <>Para empresas e<br />novos seguidores.</>,
         }}
+        leftBranch={{ icon: <LayoutDashboard />, title: 'Seu painel', text: 'Visitas e cliques' }}
         rightCard={{
           icon: <span className={styles.socialStack} aria-hidden="true">{heroSocials.map(social => <i key={social.key} style={{ background: social.bg, color: social.fg }}>{social.icon}</i>)}<i className={styles.socialMore}>+</i></span>,
-          title: <>Todos os links.<br />Uma página.</>,
-          text: <>Grátis, pronta<br />para a bio.</>,
+          title: <>Todos os links.<br />Um link na bio.</>,
+          text: <>Grátis e com<br />a sua cara.</>,
         }}
+        rightBranch={{ icon: <LayoutDashboard />, title: 'Seu painel', text: 'Propostas de marcas' }}
         badge={{ href: '#comunidade', label: 'Vem fazer parte: conhecer a comunidade', ring: 'VEM FAZER PARTE • COMUNIDADE GRÁTIS • ' }}
         cornerLeft={<p>O próximo encontro<br />pode mudar sua história.</p>}
         cornerRight={<p>Do primeiro seguidor<br />ao próximo milhão.</p>}
       />
-      <div className={styles.heroBottom}><p>CREATORS, IDEIAS E MARCAS. NO MESMO LUGAR.</p><a href="#mapa">Explore o mapa <ArrowDown size={15} aria-hidden="true" /></a></div>
+      <div className={styles.heroBottom}><p>CREATORS, IDEIAS E MARCAS. NO MESMO LUGAR.</p><a href="#mapa" data-ribbon-start>Explore o mapa <ArrowDown size={15} aria-hidden="true" /></a></div>
     </section>
 
     <section id="mapa" className={styles.mapSection} aria-labelledby="mapa-titulo">
@@ -167,8 +201,8 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     </section>
 
     <section id="ferramentas" className={styles.toolsSection} aria-labelledby="ferramentas-titulo">
-      <div><h2 id="ferramentas-titulo">Seu primeiro vídeo.<br /><span>Um passo de cada vez.</span></h2><p>Não sabe o que postar ou como começar? Escolha uma ideia, monte o que vai falar e ensaie. Depois, compare suas tentativas e melhore a próxima.</p><Action href="/comecar">Ver meu próximo passo</Action><p className={styles.toolsFine}>Sem criar conta. Com o celular que você já tem.</p></div>
-      <div className={styles.toolsPaths}>
+      <div><TextReveal as="h2" id="ferramentas-titulo" lineClassNames={[undefined, styles.mapAccent]}>{'Seu primeiro vídeo.\nUm passo de cada vez.'}</TextReveal><p>Não sabe o que postar ou como começar? Escolha uma ideia, monte o que vai falar e ensaie. Depois, compare suas tentativas e melhore a próxima.</p><Action href="/comecar">Ver meu próximo passo</Action><p className={styles.toolsFine}>Sem criar conta. Com o celular que você já tem.</p></div>
+      <div className={styles.toolsPaths} data-ribbon-tools>
         <Link href="/aprender/tiktok-ugc"><span><strong>Aprenda TikTok e UGC de graça</strong><small>24 aulas práticas, exercícios e modelos para seu portfólio.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
         <Link href="/ferramentas?etapa=roteiro"><span><strong>Saiba o que falar e mostrar</strong><small>Ideias, começos diferentes e um roteiro para adaptar.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
         <Link href="/ferramentas?etapa=gravar"><span><strong>Ensaie, grave e aprenda</strong><small>Texto na tela, câmera e espaço para anotar seus resultados.</small></span><ArrowUpRight size={23} aria-hidden="true" /></Link>
@@ -187,8 +221,8 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
 
     <section id="marcas" className={styles.brands} aria-label="Para marcas"><div className={styles.brandIntro}><h2>A próxima boa ideia<br />tem alguém<br /><span>para criar.</span></h2></div><div className={styles.brandCopy}><p>Encontre creators por nicho e cidade, conheça portfólios e publique um briefing. Do conteúdo UGC à campanha com uma comunidade, a conversa começa com o trabalho certo.</p><div className={styles.brandLinks}><Link href="/marcas">Encontrar creators <ArrowUpRight size={23} aria-hidden="true" /></Link><Link href="/marcas/painel?aba=nova">Publicar uma campanha <ArrowUpRight size={23} aria-hidden="true" /></Link></div><span>Os dados dos perfis são informados pelos próprios creators.</span></div></section>
 
-    <section className={styles.faqSection}><div><h2>Vamos tirar<br />do caminho<br /><span>as dúvidas.</span></h2><p>Para começar com o combinado claro.</p></div><div className={styles.faqList}>{questions.map(([question, answer]) => <details key={question}><summary>{question}<Plus size={21} strokeWidth={1.5} aria-hidden="true" /></summary><p>{answer}</p></details>)}</div></section>
+    <section id="duvidas" className={styles.faqSection}><div><TextReveal as="h2" lineClassNames={[undefined, undefined, styles.mapAccent]}>{'Vamos tirar\ndo caminho\nas dúvidas.'}</TextReveal><p>Para começar com o combinado claro.</p></div><div className={styles.faqList} data-ribbon-faq>{questions.map(([question, answer]) => <details key={question}><summary>{question}<Plus size={21} strokeWidth={1.5} aria-hidden="true" /></summary><p>{answer}</p></details>)}</div></section>
 
-    <footer className={styles.footer}><div className={styles.footerTop}><h2>Seu próximo capítulo<br />começa com gente.</h2><Action href="/comunidade/participar">Quero fazer parte</Action></div><div className={styles.footerGrid}><Link href="/" className={styles.footerBrand}>1 milhão de<br />influencer<span>.</span></Link><div><span>Para quem cria</span><Link href="/creators">Para creators</Link><Link href="/painel">Meu painel</Link><Link href="/criar">Criar meu perfil</Link><Link href="/comunidade">Comunidade</Link><Link href="/campanhas">Campanhas</Link><Link href="/conteudos">Planejar conteúdo</Link></div><div><span>Explore</span><Link href="/marcas">Para marcas</Link><Link href="/descobrir">Descobrir creators</Link><Link href="/dicas">Dicas de crescimento</Link><Link href="/vitrine">Vitrine 1M</Link></div><div><span>Vamos conversar</span><Link href="/entrar">Entrar na minha conta</Link><Link href="/comunidade/regras">Regras da comunidade</Link><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></div></div><div className={styles.footerBottom}><p>Feito para quem tem algo a criar.</p><a href="#conteudo">Voltar ao topo <ArrowUpRight size={16} aria-hidden="true" /></a></div></footer>
+    <footer className={styles.footer}><div className={styles.footerTop}><h2>Seu próximo capítulo<br />começa com gente.</h2><Action href="/comunidade/participar">Quero fazer parte</Action></div><div className={styles.footerGrid}><Link href="/" className={styles.footerBrand}>1 milhão de<br />influencer<span>.</span></Link><div><span>Para quem cria</span><Link href="/creators">Para creators</Link><Link href="/painel">Meu painel</Link><Link href="/criar">Link na bio grátis</Link><Link href="/comunidade">Comunidade</Link><Link href="/campanhas">Campanhas</Link><Link href="/conteudos">Planejar conteúdo</Link></div><div><span>Explore</span><Link href="/marcas">Para marcas</Link><Link href="/descobrir">Descobrir creators</Link><Link href="/dicas">Dicas de crescimento</Link><Link href="/vitrine">Vitrine 1M</Link></div><div><span>Vamos conversar</span><Link href="/entrar">Entrar na minha conta</Link><Link href="/comunidade/regras">Regras da comunidade</Link><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></div></div><div className={styles.footerBottom}><p>Feito para quem tem algo a criar.</p><a href="#conteudo">Voltar ao topo <ArrowUpRight size={16} aria-hidden="true" /></a></div></footer>
   </main>
 }

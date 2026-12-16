@@ -51,7 +51,7 @@ export function SiteHeader() {
   const trigger = (menu: OpenMenu, label: string, className = styles.trigger) => <button type="button" ref={element => { triggers.current[menu] = element }} className={className} aria-expanded={open === menu} aria-controls={`navigation-${menu}`} onClick={() => toggle(menu)}>{label}<ChevronDown size={14} aria-hidden="true" /></button>
   const choices = (login: boolean) => (['creator', 'brand'] as const).map(role => {
     const choice = audienceNavigation[role]
-    return <Link href={login ? choice.panel : choice.start} key={role} onClick={() => { remember(role); setOpen(null) }}><span>Sou {role === 'creator' ? 'creator' : 'uma empresa'}<small>{login ? `Entrar no ${role === 'creator' ? 'meu painel' : 'painel da empresa'}.` : role === 'creator' ? 'Criar minha página e apresentar meu trabalho.' : 'Encontrar creators e preparar uma campanha.'}</small></span><ArrowUpRight size={17} aria-hidden="true" /></Link>
+    return <Link href={login ? choice.panel : choice.start} key={role} onClick={() => { remember(role); setOpen(null) }}><span>Sou {role === 'creator' ? 'creator' : 'uma empresa'}<small>{login ? `Entrar no ${role === 'creator' ? 'meu painel' : 'painel da empresa'}.` : role === 'creator' ? 'Garantir meu link na bio e apresentar meu trabalho.' : 'Encontrar creators e preparar uma campanha.'}</small></span><ArrowUpRight size={17} aria-hidden="true" /></Link>
   })
   const menuLink = (link: NavigationLink) => <Link key={link.href} href={link.href} aria-current={current(link.href) ? 'page' : undefined} onClick={() => setOpen(null)}><span>{link.label}{link.description && <small>{link.description}</small>}</span><ArrowUpRight size={16} aria-hidden="true" /></Link>
 

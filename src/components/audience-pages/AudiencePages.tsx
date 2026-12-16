@@ -30,7 +30,7 @@ function Questions({ audience }: { audience: 'creator' | 'brand' }) {
     ['Já existe uma grande base de creators?', 'A rede está começando. A busca mostra os perfis realmente disponíveis, sem perfis de demonstração misturados aos resultados. Sua empresa também pode publicar um projeto para receber candidaturas quando houver interesse e disponibilidade.'],
   ] : [
     ['Preciso ter muitos seguidores para começar?', 'Não há um mínimo de seguidores para criar sua página. Produzir conteúdo para uma marca e divulgar para o seu próprio público são trabalhos diferentes. Os critérios de cada oportunidade aparecem no projeto.'],
-    ['Minha página e meu portfólio são gratuitos?', 'Sim. Você pode montar e publicar sua página gratuita com redes, apresentação, exemplos e formatos de trabalho. A conta é necessária para publicar. As ferramentas gratuitas podem ser usadas sem conta.'],
+    ['Meu link na bio e meu portfólio são gratuitos?', 'Sim. Você pode montar e publicar seu link na bio gratuito com redes, apresentação, exemplos e formatos de trabalho. A conta é necessária para publicar. As ferramentas gratuitas podem ser usadas sem conta.'],
     ['Também posso trabalhar com Instagram e TikTok Shop?', 'Sim. Apresente seu trabalho e conheça projetos de influência, criação de conteúdo e parcerias de vendas. No TikTok Shop, a participação e a operação seguem as regras do próprio canal e o combinado com a marca. A 1M não conecta sua conta nem registra vendas automaticamente.'],
     ['Criar o perfil garante uma parceria?', 'O perfil ajuda a apresentar seu trabalho. Candidaturas, convites e contratações dependem do projeto, da disponibilidade, da escolha das partes e das condições combinadas. Você decide quais oportunidades fazem sentido.'],
     ['A página gratuita precisa de um espaço pago no mapa?', 'Não. São caminhos separados. Sua página é gratuita; o mapa é opcional, a partir de R$ 0,99 por pixel, em pagamento único e permanente, sem mensalidade ou renovação, conforme os termos.'],
@@ -46,8 +46,8 @@ export function CreatorsLanding() {
   return <AudienceMotion><main>
     <section className={styles.creatorHero} id="sua-pagina"><div className={styles.creatorHeroCopy}>
       <h1 data-title aria-label="Seu talento. Seu lugar no mundo."><Words text="Seu talento." /><br /><span><Words text="Seu lugar no mundo." /></span></h1>
-      <p>Suas redes mostram partes de você. Reúna seu trabalho inteiro em uma página grátis — e abra caminho para novas conexões com marcas.</p>
-      <div className={styles.actions}><Link className="btn-primary" href="/criar">Criar minha página grátis<ArrowUpRight size={18} /></Link><a href="#como-funciona">Ver como funciona<ArrowDown size={17} /></a></div>
+      <p>Suas redes mostram partes de você. Reúna seu trabalho inteiro em um link na bio grátis — e abra caminho para novas conexões com marcas.</p>
+      <div className={styles.actions}><Link className="btn-primary" href="/criar">Garantir meu link na bio<ArrowUpRight size={18} /></Link><a href="#como-funciona">Ver como funciona<ArrowDown size={17} /></a></div>
       <ul className={styles.heroBenefits}><li><Check size={15} />Suas redes juntas</li><li><Check size={15} />Portfólio e mídia kit</li><li><Check size={15} />Sem mínimo de seguidores</li></ul>
     </div><div className={styles.creatorHeroVisual}><div className={styles.heroPortrait}><Image src="/images/home/portrait.jpg" alt="Retrato editorial de uma criadora com estilo próprio" width={700} height={950} sizes="(max-width: 900px) 55vw, 26vw" priority /></div><ProfilePreview /><span className={styles.heroVisualCaption}>Um endereço para todas as suas versões.</span></div></section>
     <div className={styles.channelBand}><p>Do primeiro conteúdo à próxima parceria.</p><Channels /></div>
@@ -57,7 +57,7 @@ export function CreatorsLanding() {
     <ToolsPreview />
     <section className={styles.communityStrip}><div className={styles.communityImages}>{['style', 'photographer', 'food'].map(image => <Image key={image} src={`/images/home/${image}.jpg`} alt="Imagem editorial de diferentes formas de criar" width={160} height={190} sizes="(max-width: 900px) 27vw, 120px" />)}</div><div><h2>É mais fácil começar<br />quando existe um próximo passo.</h2><p>Na comunidade, você prepara seu trabalho e acompanha convites. Nas campanhas, conhece projetos e condições antes de se candidatar.</p><div className={styles.actions}><Link className={styles.textLink} href="/comunidade">Conhecer a comunidade<ArrowUpRight size={17} /></Link><Link href="/campanhas">Ver campanhas<ArrowRight size={17} /></Link></div><small>Comunidade gratuita, para maiores de 18 anos, com inscrição e análise. Imagens editoriais.</small></div></section>
     <Questions audience="creator" />
-    <section className={styles.closing}><p>O próximo capítulo<br /><span>tem a sua assinatura.</span></p><div><span>Comece pela sua página. Mostre seu trabalho do seu jeito.</span><Link className="btn-secondary" href="/criar">Criar minha página grátis<ArrowUpRight size={19} /></Link><Link className={styles.closeSub} href="/#mapa">Conhecer o mapa permanente<ArrowRight size={16} /></Link></div></section>
+    <section className={styles.closing}><p>O próximo capítulo<br /><span>tem a sua assinatura.</span></p><div><span>Comece pelo seu link na bio. Mostre seu trabalho do seu jeito.</span><Link className="btn-secondary" href="/criar">Garantir meu link na bio<ArrowUpRight size={19} /></Link><Link className={styles.closeSub} href="/#mapa">Conhecer o mapa permanente<ArrowRight size={16} /></Link></div></section>
     <PageFooter audience="creator" />
   </main></AudienceMotion>
 }

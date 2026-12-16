@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
 
     // Do not start a charge that cannot be confirmed by an authenticated webhook.
     if (paymentConfigurationIssues(data.paymentProvider).length) {
-      return NextResponse.json({ error: 'A compra de pixels está temporariamente indisponível. Sua página gratuita continua disponível em /criar.' }, { status: 503 })
+      return NextResponse.json({ error: 'A compra de pixels está temporariamente indisponível. Seu link na bio gratuito continua disponível em /criar.' }, { status: 503 })
     }
 
     // Verifica se handle já existe

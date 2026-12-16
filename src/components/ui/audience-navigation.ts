@@ -3,7 +3,7 @@ export type NavigationLink = { href: string, label: string, description?: string
 
 export const audienceNavigation = {
   creator: {
-    label: 'Creator', landing: '/creators', panel: '/painel', start: '/criar', action: 'Criar minha página', mobileAction: 'Criar página',
+    label: 'Creator', landing: '/creators', panel: '/painel', start: '/criar', action: 'Garantir meu link na bio', mobileAction: 'Link na bio',
     links: [
       { href: '/creators#sua-pagina', label: 'Página, portfólio e mídia kit', description: 'Seu trabalho reunido em um endereço gratuito.' },
       { href: '/comecar', label: 'Por onde começar', description: 'Um próximo passo para o momento em que você está.' },
