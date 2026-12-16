@@ -10,6 +10,7 @@ import { useGSAP } from '@gsap/react'
 import type { GridBlock, GridStats } from '@/types'
 import { PixelGrid } from '@/components/grid/PixelGrid'
 import { OrbitScene, type OrbitPanel } from '@/components/ui/orbit-cards-hero'
+import { TextReveal } from '@/components/ui/text-reveal'
 import { SOCIAL_CONFIG } from '@/lib/socialConfig'
 import styles from './home.module.css'
 
@@ -153,7 +154,7 @@ export function CreatorHome({ blocks, stats, highlight }: { blocks: GridBlock[],
     </section>
 
     <section id="mapa" className={styles.mapSection} aria-labelledby="mapa-titulo">
-      <div className={styles.mapHeading}><div><h2 id="mapa-titulo">Um milhão de pixels.<br /><span>Seu lugar para sempre.</span></h2><p>Cada bloco leva a um perfil. Garanta o seu a partir de R$ 0,99: você paga uma vez e continua no mapa. Sem mensalidade. Sem renovação.</p></div><Link href="/descobrir" className={styles.textLink}>Conhecer quem cria <ArrowUpRight size={20} aria-hidden="true" /></Link></div>
+      <div className={styles.mapHeading}><TextReveal as="h2" id="mapa-titulo" lineClassNames={[undefined, styles.mapAccent]}>{'Um milhão de pixels.\nSeu lugar para sempre.'}</TextReveal></div>
       <div className={styles.mapReveal} data-map-reveal>
         <span className={`${styles.mapMask} ${styles.mapMaskLeft}`} data-map-mask="left" aria-hidden="true" /><span className={`${styles.mapMask} ${styles.mapMaskRight}`} data-map-mask="right" aria-hidden="true" />
         <div id="grade" className={styles.mapCanvas}><div className={styles.mapToolbar}><span><span /> O mapa da 1M</span><a href="/comprar">Ocupar um espaço <ArrowUpRight size={14} aria-hidden="true" /></a></div><PixelGrid initialBlocks={blocks} stats={stats} highlight={highlight} instructionIcon={<MousePointer2 size={13} className={styles.mapInstructionIcon} aria-hidden="true" />} />{stats.active === 0 && <div className={styles.emptyMapNote}><span className={styles.emptyPixels} aria-hidden="true"><i /><i /><i /><i /></span><h4>O mapa está começando.</h4><p>Seu trabalho pode ocupar<br />um dos primeiros espaços.</p><span>Toque e arraste para escolher sua área.</span></div>}</div>

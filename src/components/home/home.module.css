@@ -85,12 +85,10 @@
 .pathPhoto img { width: 100%; height: 100%; max-height: 450px; object-fit: cover; object-position: center 35%; }
 .pathPhoto > span { position: absolute; bottom: 22px; left: 22px; right: 22px; max-width: 24ch; background: white; color: var(--home-ink); padding: 17px 20px; border-radius: 9px; font-size: 18px; font-family: var(--font-archivo), sans-serif; font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
 .communityFoot { border-top: 1px solid #6d82e7; min-height: 73px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 11px; color: #dce2ff; }
-.mapSection { background: #fff; padding: 70px 0 0; scroll-margin-top: 25px; }
-.mapHeading { display: flex; justify-content: space-between; gap: 40px; align-items: flex-end; margin-bottom: 40px; padding: 0 max(4.5%, calc((100% - 1400px) / 2)); }
+.mapSection { background: #fff; padding: 52px 0 0; scroll-margin-top: 25px; }
+.mapHeading { display: flex; justify-content: space-between; gap: 40px; align-items: flex-end; margin-bottom: 30px; padding: 0 max(4.5%, calc((100% - 1400px) / 2)); }
 .mapHeading h2 { font-size: clamp(34px, 3.8vw, 56px); line-height: 1.12; }
-.mapHeading h2 span { color: var(--home-blue); }
-.mapHeading p { margin-top: 20px; max-width: 54ch; font-size: 14px; line-height: 1.8; color: #586071; }
-.textLink { display: inline-flex; align-items: center; gap: 25px; font-size: 12px; border-bottom: 1px solid currentColor; padding: 9px 0; flex-shrink: 0; }
+.mapAccent { color: var(--home-blue); } /* segunda linha do título (Text Reveal) */
 .mapReveal { position: relative; width: 100%; }
 .mapMask { position: absolute; top: 0; bottom: 0; width: 4.5%; background: #fff; pointer-events: none; z-index: 2; visibility: hidden; }
 .mapMaskLeft { left: 0; }
@@ -198,7 +196,6 @@
   .mapStory > .action { justify-self: end; }
   .mapHeading { align-items: start; gap: 25px; }
   .mapHeading h2 { font-size: 37px; }
-  .textLink { margin-top: 10px; font-size: 10px; gap: 10px; }
   .brands { padding-top: 65px; padding-bottom: 65px; gap: 6%; }
   .toolsSection { gap: 5%; padding-top: 65px; padding-bottom: 65px; }
   .brandIntro h2 { font-size: 43px; }
@@ -240,11 +237,9 @@
   .pathPhoto img { height: 100%; object-position: center 35%; }
   .pathPhoto > span { font-size: 16px; max-width: 25ch; }
   .communityFoot { align-items: start; flex-direction: column; justify-content: center; gap: 4px; min-height: 77px; font-size: 10px; }
-  .mapSection { padding: 50px 0 0; }
-  .mapHeading { display: block; margin-bottom: 28px; padding: 0 6%; }
+  .mapSection { padding: 40px 0 0; }
+  .mapHeading { display: block; margin-bottom: 22px; padding: 0 6%; }
   .mapHeading h2 { font-size: 34px; }
-  .mapHeading p { font-size: 13px; margin-top: 18px; }
-  .textLink { font-size: 12px; margin-top: 20px; }
   .mapStory { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 30px 6% 40px; }
   .mapStory h3 { font-size: 25px; }
   .mapStory p { font-size: 13px; max-width: 38ch; }
