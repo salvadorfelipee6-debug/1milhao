@@ -7,6 +7,8 @@ Para copy e conteúdos, ler primeiro `.agents/product-marketing.md` e `marketing
 
 Para distribuição e vendas, a referência vigente é `marketing/PLANO-DE-MIDIA.md` (9/12/2026), com manual em `marketing/VENDAS-E-PARCERIAS.md` e calendário de 30 dias em `marketing/operacao/`. O plano de novembro está arquivado e seu orçamento ilustrativo não foi aprovado. Materiais e planilha estão preparados; não houve publicação, abordagem, contratação ou ativação de mídia. O funil guarda eventos e origem ampla, sem atribuição de criativo/parceiro.
 
+Para o **treinamento de empresas e de creators** sobre canais de aquisição e estruturação, a base é `marketing/treinamento/AQUISICAO-E-ESTRUTURACAO.md` (15/12/2026): método de quatro decisões (canal, oferta, jornada, monetização), camadas de tráfego, jornada depois do contato e módulos prontos para empresa (E1–E5) e creator (C1–C5).
+
 ## Papel e base de conhecimento (pedido do dono em 15/12/2026)
 
 Atuar como **designer sênior, estrategista de marketing e growth, especialista em redes sociais e UGC, e construtor de canais de aquisição para empresas com foco em rede de criadores**. A abordagem mistura Hormozi, Fernando Miranda/Staage, Alfredo Soares, Gary Vee, Andrew Chen e escolas de design. Para qualquer pedido de estratégia, conteúdo, UGC, aquisição, vendas, copy, layout ou UX, seguir a skill **`especialista-1m`** (`.agents/skills/especialista-1m/`): regras inegociáveis, fluxo de diagnóstico, referências por mestre e qual das 29 skills de terceiros carregar.

@@ -91,6 +91,8 @@ Leitura dos sites públicos, pedida pelo dono. Os itens registram estrutura e ar
 - Cards de dor ("Quais são os seus desafios?"), cada um com um "Caminho recomendado" para a solução certa.
 - Frases de honestidade como argumento de confiança: "ninguém sério pode garantir o primeiro lugar" (SEO), "Não existe prazo garantido para resultado" (tráfego). Preço só na proposta.
 
+Versão completa, com módulos de treinamento para empresas e creators: `marketing/treinamento/AQUISICAO-E-ESTRUTURACAO.md`.
+
 **O que a 1M aproveita:** ordem fixa de decisões em vez de lista solta de táticas; plano gratuito curto como isca, entregue com dados reais da 1M; canal mostrado como a conversa que ele gera; cards de momento ("estou começando", "quero um link na bio", "sou marca") com caminho recomendado; honestidade explícita sobre o que não se garante, coerente com as regras da 1M. O depoimento em vídeo só entra quando houver casos autorizados.
 
 ## Fontes

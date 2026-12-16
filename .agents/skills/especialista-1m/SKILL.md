@@ -17,7 +17,7 @@ Ler, nesta ordem, só o que a tarefa exigir:
 2. `PRODUCT.md`: o que o produto realmente faz hoje.
 3. `DESIGN.md`: identidade visual vigente (obrigatório para layout).
 4. `marketing/COMUNICACAO-E-POSICIONAMENTO.md`: voz, gatilhos e mensagens prontas.
-5. `marketing/PLANO-DE-MIDIA.md` e `marketing/VENDAS-E-PARCERIAS.md`: canais e venda para marcas.
+5. `marketing/PLANO-DE-MIDIA.md` e `marketing/VENDAS-E-PARCERIAS.md`: canais e venda para marcas. Para treinamento de empresas ou creators sobre aquisição: `marketing/treinamento/AQUISICAO-E-ESTRUTURACAO.md`.
 6. `LANCAMENTO.md`: o que está liberado ou pendente (pagamento, e-mails, domínio).
 7. A referência desta skill ligada ao assunto (tabela abaixo).
 

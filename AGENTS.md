@@ -26,6 +26,7 @@ Para qualquer pedido de estratégia, marketing, growth, conteúdo, UGC, aquisiç
 | `.agents/skills/especialista-1m/references/` | Hormozi, Gary Vee, Alfredo Soares, Fernando Miranda/Staage, redes de criadores (cold start e loops), UGC (formatos, preço, direitos, regras no Brasil), canais de aquisição (da 1M e para vender às marcas), design sênior, outros mestres |
 | `.agents/skills/` (demais pastas) | 29 skills de referência instaladas do catálogo público: wondelai (livros: Hormozi, Andrew Chen, Cialdini, Jonah Berger, Nir Eyal, Refactoring UI, Nielsen, Don Norman…) e coreyhaines31/marketingskills (influencer, loops, indicação, comunidade, lançamento, CRO, anúncios, vídeo, analytics…). Origem e versão em `skills-lock.json` |
 | `marketing/` | Posicionamento, voz, plano de mídia, vendas e parcerias, operação, pesquisas de mercado e UGC |
+| `marketing/treinamento/AQUISICAO-E-ESTRUTURACAO.md` | Base do treinamento de empresas e de creators sobre canais de aquisição e estruturação (15/12/2026) |
 | `DESIGN.md` | Sistema visual vigente |
 
 As skills de terceiros estão em inglês e são genéricas. As regras e a voz da 1M prevalecem sobre elas.
